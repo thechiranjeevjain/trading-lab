@@ -4,6 +4,8 @@ Practise one profile at a time, on a trusted workstation and named local context
 
 ## Docker and Compose
 
+The optional GitHub image job packages the JAR with the Maven Wrapper on the runner, then supplies `target/` as the `app-artifact` build context for the `prebuilt` stage. Both image paths share the same runtime base. The local commands below exercise the default source build. [Docker build contexts](https://docs.docker.com/build/concepts/context/)
+
 Run from the repository root.
 
 ```bash

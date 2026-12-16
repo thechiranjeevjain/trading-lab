@@ -34,8 +34,19 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4.3.0
-      - run: docker build -f infrastructure/docker/Dockerfile -t tradinglab:local .
-      - run: docker run --rm --network none tradinglab:local smoke
+      - uses: actions/setup-java@v4.8.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Package the tested JAR on the runner
+        run: ./mvnw -B clean package
+      - name: Build the runtime image from the runner's JAR
+        run: |
+          docker build --network none --target prebuilt --build-context app-artifact=target \
+            -f infrastructure/docker/Dockerfile -t tradinglab:local .
+      - name: Smoke-test the container
+        run: docker run --rm --network none tradinglab:local smoke
   mock-aws:
     runs-on: ubuntu-24.04
     steps:
