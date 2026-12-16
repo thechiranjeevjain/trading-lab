@@ -348,6 +348,14 @@ def create_server(root=ROOT, port=8765):
             if lesson:
                 content = (root / "curriculum" / f"day-{lesson[1]}" / "README.md").read_bytes()
                 return self.respond(HTTPStatus.OK, content, "text/plain")
+            drill = re.fullmatch(r"/dsa(?:/(0[1-9]|[1-3]\d|4[0-5]))?", path)
+            if drill:
+                questions = (root / "curriculum" / "DSA.md").read_text(encoding="utf-8")
+                if drill[1] is None:
+                    return self.respond(HTTPStatus.OK, questions.encode("utf-8"), "text/plain")
+                question = re.search(rf"^## Day {drill[1]} — .*?(?=^## Day \d{{2}} — |\Z)", questions, re.M | re.S)
+                if question:
+                    return self.respond(HTTPStatus.OK, question[0].encode("utf-8"), "text/plain")
             if path == "/senior-rounds":
                 content = (root / "curriculum" / "SENIOR_ROUNDS.md").read_bytes()
                 return self.respond(HTTPStatus.OK, content, "text/plain")

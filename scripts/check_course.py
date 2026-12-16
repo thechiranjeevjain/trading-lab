@@ -72,6 +72,9 @@ def check_timetable():
     assert len(tests) == 45 and total == 114
     assert len(re.findall(r"^\| H[1-4] \|", semester, re.M)) == total
     check_senior_rounds(hour_bounds)
+    questions = (ROOT / "curriculum/DSA.md").read_text(encoding="utf-8")
+    assert re.findall(r"(?m)^## Day (\d{2}) — ", questions) == [f"{day:02d}" for day in range(1, 46)]
+    print("45 daily entries in the DSA question bank")
     print(f"{len(lessons)} lessons, {total} hourly blocks and calendar events, {len(tests)} matching suites")
 
 

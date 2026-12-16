@@ -50,6 +50,8 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 
 **DSA (20 min in H2).** Two Sum. Return any two distinct indices that add to a target.
 
+Use the [exact Day 01 question and test cases](../DSA.md#day-01--two-sum).
+
 **Pattern and evidence.** Hash lookup. Test duplicates, no answer and numeric width, then compare brute force complexity.
 
 1. Why use ticks? Follow-up: what would change for JPY pairs?

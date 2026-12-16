@@ -90,6 +90,7 @@ function renderFocus() {
     ? `Score ${choice.score}/12 · Planned ${datestr(choice.planned)}`
     : `Planned ${datestr(choice.planned)}${upcoming ? ` · ${upcoming.time} IST` : ""}`;
   byId("brief").href = `/lesson/${pad(choice.day)}`;
+  byId("dsa-brief").href = `/dsa/${pad(choice.day)}`;
   byId("mark-focus").hidden = choice.status === "Passed";
   const scheduled = ui.data.rounds.filter((round) => round.day === choice.day);
   const roundLinks = byId("focus-rounds");
