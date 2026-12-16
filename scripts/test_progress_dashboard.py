@@ -1,0 +1,71 @@
+from datetime import timedelta
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from progress_dashboard import Conflict, EMPTY, Tracker, row, today_ist
+
+
+class DashboardTrackerTest(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = Path(tmp.name) / "PROGRESS.md"
+        lines = [
+            "# Progress", "", "### Session log", "",
+            "| Date | Time | Minutes | Block | Work | Evidence | Next |", "|---|---|---|---|---|---|---|",
+            "", "## Daily status", "",
+            "| Day | Planned | Last | Passed | Status | Score | Evidence | Next |",
+            "|---|---|---|---|---|---|---|---|",
+        ]
+        begin = today_ist() - timedelta(days=10)
+        for day in range(1, 46):
+            lesson = path.parent / f"day-{day:02d}" / "README.md"
+            lesson.parent.mkdir()
+            lesson.write_text(f"# Day {day:02d} — Monday — Intro\n| H1 | 07:00–08:00 | Coding |\n", encoding="utf-8")
+            lines.append(row([f"[{day:02d}](day-{day:02d}/README.md)", (begin + timedelta(days=day-1)).isoformat(),
+                              EMPTY, EMPTY, "Pending", EMPTY, EMPTY, EMPTY]))
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        self.tracker = Tracker(path)
+
+    def entry(self, **overrides):
+        return {"revision": self.tracker.snapshot()["revision"], "day": 1, "date": today_ist().isoformat(),
+                "block": "H1", "minutes": 35, "activity": "Read A | B and ran .\\mvnw.cmd", **overrides}
+
+    def test_session_keeps_markdown_and_does_not_mark_a_pass(self):
+        response = self.tracker.save("session", self.entry(start="07:10", end="07:45", evidence="Baseline smoke"))
+        self.assertEqual(response["days"][0]["status"], "In progress")
+        self.assertEqual(response["days"][0]["score"], EMPTY)
+        self.assertEqual(response["sessions"][0]["activity"], "Read A | B and ran .\\mvnw.cmd")
+        self.assertEqual(response["sessions"][0]["time"], "07:10–07:45")
+        self.assertEqual(response["sessions"][0]["evidence"], "Reported · Baseline smoke")
+        self.assertEqual(Tracker(self.tracker.path).snapshot(), response)
+
+    def test_requires_session_and_keeps_retry_history_after_passing(self):
+        def mark(checks):
+            return self.entry(marks=[2] * 6, critical=checks, evidence="Acceptance suite output", next="Recheck overflow")
+        with self.assertRaisesRegex(ValueError, "Log a study session"):
+            self.tracker.save("assessment", mark(True))
+        self.tracker.save("session", self.entry())
+        retry = self.tracker.save("assessment", mark(False))
+        self.assertEqual(retry["days"][0]["status"], "Retry needed")
+        passed = self.tracker.save("assessment", mark(True))
+        self.assertEqual(passed["days"][0]["status"], "Passed")
+        self.assertEqual(passed["days"][0]["passed"], today_ist().isoformat())
+        followup = self.tracker.save("session", self.entry(block="Catch-up"))
+        self.assertEqual(followup["days"][0]["status"], "Passed")
+        self.assertEqual(len(followup["sessions"]), 4)
+        self.assertIn("critical checks open", followup["sessions"][1]["activity"])
+
+    def test_stale_write_and_future_date_leave_tracker_unchanged(self):
+        stale = self.entry()
+        with self.assertRaises(ValueError):
+            self.tracker.save("session", self.entry(date=(today_ist() + timedelta(days=1)).isoformat()))
+        self.tracker.save("session", self.entry())
+        with self.assertRaises(Conflict):
+            self.tracker.save("session", stale)
+        self.assertEqual(len(self.tracker.snapshot()["sessions"]), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

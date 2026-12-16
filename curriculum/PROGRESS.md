@@ -2,6 +2,8 @@
 
 ## How we track a session
 
+You can enter study blocks and score lessons from the [local dashboard](../dashboard/README.md), or send an update in your mentor chat. Both use this file.
+
 After each study block, add one row to the session log and update the corresponding day below. If we split a day across evenings or revisit an exercise, give each block its own row. Record the actual date and time in IST and the minutes spent. If you only remember the date, record it and leave the time or minutes unknown. The [semester timetable](SEMESTER.md) keeps the original planned slots.
 
 Record what you worked on, what you finished, and the evidence we have. A command you ran or a study block you tell me about can be marked **reported**. A test result I ran, output you shared, or an answer we reviewed can be marked **verified** with the specific evidence. A setup check by itself does not mark the learner exercise complete. Keep employer details and sensitive notes in your private workspace.

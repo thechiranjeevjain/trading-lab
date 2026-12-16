@@ -1,0 +1,17 @@
+# TradingLab study dashboard
+
+Start from the repository root in PowerShell. Python 3.10+ is the only runtime requirement.
+
+```powershell
+py -3 scripts/progress_dashboard.py --open
+```
+
+Or from WSL, run `python3 scripts/progress_dashboard.py` and open `http://127.0.0.1:8765/` in the Windows browser. If that port is in use, add `--port 8766` and open the URL printed in the terminal. Use Ctrl+C in the dashboard terminal to shut it down.
+
+1. Choose a day on the roadmap and select **Log session**. Enter the actual date, the block and what you did. Add minutes, time, a result or a next action when you know them.
+2. Once you have a study session, select **Mark lesson**. Score the six criteria from 0 to 2 and record your evidence. The dashboard marks **Passed** at 9/12 or higher when you confirm that all critical checks passed. It saves incomplete assessments as **Retry needed** with your next step and retains earlier attempts.
+3. Use **Refresh progress** after you or the mentor edits [PROGRESS.md](../curriculum/PROGRESS.md) outside the dashboard. The dashboard saves entries as reported. Review evidence with your mentor in chat to verify results.
+
+XP gives 10 points per actual study date and 40 per passed lesson. Extra sessions on the same date still count toward study time. Missing dates leave XP and lessons passed intact. Milestones are computed from recorded sessions and passed lessons.
+
+The server listens on loopback and saves to `curriculum/PROGRESS.md`. Data stays in that file. The dashboard uses no account, external assets or separate database. To test persistence and scoring without touching your progress, run `py -3 -m unittest discover -s scripts -p test_progress_dashboard.py`.

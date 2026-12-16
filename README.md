@@ -13,6 +13,16 @@ A private, 45-day Java 21 engineering semester using synthetic EUR/USD. The fixe
 | [Platform](docs/runbooks/PLATFORM.md) · [AWS](infrastructure/aws/README.md) | Optional local profiles and separately authorized cloud lab |
 | [Validation](VALIDATION.md) · [Scope](SCOPE.md) | Observed checks, limitations and reference coverage |
 
+## Study dashboard
+
+Open the local dashboard to log actual study blocks, mark lessons, and see the 45-day roadmap, milestones and XP. It uses [Progress](curriculum/PROGRESS.md) as its single record and needs only Python 3.10 or later.
+
+```powershell
+py -3 scripts/progress_dashboard.py --open
+```
+
+In WSL, use `python3 scripts/progress_dashboard.py`, then open `http://127.0.0.1:8765/`. Keep the dashboard process running while you use it. Press Ctrl+C in its terminal to stop it. See the [dashboard guide](dashboard/README.md) for logging and scoring.
+
 ## Run locally
 
 ```bash

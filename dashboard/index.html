@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Study progress · TradingLab</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script defer src="/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to study progress</a>
+  <header class="topbar">
+    <div class="shell topbar-content">
+      <a class="wordmark" href="/" aria-label="TradingLab dashboard">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>TradingLab
+      </a>
+      <nav aria-label="Dashboard">
+        <a href="#roadmap">Roadmap</a>
+        <a href="#activity">Study log</a>
+      </nav>
+      <button type="button" class="button primary" id="log-top">+ Log session</button>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="intro">
+      <div>
+        <h1>Study progress</h1>
+        <p>45 lessons · 114 planned hours · 16 Dec 2026 – 29 Jan 2027</p>
+      </div>
+      <button type="button" class="button refresh" id="refresh">Refresh progress</button>
+    </section>
+    <p class="toast" id="notice" role="status" hidden></p>
+    <section class="overview" aria-label="Progress summary">
+      <div class="summary">
+        <h2>Course completion</h2>
+        <p class="completion"><strong id="passed">—</strong><span> / 45 lessons passed</span></p>
+        <progress id="course-progress" max="45" value="0" aria-label="Lessons passed"></progress>
+        <div class="stats">
+          <div><strong id="time-logged">—</strong><span>Study time logged</span></div>
+          <div><strong id="study-days">—</strong><span>Active study dates</span></div>
+          <div><strong id="xp">—</strong><span>Learning XP</span></div>
+        </div>
+      </div>
+      <aside class="focus">
+        <h2 id="focus-label">Next lesson</h2>
+        <p class="focus-day" id="focus-day">Loading progress…</p>
+        <h3 id="focus-title"></h3>
+        <p id="focus-task"></p>
+        <p class="small" id="focus-note"></p>
+        <div class="focus-actions">
+          <button type="button" class="button primary" id="log-focus">Log session</button>
+          <button type="button" class="button secondary" id="mark-focus">Mark lesson</button>
+          <a id="brief" class="brief" href="/lesson/01" target="_blank" rel="noopener">Lesson brief ↗</a>
+        </div>
+      </aside>
+    </section>
+    <section class="panel" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="section-bar">
+        <div>
+          <h2 id="roadmap-title">Lesson roadmap</h2>
+          <p>Select a lesson to see its block and record work.</p>
+        </div>
+        <div class="legend" aria-label="Lesson status colors">
+          <span><i class="pending"></i>Pending</span><span><i class="started"></i>In progress</span>
+          <span><i class="done"></i>Passed</span><span><i class="retry"></i>Retry needed</span>
+        </div>
+      </div>
+      <div id="phases" class="phase-list"></div>
+    </section>
+    <div class="lower">
+      <section class="panel" aria-labelledby="milestones-title">
+        <h2 id="milestones-title">Milestones</h2>
+        <p class="section-note">10 XP per study date · 40 XP per passed lesson</p>
+        <ul id="milestones" class="milestones"></ul>
+      </section>
+      <section class="panel" id="activity" aria-labelledby="activity-title">
+        <div class="section-bar">
+          <div>
+            <h2 id="activity-title">Study log</h2>
+            <p>Actual sessions and assessment attempts in IST.</p>
+          </div>
+          <button type="button" class="button secondary" id="log-bottom">+ Log session</button>
+        </div>
+        <p id="empty-log" class="empty">Your first logged session will appear here.</p>
+        <div id="history-wrap" class="table-wrap" role="region" aria-label="Recorded study sessions" tabindex="0" hidden>
+          <table>
+            <thead><tr><th>Actual date</th><th>Block</th><th>Work and evidence</th><th>Time</th></tr></thead>
+            <tbody id="history"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="entry-form">
+      <div class="dialog-heading">
+        <div>
+          <p id="editor-lesson" class="small"></p>
+          <h2 id="editor-title">Log a study session</h2>
+        </div>
+        <button type="button" class="close" id="close-editor" aria-label="Close form">×</button>
+      </div>
+      <div class="two-columns">
+        <label>Lesson<select id="entry-day" required></select></label>
+        <label>Actual date (IST)<input id="entry-date" type="date" required></label>
+      </div>
+      <div id="session-fields">
+        <div class="two-columns">
+          <label>Study block<select id="entry-block" required></select></label>
+          <label>Minutes studied <span class="optional">Optional</span><input id="entry-minutes" type="number" inputmode="numeric" min="1" max="1440"></label>
+        </div>
+        <div class="two-columns">
+          <label>Start time (IST) <span class="optional">Optional</span><input id="entry-start" type="time"></label>
+          <label>End time (IST) <span class="optional">Optional</span><input id="entry-end" type="time"></label>
+        </div>
+        <label>What did you work on?<textarea id="entry-activity" maxlength="400" rows="3" required></textarea></label>
+      </div>
+      <div id="assessment-fields" hidden>
+        <fieldset id="rubric">
+          <legend>Score each criterion 0–2</legend>
+          <p class="small">0 unmet · 1 partial · 2 met</p>
+          <div id="rubric-rows"></div>
+        </fieldset>
+        <label class="inline-check"><input id="entry-critical" type="checkbox"> All critical checks passed</label>
+        <p class="small">A pass requires at least 9/12 and all critical checks.</p>
+      </div>
+      <label id="evidence-label"><span>Result or evidence</span><textarea id="entry-evidence" maxlength="400" rows="2" placeholder="Test result, commit, output or what got stuck"></textarea></label>
+      <label>Next action<input id="entry-next" maxlength="200" placeholder="What you will pick up next"></label>
+      <p id="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="button secondary" id="cancel-editor">Cancel</button>
+        <button type="submit" class="button primary" id="save-entry">Save session</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
