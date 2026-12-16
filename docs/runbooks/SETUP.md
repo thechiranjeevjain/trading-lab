@@ -25,7 +25,7 @@ In an elevated Windows PowerShell, run `wsl --list --online`, then `wsl --instal
 sudo apt update
 sudo apt install --no-install-recommends openjdk-21-jdk git ca-certificates curl unzip
 mkdir -p ~/src
-git clone /mnt/g/Codex/2026-12-16/read-the-attached-master-prompt-completely/outputs/trading-lab ~/src/trading-lab
+git clone /mnt/g/trading-lab ~/src/trading-lab
 cd ~/src/trading-lab
 ./scripts/verify.sh
 ./scripts/lesson.sh 01
