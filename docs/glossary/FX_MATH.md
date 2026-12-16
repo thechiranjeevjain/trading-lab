@@ -52,6 +52,10 @@ Use a wider or fractional representation if needed for half-tick midpoints and i
 
 TradingLab's synthetic pricing rule starts with the valid consolidated bid and ask. It widens both edges by `1 + floor(quantityEUR ÷ 100) + volatilityTicks`. It then moves both sides by the negative of `truncateTowardZero(bankInventoryEUR ÷ 100)` ticks. Positive inventory therefore moves both bank quotes down once the position reaches the skew threshold. Treat the constants as parameters of the exercise. [Market data](../../curriculum/day-06/README.md) · [Pricing](../../curriculum/day-07/README.md) · [RFQs](../../curriculum/day-08/README.md)
 
+**Worked bank quote.** Suppose the consolidated EUR/USD market is 110,020 bid and 110,025 ask in ticks. A 250 EUR request and a volatility input of 2 ticks add 5 ticks to each side of the spread. The bank is long 300 EUR, so inventory skew lowers each price by 3 ticks. The final bank quote is **110,012 bid and 110,027 ask**, or **1.10012 / 1.10027**. A client buy trades at the ask and reduces the bank's EUR inventory to 50 before any hedge.
+
+**Interview extension.** Ask whether the dealer can hedge the requested size at the displayed price. If the hedge consumes several levels, use their executable quantities and prices to estimate the weighted average hedge price for that side. Treat the estimate, quote expiry, and available inventory or credit as distinct inputs. Dealers can offset risk against later opposing client flow or hedge inventory externally. [BIS on FX dealer internalisation and liquidity](https://www.bis.org/publications/qr-201912/fx-trade-execution-complex-and-highly-fragmented)
+
 ## Days 09–10 · Position, P&L and hedge size
 
 Write the signs from the **bank's** perspective. For a trade at `priceTicks` and quantity `q`:
