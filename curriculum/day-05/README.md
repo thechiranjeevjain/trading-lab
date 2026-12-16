@@ -58,6 +58,20 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
 
+## Existing Java exercises
+
+Review Exercise 83's rejection and ownership rules in the existing H4 checkpoint reflection. Use the Course Schedule reference after the H2 attempt.
+
+- [83 · Pre-trade risk check](../../../TechStudyNotes/Concurrency/src/main/java/org/chijai/practice/problems/Exercise83PreTradeRisk.java) · [JUnit 83](../../../TechStudyNotes/Concurrency/src/test/java/org/chijai/practice/problems/Exercise83PreTradeRiskTest.java)
+
+<details>
+<summary>Review after your attempt</summary>
+
+- [Course Schedule](../../../TechStudyNotes/Codes/DSA10days/src/main/java/org/chijai/day8/graph/session2/CourseSchedule.java#L257)
+- [83 · Pre-trade risk reference](../../../TechStudyNotes/Codes/DSA10days/src/main/java/org/chijai/concurrency/Exercise83PreTradeRisk.java)
+
+</details>
+
 ## Exit ticket
 
 - [ ] Explain the central invariant in plain language.

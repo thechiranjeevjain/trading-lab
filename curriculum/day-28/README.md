@@ -62,6 +62,19 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
 
+## Existing Java exercises
+
+Use Exercise 67 as the thread-safety follow-up during the H2 cache drill. Keep the TradingLab LFU prompt as the first attempt.
+
+- [67 · Concurrent LFU](../../../TechStudyNotes/Concurrency/src/main/java/org/chijai/practice/problems/Exercise67ConcurrentLfuCache.java) · [JUnit 67](../../../TechStudyNotes/Concurrency/src/test/java/org/chijai/practice/problems/Exercise67ConcurrentLfuCacheTest.java)
+
+<details>
+<summary>Review after your attempt</summary>
+
+- [67 · Concurrent LFU reference](../../../TechStudyNotes/Codes/DSA10days/src/main/java/org/chijai/concurrency/Exercise67ConcurrentLfuCache.java)
+
+</details>
+
 ## Exit ticket
 
 - [ ] Explain the central invariant in plain language.

@@ -56,6 +56,21 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
 
+## Existing Java exercises
+
+Use 48 for the H2 LRU drill and 64 as the thread-safety question in the same block's viva. Use the TradingLab I/O contract when testing the daily prompt.
+
+- [48 · Manual LRU](../../../TechStudyNotes/Concurrency/src/main/java/org/chijai/practice/problems/Exercise48ManualLru.java) · [JUnit 48](../../../TechStudyNotes/Concurrency/src/test/java/org/chijai/practice/problems/Exercise48ManualLruTest.java)
+- [64 · Concurrent LRU](../../../TechStudyNotes/Concurrency/src/main/java/org/chijai/practice/problems/Exercise64ConcurrentLruCache.java) · [JUnit 64](../../../TechStudyNotes/Concurrency/src/test/java/org/chijai/practice/problems/Exercise64ConcurrentLruCacheTest.java)
+
+<details>
+<summary>Review after your attempt</summary>
+
+- [48 · LRU cache implementation](../../../TechStudyNotes/Codes/DSA10days/src/main/java/org/chijai/day4/LinkedList/session3/LruCache.java#L114)
+- [64 · Concurrent LRU reference](../../../TechStudyNotes/Codes/DSA10days/src/main/java/org/chijai/concurrency/Exercise64ConcurrentLruCache.java)
+
+</details>
+
 ## Exit ticket
 
 - [ ] Explain the central invariant in plain language.

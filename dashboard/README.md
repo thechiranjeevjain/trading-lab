@@ -16,6 +16,8 @@ Open **Senior rounds** for the timed interviews and practical assessments. Filte
 
 Select a lesson on the roadmap and click **DSA question** to open the exact warm-up, coding prompt and expected outputs for that day. Round-only days point to their scheduled assessment. [Full question bank](../curriculum/DSA.md)
 
+For matching lessons, **Existing Java exercises** shows the blank exercise and JUnit links. Open **Review after your attempt** to compare with the separate implementation. The links open read-only views of Java files in the sibling `TechStudyNotes` checkouts. Edit and run practice in your IDE. From the `Concurrency` checkout, run `.\judge.cmd 09` with the exercise ID you selected. Use the lesson's existing timebox and record the session once.
+
 XP gives 10 points per actual study date and 40 per passed lesson. Extra sessions on the same date still count toward study time. Missing dates leave XP and lessons passed intact. Milestones are computed from recorded sessions and passed lessons.
 
 The server listens on loopback and saves to `curriculum/PROGRESS.md`. Data stays in that file. The dashboard uses no account, external assets or separate database. To test persistence and scoring without touching your progress, run `py -3 -m unittest discover -s scripts -p test_progress_dashboard.py`.

@@ -8,6 +8,8 @@ import re
 from urllib.parse import unquote
 from xml.etree import ElementTree
 
+from progress_dashboard import STUDY_SOURCE, read_study_links, study_source
+
 ROOT = Path(__file__).resolve().parents[1]
 GENERATED = {"target", ".git", ".lab-state", ".venv", ".terraform", "private"}
 
@@ -29,9 +31,12 @@ def check_timetable():
     total = 0
     tests = set()
     hour_bounds = {}
+    linked_lessons = 0
     for n in range(1, 46):
         path = lesson(n)
         body = path.read_text(encoding="utf-8")
+        resources = read_study_links(body, n)
+        linked_lessons += bool(resources["practice"] or resources["review"])
         assert body.count("- [ ] ") == 6, path
         assert all(section in body for section in ("## Ten-minute reading", "## DSA and viva", "## Assignment and acceptance")), path
         assert len(re.findall(r"^\d\. .*Follow-up:", body, re.M)) == 3, path
@@ -75,6 +80,7 @@ def check_timetable():
     questions = (ROOT / "curriculum/DSA.md").read_text(encoding="utf-8")
     assert re.findall(r"(?m)^## Day (\d{2}) — ", questions) == [f"{day:02d}" for day in range(1, 46)]
     print("45 daily entries in the DSA question bank")
+    print(f"{linked_lessons} lessons with linked Java practice or review")
     print(f"{len(lessons)} lessons, {total} hourly blocks and calendar events, {len(tests)} matching suites")
 
 
@@ -103,10 +109,23 @@ def check_senior_rounds(hour_bounds):
 
 def local_links():
     count = 0
+    study_count = 0
+    missing_checkouts = set()
     for file in markdown_files():
         doc = file.read_text(encoding="utf-8")
         for target in re.findall(r"\]\(([^)\s]+)\)", doc):
             if "://" in target or target.startswith("mailto:"):
+                continue
+            if study := STUDY_SOURCE.fullmatch(target):
+                dest, line = study_source(ROOT, target)
+                checkout = ROOT.parent / "TechStudyNotes" / study["repo"]
+                if checkout.is_dir():
+                    assert dest.is_file(), f"{file.relative_to(ROOT)}: missing {target}"
+                    if line is not None:
+                        assert line <= len(dest.read_text(encoding="utf-8").splitlines()), target
+                    study_count += 1
+                else:
+                    missing_checkouts.add(study["repo"])
                 continue
             path, _, anchor = unquote(target).partition("#")
             dest = (file.parent / path).resolve() if path else file
@@ -117,6 +136,9 @@ def local_links():
                 assert anchor in slugs, f"{file.relative_to(ROOT)}: missing anchor {target}"
             count += 1
     print(f"{count} local Markdown links checked")
+    print(f"{study_count} linked Java files checked")
+    if missing_checkouts:
+        print(f"Optional sibling checkouts unavailable: {', '.join(sorted(missing_checkouts))}")
 
 def markdown_files():
     for directory, subdirectories, files in os.walk(ROOT):

@@ -74,6 +74,21 @@ function renderSummary() {
   }));
 }
 
+function studyRows(rows) {
+  return rows.map((links) => {
+    const row = element("li");
+    for (const { label, href } of links) {
+      if (row.hasChildNodes()) row.append(" · ");
+      const link = element("a", label + " ↗");
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noopener";
+      row.append(link);
+    }
+    return row;
+  });
+}
+
 function renderFocus() {
   const choice = selectedDay();
   const next = ui.data.days.find((day) => day.status !== "Passed");
@@ -91,6 +106,14 @@ function renderFocus() {
     : `Planned ${datestr(choice.planned)}${upcoming ? ` · ${upcoming.time} IST` : ""}`;
   byId("brief").href = `/lesson/${pad(choice.day)}`;
   byId("dsa-brief").href = `/dsa/${pad(choice.day)}`;
+  const { usage, practice, review } = choice.studyLinks;
+  byId("study-links").hidden = !practice.length && !review.length;
+  byId("study-links-usage").textContent = usage;
+  byId("study-practice").hidden = !practice.length;
+  byId("study-practice").replaceChildren(...studyRows(practice));
+  byId("study-review").open = false;
+  byId("study-review").hidden = !review.length;
+  byId("study-references").replaceChildren(...studyRows(review));
   byId("mark-focus").hidden = choice.status === "Passed";
   const scheduled = ui.data.rounds.filter((round) => round.day === choice.day);
   const roundLinks = byId("focus-rounds");

@@ -2,6 +2,7 @@
 import argparse
 from datetime import date, datetime, time, timedelta, timezone
 import hashlib
+from html import escape
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -27,6 +28,46 @@ PHASES = (
     (27, 33, "Distributed systems"), (34, 40, "Platform and diagnostics"), (41, 45, "Capstone and mocks"),
 )
 CONTENT_TYPES = {"index.html": "text/html", "dashboard.css": "text/css", "dashboard.js": "text/javascript"}
+STUDY_SOURCE = re.compile(
+    r"\.\./\.\./\.\./TechStudyNotes/(?P<repo>Concurrency|Codes/DSA10days)/"
+    r"(?P<file>src/(?:main|test)/java/(?:[\w-]+/)*[\w-]+\.java)(?:#L(?P<line>[1-9]\d*))?"
+)
+
+
+def study_source(root, target):
+    match = STUDY_SOURCE.fullmatch(target)
+    if match is None:
+        raise ValueError(f"Invalid study link: {target}")
+    checkout = root.parent / "TechStudyNotes" / match["repo"]
+    source = (checkout / match["file"]).resolve()
+    if not source.is_relative_to(checkout.resolve()):
+        raise ValueError(f"Study link leaves its checkout: {target}")
+    return source, int(match["line"]) if match["line"] else None
+
+
+def read_study_links(doc, day):
+    section = re.search(r"(?ms)^## Existing Java exercises\n+(.*?)(?=^## |\Z)", doc)
+    if section is None:
+        return {"usage": "", "practice": [], "review": []}
+    before, _, review = section[1].partition("<details>")
+    usage = before.split("\n\n", 1)[0]
+    groups = {"usage": usage}
+    index = 0
+    for group, snippet, checkout in (("practice", before, "Concurrency"), ("review", review, "Codes/DSA10days")):
+        groups[group] = []
+        for row in re.findall(r"(?m)^- (.+)$", snippet):
+            links = []
+            for label, target in re.findall(r"\[([^\]]+)\]\(([^)\s]+)\)", row):
+                source = STUDY_SOURCE.fullmatch(target)
+                if source is None or source["repo"] != checkout:
+                    raise ValueError(f"Invalid study link on Day {day:02d}: {target}")
+                index += 1
+                fragment = f"#L{source['line']}" if source["line"] else ""
+                links.append({"label": label, "target": target, "href": f"/study-source/{day:02d}/{index}{fragment}"})
+            if not links:
+                raise ValueError(f"Missing study link on Day {day:02d}: {row}")
+            groups[group].append(links)
+    return groups
 
 
 class Conflict(ValueError):
@@ -148,7 +189,8 @@ class Tracker:
         title = doc.splitlines()[0].split(" — ")[-1]
         hours = re.findall(r"^\| (H\d) \| ([^|]+) \| ([^|]+) \|", doc, re.M)
         return {"title": title, "hours": [{"block": block, "time": when.strip(), "task": task.strip()}
-                                        for block, when, task in hours]}
+                                        for block, when, task in hours],
+                "studyLinks": read_study_links(doc, number)}
 
     def read(self):
         data = self.path.read_bytes()
@@ -348,6 +390,13 @@ def create_server(root=ROOT, port=8765):
             if lesson:
                 content = (root / "curriculum" / f"day-{lesson[1]}" / "README.md").read_bytes()
                 return self.respond(HTTPStatus.OK, content, "text/plain")
+            study = re.fullmatch(r"/study-source/(0[1-9]|[1-3]\d|4[0-5])/([1-9]\d{0,2})", path)
+            if study:
+                links = tracker.lessons[int(study[1]) - 1]["studyLinks"]
+                items = [item for group in ("practice", "review") for row in links[group] for item in row]
+                index = int(study[2]) - 1
+                if index < len(items):
+                    return self.study_page(items[index])
             drill = re.fullmatch(r"/dsa(?:/(0[1-9]|[1-3]\d|4[0-5]))?", path)
             if drill:
                 questions = (root / "curriculum" / "DSA.md").read_text(encoding="utf-8")
@@ -360,6 +409,21 @@ def create_server(root=ROOT, port=8765):
                 content = (root / "curriculum" / "SENIOR_ROUNDS.md").read_bytes()
                 return self.respond(HTTPStatus.OK, content, "text/plain")
             return self.json_reply(HTTPStatus.NOT_FOUND, {"error": "Page not found."})
+
+        def study_page(self, item):
+            try:
+                source, _ = study_source(root, item["target"])
+                lines = source.read_text(encoding="utf-8").splitlines()
+            except (ValueError, OSError):
+                return self.json_reply(HTTPStatus.NOT_FOUND, {"error": "The linked Java file is unavailable."})
+            title = escape(item["label"])
+            code = "\n".join(f'<span id="L{number}">{escape(line)}</span>' for number, line in enumerate(lines, 1))
+            page = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · TradingLab</title><link rel="stylesheet" href="/dashboard.css"></head>
+<body><main class="shell source-page"><h1>{title}</h1>
+<p><code>{escape(str(source))}</code></p><pre><code>{code}</code></pre></main></body></html>"""
+            return self.respond(HTTPStatus.OK, page.encode("utf-8"), "text/html")
 
         def do_POST(self):
             origin = f"http://127.0.0.1:{self.server.server_port}"

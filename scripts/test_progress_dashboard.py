@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from progress_dashboard import Conflict, EMPTY, ROOT, Tracker, row, today_ist
+from progress_dashboard import Conflict, EMPTY, ROOT, Tracker, read_study_links, row, today_ist
 
 
 class DashboardTrackerTest(unittest.TestCase):
@@ -93,6 +93,17 @@ class DashboardTrackerTest(unittest.TestCase):
         data["variant"] = "People manager"
         result = self.tracker.save("round", data)
         self.assertEqual(result["roundAttempts"][0]["variant"], "People manager")
+
+    def test_study_links_keep_blank_exercises_and_junit_apart_from_references(self):
+        doc = (ROOT / "curriculum/day-16/README.md").read_text(encoding="utf-8")
+        links = read_study_links(doc, 16)
+        self.assertEqual([[item["label"] for item in group] for group in links["practice"]],
+                         [["48 · Manual LRU", "JUnit 48"], ["64 · Concurrent LRU", "JUnit 64"]])
+        self.assertEqual([group[0]["href"] for group in links["review"]],
+                         ["/study-source/16/5#L114", "/study-source/16/6"])
+        misplaced = doc.replace("../../../TechStudyNotes/Concurrency/", "../../../TechStudyNotes/Codes/DSA10days/", 1)
+        with self.assertRaisesRegex(ValueError, "Invalid study link"):
+            read_study_links(misplaced, 16)
 
 
 if __name__ == "__main__":

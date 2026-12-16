@@ -67,6 +67,13 @@ progress::-moz-progress-bar { background: var(--amber); }
 #focus-note { margin-top: 5px; }
 .focus-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 17px; }
 .focus-rounds { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: .82rem; }
+.study-links { border-top: 1px solid #c9dac8; margin-top: 16px; padding-top: 12px; }
+.study-links ul { margin: 6px 0; padding-left: 1.25rem; font-size: .84rem; }
+.study-links summary { cursor: pointer; font-size: .84rem; }
+.source-page { padding-block: 24px; }
+.source-page p { overflow-wrap: anywhere; }
+.source-page pre { overflow: auto; padding: 16px; background: #fff; border: 1px solid #d7e3d4; }
+.source-page pre span:target { background: #faf0c3; }
 .brief { display: inline-block; font-size: .84rem; font-weight: 620; margin-left: 3px; text-decoration: none; }
 .small, .section-note { color: var(--muted); font-size: .84rem; line-height: 1.4; }
 .panel { border: 1px solid var(--edge); background: var(--surface); }

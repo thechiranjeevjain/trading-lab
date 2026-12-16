@@ -58,6 +58,21 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
 
+## Existing Java exercises
+
+Use 09 in the H1 queue lab and 23 in the H3 worker-pool lab to compare contracts or test cases after your own implementation. TradingLab's acceptance suite still determines the lesson result.
+
+- [09 · Bounded Blocking Queue](../../../TechStudyNotes/Concurrency/src/main/java/org/chijai/practice/problems/Exercise09BoundedBlockingQueue.java) · [JUnit 09](../../../TechStudyNotes/Concurrency/src/test/java/org/chijai/practice/problems/Exercise09BoundedBlockingQueueTest.java)
+- [23 · Fixed Thread Pool](../../../TechStudyNotes/Concurrency/src/main/java/org/chijai/practice/problems/Exercise23FixedThreadPool.java) · [JUnit 23](../../../TechStudyNotes/Concurrency/src/test/java/org/chijai/practice/problems/Exercise23FixedThreadPoolTest.java)
+
+<details>
+<summary>Review after your attempt</summary>
+
+- [09 · Bounded Blocking Queue reference](../../../TechStudyNotes/Codes/DSA10days/src/main/java/org/chijai/concurrency/BoundedBlockingQueue.java)
+- [23 · Fixed Thread Pool reference](../../../TechStudyNotes/Codes/DSA10days/src/main/java/org/chijai/concurrency/Exercise23FixedThreadPool.java)
+
+</details>
+
 ## Exit ticket
 
 - [ ] Explain the central invariant in plain language.

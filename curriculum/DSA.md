@@ -2,6 +2,8 @@
 
 Use the scheduled H2 slot. Each practice day has one recall question and one Java problem with a checkable result. For 20 minutes, use 3 minutes to recall, 14 to solve, and 3 to test and explain complexity. For 30 minutes use 5, 20, and 5. Shorter slots are labelled below. Open cold round prompts when their timer starts. Scores and completion depend on your own attempt.
 
+The lesson brief and dashboard show **Existing Java exercises** on days with matching local practice or review files. Use the links within the scheduled time and open the references after your attempt.
+
 ## Day 01 — Two Sum
 
 **H2 · 20 min. Warm-up.** If the current value is 3 and the target is 7, what other value must already have appeared?

@@ -65,6 +65,17 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
 
+## Existing Java exercises
+
+Use the existing H2 DSA block for edit distance and its review.
+
+<details>
+<summary>Review after your attempt</summary>
+
+- [Edit distance](../../../TechStudyNotes/Codes/DSA10days/src/main/java/org/chijai/day9/dp/session2/EditDistance.java#L817)
+
+</details>
+
 ## Exit ticket
 
 - [ ] Explain the central invariant in plain language.

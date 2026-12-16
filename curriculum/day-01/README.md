@@ -60,6 +60,17 @@ Use the [exact Day 01 question and test cases](../DSA.md#day-01--two-sum).
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
 
+## Existing Java exercises
+
+Use the existing H2 DSA block. Keep TradingLab's empty-result and full integer-range requirements when comparing your attempt with the older version.
+
+<details>
+<summary>Review after your attempt</summary>
+
+- [Two Sum for an unsorted array](../../../TechStudyNotes/Codes/DSA10days/src/main/java/org/chijai/day1/Arrays/session2/Three3Sum2Sum.java#L366)
+
+</details>
+
 ## Exit ticket
 
 - [ ] Explain the central invariant in plain language.
