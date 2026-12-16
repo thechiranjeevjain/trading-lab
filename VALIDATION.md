@@ -32,3 +32,9 @@ The aggregate learner exercise profile is intended to fail on the starter. Use `
 Windows had no installed WSL Linux distribution, and the Docker client could not reach the daemon. Image build/start, Compose service runtime, PostgreSQL execution, kind application and Kubernetes restart/rollback remain unverified. Kafka runtime evidence used a local Java broker with the same Kafka version. The optional Ollama response and hosted GitHub Actions workflow were outside this local run. The AWS provider test and Moto traffic were mocked throughout. No live cloud or trading calls, registry publication, Git push or recruiter contact occurred.
 
 See [scope](SCOPE.md) for the limitations of each implementation and the learning extensions.
+
+## Senior rounds update
+
+The updated timetable and calendar were checked against all 114 existing hourly slots. The checker verified 21 round assignments totaling 800 minutes within those slots, interval boundaries, no overlap, and the two additional learner/reference test-suite pairs. On Windows, the three learner smoke tests passed, the four supplemental learner cases reached their expected TODO exceptions, and all 69 reference tests passed.
+
+The SQL fixture and reference queries ran in PostgreSQL compiled to WebAssembly. The repeatable seed, ranking result, two EXPLAIN plans and sequential duplicate/conflict outcomes passed. The Docker-hosted two-session concurrency exercise and kind rollout remain unverified on this host. The dashboard was exercised on an isolated progress copy; see the [dashboard guide](dashboard/README.md).

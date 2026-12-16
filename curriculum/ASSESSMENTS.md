@@ -1,5 +1,7 @@
 # Assessments and grading
 
+The [senior interview rounds](SENIOR_ROUNDS.md) add specific prompts, evidence and six-part rubrics within the existing hours. Use **Senior rounds → Log attempt** in the dashboard to keep a separate history from daily exit tickets.
+
 ## Baseline diagnostic
 
 Take 10 minutes before studying (Day 1 H1, during the invariant block). Record your predictions before running anything.
@@ -41,8 +43,10 @@ Substitute one of these into a catch-up slot when its underlying pattern was a m
 
 - **Day 42 Systems I, 45 minutes.** Given named jobs and a map of dependencies, return a stable schedule, reject cycles and missing parents. Then describe bounded concurrency, failure propagation and descendant cancellation. Alternate: implement a bounded blocking queue with interruptible put/take and close.
 - **Day 42 Systems II, 45 minutes.** Copy a stable file with disjoint positional ranges. Handle empty and odd-tail input, partial IO, failed worker, interruption and final publish. Alternate: implement a versioned map with floor-version lookups and bounded retention.
-- **Day 43 HLD, 45 minutes.** Choose resilient backup or FX execution. Start from 100 events/s, 100 B average, 24h and two copies. Draw data/control boundaries, separate ack from publish and protect restores or quote retries. Explain capacity, RTO, one failure and one SLO.
-- **Day 43 DSA and debugging, 45 minutes total.** Use 28 minutes for cheapest path under K stops, 12 for OS/JVM diagnosis, 5 to summarize. A synthetic capture shows one runnable thread, 12 blocked workers, 32% CPU, almost no major-GC pause, and flat page faults. State first hypothesis and next observations to validate it. Consider the counterfactual of high CPU and no blocked threads.
+- **Days 12 and 22 Java coding, 45 minutes each.** Use a fresh problem and candidate-authored tests. Day 15 adds a full-hour two-problem OA.
+- **Day 32 backup HLD, 45 minutes.** Design incremental backup, isolate tenants, and defend observed recovery and metadata failure assumptions.
+- **Days 33 and 37 operations.** Diagnose a production-style incident, then rehearse a controlled release and rollback in the disposable lab.
+- **Day 43 HLD, two 45-minute rounds.** Design bank FX pricing and execution in H1, then an unfamiliar multi-tenant service in H2. Use the Day 33 incident for independent diagnosis evidence.
 - **Day 44 HM, 45 minutes.** Use two private stories. Spend 8 minutes on context/ownership, 15 on design/availability trade-offs, 10 on incident/rollout, 7 on mentoring or influence and 5 on fit and questions. [Private template](../docs/interviews/HIRING_MANAGER.md)
 - **Day 45 integrated oral and demo.** Trace customer action through market data, bank fill, venue hedge, forced journal and byte-exact restore. Explain stale quote, duplicate grant, interrupted worker, truncated frame and why a rolling stateless deployment differs from a one-writer deployment.
 

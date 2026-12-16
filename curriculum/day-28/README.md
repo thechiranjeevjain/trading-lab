@@ -19,7 +19,13 @@ Use a bounded replay window. If the cursor is too old, send a complete snapshot 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
 | H1 | 06:30–07:30 | Add minimal client stream endpoint or CLI events; query current book/trades | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Bounded quote-feed snapshot and cursor contract |
-| H2 | 20:45–21:45 | Test slow consumer, bounded buffers and snapshots; DSA cache; connect whole vertical slice | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | Slow-subscriber reconnect, too-old cursor and current quote evidence |
+| H2 | 20:45–21:45 | Verify stream bounds and practise Java/Spring service fluency | 00–10 slow-subscriber tests · 10–35 Java and Spring failure-boundary round · 35–55 cache DSA and evidence · 55–60 break | Stream results, bounded retry/deadline and transaction decision, cache trace |
+
+## Senior interview rounds
+
+- H2 · 25 min · [Core Java and Spring service fluency](../SENIOR_ROUNDS.md#java-service)
+
+Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 ## Ten-minute reading
 

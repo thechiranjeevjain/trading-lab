@@ -6,4 +6,6 @@ Keep learner changes in the root build. Reference code is opt-in. Preserve red e
 
 When the learner reports work or we review a study block, update [progress](curriculum/PROGRESS.md) with actual IST date/time when known, minutes, activity, result, and evidence. Label reported work and verified results. Preserve prior attempts and mark a pass only when the score and critical checks support it. The timetable is planning evidence.
 
+Score timed attempts with the specific [senior-round rubric](curriculum/SENIOR_ROUNDS.md). Save marks and critical-check evidence under Senior round attempts. Record minutes there only when the same minutes have yet to be included in the session log.
+
 Use synthetic data. Do not connect to trading venues, place orders, publish the repo, message recruiters, call live cloud APIs or grant operators mutation authority without the specific scope and approval applicable to the action. Operations tools are read-only. Do not move confidential project notes into Git. See the assessment rubric for scoring and the named sandbox runbook for destructive local simulations.

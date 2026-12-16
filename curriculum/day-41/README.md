@@ -19,7 +19,13 @@ Venue fills and OTC client fills are different events. The teaching demo journal
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
 | H1 | 06:30–07:30 | Run compact end-to-end demo: market data → quote → trade → hedge → journal → backup | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | RFQ ID, client price, hedge fill and journal watermark |
-| H2 | 20:45–21:45 | Restore from backup and record benchmark/metrics/limitations; prepare truthful portfolio README; commit | 00–10 tests · 10–30 DSA · 30–45 career draft or tracker · 45–55 viva/commit · 55–60 break | Persisted manifest restore, byte comparison and portfolio draft |
+| H2 | 20:45–21:45 | Verify restore, then complete a take-home-style handoff | 00–10 restore and byte check · 10–25 capture benchmark and limitations · 25–50 reviewable handoff round or full-stack variant · 50–55 next action and commit · 55–60 break | Byte comparison, measured limits, one reviewable diff and reproducible handoff |
+
+## Senior interview rounds
+
+- H2 · 25 min · [Capstone take-home and handoff](../SENIOR_ROUNDS.md#portfolio-handoff)
+
+Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 ## Ten-minute reading
 
@@ -45,6 +51,8 @@ Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes o
 The exercise starts red. Read the assertion or exception, capture a failing case, and run it again after your implementation. Produce one clean trace and one forced failure trace with journal and restored byte checks.
 
 ## DSA and viva
+
+H2 uses the reviewable handoff round. The DSA drill below is an optional substitution in a review slot.
 
 **DSA (20 min in H2).** Recover an itinerary from directed tickets.
 

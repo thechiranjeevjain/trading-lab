@@ -21,7 +21,13 @@ Define metrics for rates, queue depth, lag, latency distributions and GC alongsi
 | H1 | 07:30–08:30 | Draw bank–venue–journal–bus architecture and failure boundaries | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | Bank/venue architecture and failure-boundary diagram |
 | H2 | 08:30–09:30 | Define SLOs, metrics (queue lag, P99, throughput, GC), logs, traces and alerts | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | SLO definition and metric names/units |
 | H3 | 09:30–10:30 | Instrument app and create minimal Prometheus/Grafana configuration or local metrics view | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | Scrape/readiness output and dashboard observation |
-| H4 | 10:30–11:30 | Run fault scenario, diagnose via metrics; interview mock and checkpoint 5 | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | Induced lab symptom, diagnosis and checkpoint score |
+| H4 | 10:30–11:30 | Production incident diagnosis, mitigation and communication | 00–05 open incident · 05–50 incident response and recovery round · 50–55 checkpoint score and postmortem · 55–60 break | Impact, rival hypotheses, measured or simulated mitigation, recovery check and update |
+
+## Senior interview rounds
+
+- H4 · 45 min · [Production incident and communication](../SENIOR_ROUNDS.md#production-incident)
+
+Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 ## Ten-minute reading
 

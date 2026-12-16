@@ -21,7 +21,13 @@ Expose health, depth, lag, checksum and logs through narrow tools with a budget.
 | H1 | 07:30–08:30 | Review real AWS procedure, optional actual deployment ONLY with separate explicit cost/credential approval | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | Cost approval boundary and dedicated scope review |
 | H2 | 08:30–09:30 | Implement metrics/logs/queue/checksum inspection APIs as read-only | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | Synthetic health/depth/lag/checksum tool evidence |
 | H3 | 09:30–10:30 | Expose MCP tools and deterministic fake-agent integration; test authorization boundaries | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | Read-only MCP transcript and rejected unknown call |
-| H4 | 10:30–11:30 | Practice cloud/DevOps interview; build runbook and CI check; checkpoint 6 | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | Operator runbook, score and one falsification test |
+| H4 | 10:30–11:30 | Authorization, trust boundaries and cloud/agent checkpoint | 00–05 open access scenario · 05–35 defensive access review and tests · 35–50 cloud/MCP checkpoint and runbook · 50–55 evidence · 55–60 break | Allowed read, denied cross-tenant read, audit sketch and read-only tooling evidence |
+
+## Senior interview rounds
+
+- H4 · 30 min · [Authorization and trust-boundary review](../SENIOR_ROUNDS.md#security-review)
+
+Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 ## Ten-minute reading
 
@@ -47,6 +53,8 @@ Start with [the lab notes](../../docs/runbooks/AGENT.md). Spend five minutes on 
 The exercise starts red. Read the assertion or exception, capture a failing case, and run it again after your implementation. Enumerate tools with the MCP client. Verify unknown names and excess calls yield errors without mutation.
 
 ## DSA and viva
+
+The ordinary DSA drill remains in H2. H4 uses the defensive authorization round.
 
 **DSA (30 min in H2).** Find a prefix dictionary suggestion with a trie.
 

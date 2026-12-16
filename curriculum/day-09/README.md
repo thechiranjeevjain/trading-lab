@@ -19,7 +19,9 @@ Signed base and quote balances provide marked value in a consistent unit. Realiz
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
 | H1 | 07:00–08:00 | Book client trades against bank; inventory changes; mark-to-market and realized P&L convention | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Signed base/cash ledger and cost-basis explanation |
-| H2 | 08:00–09:00 | Reconcile fills, currency signs and exposure; hash map DSA; referral follow-up | 00–10 tests · 10–30 DSA · 30–45 career draft or tracker · 45–55 viva/commit · 55–60 break | Position reconciliation, selected duplicate trace and private tracker entry |
+| H2 | 08:00–09:00 | Reconcile positions, hash-map drill and influence story | 00–10 tests · 10–30 DSA · 30–45 write influence/conflict story · 45–55 viva or referral note · 55–60 break | Trade reconciliation plus a private example of influence and disagreement |
+
+Use the [six-story checklist](../SENIOR_ROUNDS.md#story-preparation) for today's private career block.
 
 ## Ten-minute reading
 

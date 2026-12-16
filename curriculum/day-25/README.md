@@ -21,7 +21,13 @@ FIX session logon, heartbeat, sequencing and resend are distinct from business o
 | H1 | 07:30–08:30 | Create local QuickFIX/J initiator/acceptor; learn session sequence, heartbeat, execution report | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | Loopback FIX session and Logon trace |
 | H2 | 08:30–09:30 | Send synthetic message and process response; test duplicate/expired client action | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | NewOrderSingle to ExecutionReport and duplicate ID outcome |
 | H3 | 09:30–10:30 | Add simple socket lab TCP vs UDP; observe local traffic with available Linux tools | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | Local TCP frame and UDP datagram observation |
-| H4 | 10:30–11:30 | DSA graph drill; checkpoint 4: explain FIX vs Kafka vs direct transport; commit | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | FIX/Kafka comparison and checkpoint grade |
+| H4 | 10:30–11:30 | E-trading protocol round and checkpoint on transports | 00–05 open scenario · 05–30 FIX/late RFQ recovery round · 30–45 FIX vs Kafka vs TCP viva · 45–55 checkpoint grade and commit · 55–60 break | Session and trade reconciliation trace, venue risk escalation and checkpoint grade |
+
+## Senior interview rounds
+
+- H4 · 25 min · [E-trading protocol and recovery](../SENIOR_ROUNDS.md#trading-connectivity)
+
+Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 ## Ten-minute reading
 

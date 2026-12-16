@@ -18,8 +18,16 @@ A senior interview distinguishes personal ownership and team work, decision evid
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:00–08:00 | Draft two truthful project deep dives; design choices, metrics, incidents, mentoring and impact | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | Two private story outlines with personal ownership and evidence |
-| H2 | 08:00–09:00 | 45-minute HM mock with follow-up; prepare why Rubrik, why FX, compensation and notice period; referral review | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | HM score, truthful scale answer and actionable follow-up notes |
+| H1 | 07:00–08:00 | Prepare six truthful stories and two project deep dives | 00–10 pick relevant examples · 10–30 sharpen six stories · 30–45 rehearse two project deep dives · 45–55 check evidence and team ownership · 55–60 break | Six private story prompts, two defensible project narratives and disclosable evidence |
+| H2 | 08:00–09:00 | Hiring-manager, behavioural and project deep-dive round | 00–05 open hiring scenario · 05–50 behavioural and project deep dive · 50–55 score, fit and recruiter follow-up · 55–60 notes | HM score, truthful outcome evidence, technical trade-off and next action |
+
+## Senior interview rounds
+
+- H2 · 45 min · [Hiring-manager and behavioural loop](../SENIOR_ROUNDS.md#behavioural)
+
+Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
+
+Use the [six-story checklist](../SENIOR_ROUNDS.md#story-preparation) for today's private career block.
 
 ## Ten-minute reading
 

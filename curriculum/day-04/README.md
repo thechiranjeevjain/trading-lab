@@ -21,7 +21,13 @@ The ID directory locates a level. The reference scans within that level to retai
 | H1 | 07:30–08:30 | Implement cancellation and order-ID index | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | Cancellation state table and index sketch |
 | H2 | 08:30–09:30 | Test duplicate ID, partial cancellation, invalid quantities and price ticks | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | Duplicate, partial cancel and invalid quantity trace |
 | H3 | 09:30–10:30 | Implement synthetic client generator and deterministic event seed; test conservation | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | Reproducible seed log and quantity conservation total |
-| H4 | 10:30–11:30 | Practical: match and cancel orders end-to-end; DSA interval exercise; resume/referral draft and commit | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | Closed-book trace, interval drill and application-material draft |
+| H4 | 10:30–11:30 | Lifecycle practical and recruiter screen | 00–05 reset · 05–30 match/cancel and interval review · 30–45 recruiter mock · 45–55 record feedback and commit · 55–60 break | Match/cancel trace, recruiter pitch, three evidence claims and round-format questions |
+
+## Senior interview rounds
+
+- H4 · 15 min · [Recruiter and role fit](../SENIOR_ROUNDS.md#recruiter)
+
+Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 ## Ten-minute reading
 

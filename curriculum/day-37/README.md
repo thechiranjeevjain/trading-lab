@@ -19,7 +19,13 @@ CI checks baseline and separate reference. Deployment uses a single-writer persi
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
 | H1 | 07:00–08:00 | Practice rolling update, config/secrets, rollback; write CI build/test/image workflow | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Rendered rollout manifests, CI run or equivalent local check |
-| H2 | 08:00–09:00 | Inspect resource limits and readiness failures; DSA; commit | 00–10 tests · 10–30 DSA · 30–45 career draft or tracker · 45–55 viva/commit · 55–60 break | Readiness failure evidence and rollback observation |
+| H2 | 08:00–09:00 | Controlled rollout, failed readiness and rollback | 00–05 prepare owned lab · 05–35 controlled rollout and rollback round · 35–50 deployment DSA or recruiter prep · 50–55 record evidence · 55–60 break | Readiness failure and rollback evidence with environment and abort criteria |
+
+## Senior interview rounds
+
+- H2 · 30 min · [Controlled rollout and rollback](../SENIOR_ROUNDS.md#release-rollback)
+
+Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 ## Ten-minute reading
 

@@ -106,8 +106,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20261219T103000
 DTEND;TZID=Asia/Kolkata:20261219T113000
 SUMMARY:TradingLab Day 04 H4 — Order lifecycle (4h)
-DESCRIPTION:Practical: match and cancel orders end-to-end\; DSA interval ex
- ercise\; resume/referral draft and commit
+DESCRIPTION:Lifecycle practical and recruiter screen
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -165,8 +164,8 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20261221T204500
 DTEND;TZID=Asia/Kolkata:20261221T214500
 SUMMARY:TradingLab Day 06 H2 — FX market data (2h)
-DESCRIPTION:Aggregate bid/ask for EUR/USD\, validate crossed/stale data\; s
- liding-window drill\; commit
+DESCRIPTION:Validate stale/crossed data\, sliding-window DSA and ownership
+  story
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -225,8 +224,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20261224T080000
 DTEND;TZID=Asia/Kolkata:20261224T090000
 SUMMARY:TradingLab Day 09 H2 — Bank execution and P&L (2h)
-DESCRIPTION:Reconcile fills\, currency signs and exposure\; hash map DSA\;
-  referral follow-up
+DESCRIPTION:Reconcile positions\, hash-map drill and influence story
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -313,8 +311,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T093000
 DTEND;TZID=Asia/Kolkata:20261227T103000
 SUMMARY:TradingLab Day 12 H3 — DAG scheduler and fairness (4h)
-DESCRIPTION:Practice fair reader-writer lock or group access\; compare star
- vation and interruption
+DESCRIPTION:Compare fair access and verify the scheduler's failure boundary
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -323,8 +320,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T103000
 DTEND;TZID=Asia/Kolkata:20261227T113000
 SUMMARY:TradingLab Day 12 H4 — DAG scheduler and fairness (4h)
-DESCRIPTION:Test deterministic concurrency and fail-fast behavior\; topo-so
- rt mock\; artifact + commit
+DESCRIPTION:Cold Java coding I
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -343,8 +339,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20261228T204500
 DTEND;TZID=Asia/Kolkata:20261228T214500
 SUMMARY:TradingLab Day 13 H2 — Single writer engine (2h)
-DESCRIPTION:Test races\, sequencing and bounded backlog\; compare synchroni
- zed baseline\; DSA queue\; commit
+DESCRIPTION:Verify one-writer ownership\, queue drill and mentoring story
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -373,8 +368,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T070000
 DTEND;TZID=Asia/Kolkata:20261230T080000
 SUMMARY:TradingLab Day 15 H1 — Partitioning & backpressure (2h)
-DESCRIPTION:Partition by instrument\; bounded admission\, timeout and rejec
- t strategy
+DESCRIPTION:Partition by symbol with shared admission and verify saturation
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -383,8 +377,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T080000
 DTEND;TZID=Asia/Kolkata:20261230T090000
 SUMMARY:TradingLab Day 15 H2 — Partitioning & backpressure (2h)
-DESCRIPTION:Test independent symbols\, fairness\, shared risk constraints\;
-  DSA resource allocator\; commit
+DESCRIPTION:Two-problem online assessment
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -523,8 +516,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270104T204500
 DTEND;TZID=Asia/Kolkata:20270104T214500
 SUMMARY:TradingLab Day 20 H2 — Parallel file copy (2h)
-DESCRIPTION:Test exact bytes\, offsets\, empty file\, partial final chunk\;
-  explain fd and page cache\; commit
+DESCRIPTION:Verify short I/O\, binary-search drill and incident story
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -563,8 +555,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270106T080000
 DTEND;TZID=Asia/Kolkata:20270106T090000
 SUMMARY:TradingLab Day 22 H2 — Incremental restore (2h)
-DESCRIPTION:Inject corruption into test copy and verify rejection\; practic
- e file transfer follow-ups\; commit
+DESCRIPTION:Corruption validation and cold Java coding II
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -603,8 +594,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270108T080000
 DTEND;TZID=Asia/Kolkata:20270108T090000
 SUMMARY:TradingLab Day 24 H2 — Spring Boot boundary (2h)
-DESCRIPTION:Run HTTP tests for invalid input/idempotency\; compare hot path
-  vs control plane\; DSA\; commit
+DESCRIPTION:Low-level design\, backward-compatible API change and review
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -643,8 +633,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270109T103000
 DTEND;TZID=Asia/Kolkata:20270109T113000
 SUMMARY:TradingLab Day 25 H4 — FIX transport (4h)
-DESCRIPTION:DSA graph drill\; checkpoint 4: explain FIX vs Kafka vs direct
-  transport\; commit
+DESCRIPTION:E-trading protocol round and checkpoint on transports
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -653,8 +642,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270110T073000
 DTEND;TZID=Asia/Kolkata:20270110T083000
 SUMMARY:TradingLab Day 26 H1 — Kafka and read model (4h)
-DESCRIPTION:Run single broker profile\; define topic partition keys and eve
- nt contract
+DESCRIPTION:Run a single broker and prepare the disposable SQL lab
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -663,8 +651,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270110T083000
 DTEND;TZID=Asia/Kolkata:20270110T093000
 SUMMARY:TradingLab Day 26 H2 — Kafka and read model (4h)
-DESCRIPTION:Publish committed trade events\, consume read model with dedupl
- ication and offsets
+DESCRIPTION:Publish committed events\, consume with dedup and offsets
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -673,8 +660,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270110T093000
 DTEND;TZID=Asia/Kolkata:20270110T103000
 SUMMARY:TradingLab Day 26 H3 — Kafka and read model (4h)
-DESCRIPTION:Pause/restart consumer\; observe lag\, retries and duplicates\;
-  optionally PostgreSQL read model
+DESCRIPTION:PostgreSQL\, transaction and messaging round
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -683,8 +669,8 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270110T103000
 DTEND;TZID=Asia/Kolkata:20270110T113000
 SUMMARY:TradingLab Day 26 H4 — Kafka and read model (4h)
-DESCRIPTION:Write consumer test\, DSA ordered windows\; viva on at-least-on
- ce and transactional outbox\; commit
+DESCRIPTION:Pause/restart the consumer\, inspect retries and defend the out
+ box boundary
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -703,8 +689,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270111T204500
 DTEND;TZID=Asia/Kolkata:20270111T214500
 SUMMARY:TradingLab Day 27 H2 — Low-latency transport (2h)
-DESCRIPTION:Measure loopback vs queue under same constraints\; record hones
- t limitations\; commit
+DESCRIPTION:Compare handoffs and write a design trade-off story
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -723,8 +708,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270112T204500
 DTEND;TZID=Asia/Kolkata:20270112T214500
 SUMMARY:TradingLab Day 28 H2 — Market data stream (2h)
-DESCRIPTION:Test slow consumer\, bounded buffers and snapshots\; DSA cache\
- ; connect whole vertical slice
+DESCRIPTION:Verify stream bounds and practise Java/Spring service fluency
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -812,8 +796,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270116T093000
 DTEND;TZID=Asia/Kolkata:20270116T103000
 SUMMARY:TradingLab Day 32 H3 — Distributed failure lab (4h)
-DESCRIPTION:HLD: design scalable backup/file transfer or distributed task s
- ystem\; diagrams and estimates
+DESCRIPTION:Cold HLD — resilient backup and restore
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -862,8 +845,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270117T103000
 DTEND;TZID=Asia/Kolkata:20270117T113000
 SUMMARY:TradingLab Day 33 H4 — System design & observability (4h)
-DESCRIPTION:Run fault scenario\, diagnose via metrics\; interview mock and
-  checkpoint 5
+DESCRIPTION:Production incident diagnosis\, mitigation and communication
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -882,8 +864,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270118T204500
 DTEND;TZID=Asia/Kolkata:20270118T214500
 SUMMARY:TradingLab Day 34 H2 — Docker (2h)
-DESCRIPTION:Run container\, inspect network/storage\, test graceful stop\;
-  DSA\; commit
+DESCRIPTION:Test graceful stop and practise the ambiguity/delivery story
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -942,7 +923,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270121T080000
 DTEND;TZID=Asia/Kolkata:20270121T090000
 SUMMARY:TradingLab Day 37 H2 — K8s deployment & CI (2h)
-DESCRIPTION:Inspect resource limits and readiness failures\; DSA\; commit
+DESCRIPTION:Controlled rollout\, failed readiness and rollback
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1001,8 +982,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270123T103000
 DTEND;TZID=Asia/Kolkata:20270123T113000
 SUMMARY:TradingLab Day 39 H4 — Cloud + agent diagnostics (4h)
-DESCRIPTION:Practice cloud/DevOps interview\; build runbook and CI check\;
-  checkpoint 6
+DESCRIPTION:Authorization\, trust boundaries and cloud/agent checkpoint
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1041,8 +1021,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270124T103000
 DTEND;TZID=Asia/Kolkata:20270124T113000
 SUMMARY:TradingLab Day 40 H4 — Agentic AI (4h)
-DESCRIPTION:Demonstrate agent incident triage\; AI/MCP interview mock\, DSA
-  review and commit
+DESCRIPTION:Technical lead alignment and AI-assisted engineering evaluation
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1061,8 +1040,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270125T204500
 DTEND;TZID=Asia/Kolkata:20270125T214500
 SUMMARY:TradingLab Day 41 H2 — Capstone integration (2h)
-DESCRIPTION:Restore from backup and record benchmark/metrics/limitations\;
-  prepare truthful portfolio README\; commit
+DESCRIPTION:Verify restore\, then complete a take-home-style handoff
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1090,9 +1068,8 @@ UID:day-43-h1@tradinglab.local
 DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270127T070000
 DTEND;TZID=Asia/Kolkata:20270127T080000
-SUMMARY:TradingLab Day 43 H1 — HLD\, DSA and debugging (2h)
-DESCRIPTION:45-minute HLD: resilient distributed backup or FX pricing/execu
- tion service and sizing
+SUMMARY:TradingLab Day 43 H1 — Bank FX and backend HLD (2h)
+DESCRIPTION:Cold HLD — bank FX pricing and execution
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1100,9 +1077,8 @@ UID:day-43-h2@tradinglab.local
 DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270127T080000
 DTEND;TZID=Asia/Kolkata:20270127T090000
-SUMMARY:TradingLab Day 43 H2 — HLD\, DSA and debugging (2h)
-DESCRIPTION:Timed medium-hard DSA plus JVM/OS debugging exercise\; review g
- aps\; no solutions before attempt
+SUMMARY:TradingLab Day 43 H2 — Bank FX and backend HLD (2h)
+DESCRIPTION:Cold HLD — unfamiliar multi-tenant backend
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1111,8 +1087,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270128T070000
 DTEND;TZID=Asia/Kolkata:20270128T080000
 SUMMARY:TradingLab Day 44 H1 — Hiring manager and behavioural (2h)
-DESCRIPTION:Draft two truthful project deep dives\; design choices\, metric
- s\, incidents\, mentoring and impact
+DESCRIPTION:Prepare six truthful stories and two project deep dives
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1121,8 +1096,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270128T080000
 DTEND;TZID=Asia/Kolkata:20270128T090000
 SUMMARY:TradingLab Day 44 H2 — Hiring manager and behavioural (2h)
-DESCRIPTION:45-minute HM mock with follow-up\; prepare why Rubrik\, why FX\
- , compensation and notice period\; referral review
+DESCRIPTION:Hiring-manager\, behavioural and project deep-dive round
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1131,8 +1105,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270129T070000
 DTEND;TZID=Asia/Kolkata:20270129T080000
 SUMMARY:TradingLab Day 45 H1 — Final exam and demo (2h)
-DESCRIPTION:Closed-book integrated mock: correctness\, concurrency\, OS\, p
- ricing and recovery\; defend architecture
+DESCRIPTION:Integrated senior oral and failure defence
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1141,8 +1114,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270129T080000
 DTEND;TZID=Asia/Kolkata:20270129T090000
 SUMMARY:TradingLab Day 45 H2 — Final exam and demo (2h)
-DESCRIPTION:Run verified capstone demo\, score all round rubrics\, list rem
- aining gaps and next interview actions\; final commit
+DESCRIPTION:Capstone demo and senior-readiness review
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

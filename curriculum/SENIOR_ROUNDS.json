@@ -1,0 +1,550 @@
+[
+  {
+    "id": "recruiter",
+    "title": "Recruiter and role fit",
+    "track": "Career",
+    "day": 4,
+    "block": "H4",
+    "start": 30,
+    "minutes": 15,
+    "prompt": "Prepare one experience-backed pitch for a named role. Ask which rounds, tools, and scope to expect.",
+    "deliverable": "90-second pitch, three defensible claims, and a recruiter question list.",
+    "critical": "Claims reflect actual work and known facts.",
+    "rubric": [
+      "Role fit",
+      "Concise pitch",
+      "Personal ownership",
+      "Outcome evidence",
+      "Questions on format",
+      "Clear next step"
+    ],
+    "competencies": [
+      "Resume evidence",
+      "Communication",
+      "Role calibration"
+    ]
+  },
+  {
+    "id": "dsa-one",
+    "title": "Cold Java coding I",
+    "track": "Coding",
+    "day": 12,
+    "block": "H4",
+    "start": 5,
+    "minutes": 45,
+    "prompt": "Find a shortest dependency chain with a restricted vertex, then handle equal-length candidates.",
+    "deliverable": "Runnable Java, two candidate-authored tests, timing, and one changed constraint.",
+    "critical": "Correct path or unreachable result for all stated cases.",
+    "rubric": [
+      "Clarification",
+      "Algorithm",
+      "Correctness",
+      "Own tests",
+      "Complexity",
+      "Changed constraint"
+    ],
+    "competencies": [
+      "Graphs",
+      "Java correctness",
+      "Timeboxed reasoning"
+    ]
+  },
+  {
+    "id": "online-assessment",
+    "title": "Two-problem online assessment",
+    "track": "Coding",
+    "day": 15,
+    "block": "H2",
+    "start": 0,
+    "minutes": 60,
+    "prompt": "Solve an interval-allocation task and a prefix-counting task in a blank Java editor.",
+    "deliverable": "Two runnable submissions, edge-case checks, and the elapsed time for each.",
+    "critical": "Both outputs pass the stated samples and edge cases.",
+    "rubric": [
+      "Problem A method",
+      "Problem A correctness",
+      "Problem B method",
+      "Problem B correctness",
+      "Tests and complexity",
+      "Time management"
+    ],
+    "competencies": [
+      "OA simulation",
+      "Intervals",
+      "Prefix sums"
+    ]
+  },
+  {
+    "id": "dsa-two",
+    "title": "Cold Java coding II",
+    "track": "Coding",
+    "day": 22,
+    "block": "H2",
+    "start": 10,
+    "minutes": 45,
+    "prompt": "Maintain a sliding-window quota, then explain what changes when weights may be negative.",
+    "deliverable": "Runnable Java, own boundary and duplicate tests, and the changed-constraint discussion.",
+    "critical": "Correct window boundaries under the original assumptions.",
+    "rubric": [
+      "Clarification",
+      "Invariant",
+      "Correctness",
+      "Own tests",
+      "Complexity",
+      "Changed constraint"
+    ],
+    "competencies": [
+      "Sliding window",
+      "Boundary tests",
+      "Cold coding"
+    ]
+  },
+  {
+    "id": "lld-api-review",
+    "title": "Low-level design, API change and code review",
+    "track": "Backend",
+    "day": 24,
+    "block": "H2",
+    "start": 5,
+    "minutes": 45,
+    "prompt": "Evolve a Java API contract while legacy clients stay active. Implement one compatibility boundary and review the diff.",
+    "deliverable": "Contract, code and tests for old/new and invalid inputs, review note, and rollback trigger.",
+    "critical": "Old clients still work and ambiguous or invalid input fails explicitly.",
+    "rubric": [
+      "Requirements",
+      "Object and API boundaries",
+      "Compatibility",
+      "Implementation",
+      "Contract tests",
+      "Review and rollback"
+    ],
+    "competencies": [
+      "LLD",
+      "API evolution",
+      "Testing",
+      "Code review"
+    ]
+  },
+  {
+    "id": "trading-connectivity",
+    "title": "E-trading protocol and recovery",
+    "track": "Banking",
+    "day": 25,
+    "block": "H4",
+    "start": 5,
+    "minutes": 25,
+    "prompt": "Trace a session reconnect with a duplicate report, a sequence gap, and a late RFQ.",
+    "deliverable": "Sequence trace, business IDs, and a reconciliation or operator decision.",
+    "critical": "No duplicated booking and gaps trigger recovery.",
+    "rubric": [
+      "Protocol sequence",
+      "Business identifiers",
+      "Reconnect",
+      "Risk boundary",
+      "Reconciliation",
+      "Operator communication"
+    ],
+    "competencies": [
+      "FIX",
+      "Exchange connectivity",
+      "RFQ",
+      "Trade reconciliation"
+    ]
+  },
+  {
+    "id": "sql-messaging",
+    "title": "PostgreSQL and messaging correctness",
+    "track": "Backend",
+    "day": 26,
+    "block": "H3",
+    "start": 5,
+    "minutes": 50,
+    "prompt": "Query seeded trade history, compare query plans, then model a duplicate database event and a consumer crash.",
+    "deliverable": "SQL result and plans, a two-session outcome, and a commit/offset timeline.",
+    "critical": "Demonstrate one database effect despite two submissions and justify offset handling.",
+    "rubric": [
+      "Data model",
+      "Query correctness",
+      "Plan interpretation",
+      "Isolation and locking",
+      "Retry/outbox reasoning",
+      "Observed evidence"
+    ],
+    "competencies": [
+      "Joins and windows",
+      "Indexes",
+      "Transactions",
+      "At-least-once and outbox"
+    ]
+  },
+  {
+    "id": "java-service",
+    "title": "Core Java and Spring service fluency",
+    "track": "Backend",
+    "day": 28,
+    "block": "H2",
+    "start": 10,
+    "minutes": 25,
+    "prompt": "Sketch and test a service call with a slow dependency, a retry, and a bounded stream.",
+    "deliverable": "Deadline/pool diagram, failure and duplicate acceptance cases, and one transaction boundary.",
+    "critical": "Timeout and retry policy keeps resource use bounded and prevents repeated effects.",
+    "rubric": [
+      "Java data model",
+      "Spring wiring and boundary",
+      "Deadline/pool reasoning",
+      "Idempotency",
+      "Failure tests",
+      "Trade-off"
+    ],
+    "competencies": [
+      "Java fundamentals",
+      "Spring",
+      "HTTP and networking",
+      "Backpressure"
+    ]
+  },
+  {
+    "id": "storage-hld",
+    "title": "Backup and restore system design",
+    "track": "Systems",
+    "day": 32,
+    "block": "H3",
+    "start": 5,
+    "minutes": 45,
+    "prompt": "Design multi-tenant incremental backup and verified restore. Handle a missing metadata replica.",
+    "deliverable": "Whiteboard, capacity and cost estimate, RPO/RTO, and one changed requirement.",
+    "critical": "Restore does not expose corrupt or unauthorised data.",
+    "rubric": [
+      "Requirements and sizing",
+      "Write and restore paths",
+      "Metadata consistency",
+      "Recovery",
+      "Isolation and cost",
+      "Changed requirement"
+    ],
+    "competencies": [
+      "Rubrik-style design",
+      "Storage",
+      "Recovery",
+      "Scale"
+    ]
+  },
+  {
+    "id": "production-incident",
+    "title": "Production incident and communication",
+    "track": "Operations",
+    "day": 33,
+    "block": "H4",
+    "start": 5,
+    "minutes": 45,
+    "prompt": "Handle rising p99 and queue depth after a release with a JVM snapshot and lag observations.",
+    "deliverable": "Impact, two hypotheses, evidence, a mitigation and recovery check, and a short update.",
+    "critical": "Mitigation is bounded and the recovery signal measures user impact.",
+    "rubric": [
+      "Impact and triage",
+      "Hypotheses",
+      "Evidence and falsification",
+      "Mitigation",
+      "Recovery check",
+      "Communication and follow-up"
+    ],
+    "competencies": [
+      "Debugging",
+      "JVM and OS",
+      "Observability",
+      "Incident ownership"
+    ]
+  },
+  {
+    "id": "release-rollback",
+    "title": "Controlled rollout and rollback",
+    "track": "Operations",
+    "day": 37,
+    "block": "H2",
+    "start": 5,
+    "minutes": 30,
+    "prompt": "Release a compatible change to a disposable environment, block readiness, and decide whether to abort.",
+    "deliverable": "Rollout plan, health evidence, abort trigger, rollback or local simulation trace.",
+    "critical": "Rollback preserves compatibility and a verified endpoint or state.",
+    "rubric": [
+      "Deployment scope",
+      "Compatibility",
+      "Readiness check",
+      "Stop criterion",
+      "Rollback verification",
+      "Change communication"
+    ],
+    "competencies": [
+      "Delivery",
+      "CI/CD",
+      "Compatibility",
+      "Operational safety"
+    ]
+  },
+  {
+    "id": "security-review",
+    "title": "Authorization and trust-boundary review",
+    "track": "Operations",
+    "day": 39,
+    "block": "H4",
+    "start": 5,
+    "minutes": 30,
+    "prompt": "Review access to fictional tenant diagnostics. Prove one allowed read and one denied cross-tenant read.",
+    "deliverable": "Trust-boundary sketch, permission tests, redacted audit sample, and runbook update.",
+    "critical": "Cross-tenant access is denied and tools cannot mutate data.",
+    "rubric": [
+      "Trust boundaries",
+      "Authentication and identity",
+      "Object-level access",
+      "Negative tests",
+      "Audit and secrets",
+      "Least privilege"
+    ],
+    "competencies": [
+      "Defensive security",
+      "Tenant isolation",
+      "Audit",
+      "Risk controls"
+    ]
+  },
+  {
+    "id": "tech-lead",
+    "title": "Technical leadership and alignment",
+    "track": "Career",
+    "day": 40,
+    "block": "H4",
+    "start": 5,
+    "minutes": 25,
+    "prompt": "Resolve a release-scope disagreement across engineering and operations, with named owners and escalation.",
+    "deliverable": "Decision memo, milestones, ownership, conflict conversation, and a follow-up date.",
+    "critical": "A named decision owner and explicit quality/abort criteria are present.",
+    "rubric": [
+      "Problem framing",
+      "Stakeholder alignment",
+      "Delegation",
+      "Trade-off",
+      "Quality and escalation",
+      "Mentoring or feedback"
+    ],
+    "competencies": [
+      "Leading without authority",
+      "Delegation",
+      "Delivery",
+      "People management variant"
+    ],
+    "variants": [
+      "Technical lead",
+      "People manager"
+    ]
+  },
+  {
+    "id": "ai-engineering",
+    "title": "AI-assisted engineering judgement",
+    "track": "Operations",
+    "day": 40,
+    "block": "H4",
+    "start": 30,
+    "minutes": 20,
+    "prompt": "Compare a deterministic diagnostic summary with an AI-assisted or candidate-produced summary against known facts.",
+    "deliverable": "Small evaluation table, one unsafe/unsupported response handling case, and verification notes.",
+    "critical": "Generated recommendations stay read-only and unsupported claims are identified.",
+    "rubric": [
+      "Evaluation set",
+      "Evidence alignment",
+      "Failure handling",
+      "Permission boundary",
+      "Human verification",
+      "Decision record"
+    ],
+    "competencies": [
+      "AI evaluation",
+      "Operational judgement",
+      "Safe tool use"
+    ]
+  },
+  {
+    "id": "portfolio-handoff",
+    "title": "Capstone take-home and handoff",
+    "track": "Career",
+    "day": 41,
+    "block": "H2",
+    "start": 25,
+    "minutes": 25,
+    "prompt": "Hand off one local project change with reproduction steps, results, limitations and a review note.",
+    "deliverable": "Small diff, README section, verification output, and concise handoff.",
+    "critical": "The reviewer can reproduce the claimed result using synthetic data.",
+    "rubric": [
+      "Requirements",
+      "Scope and design",
+      "Diff quality",
+      "Reproducibility",
+      "Trade-offs",
+      "Handoff"
+    ],
+    "competencies": [
+      "Take-home",
+      "PR review",
+      "Documentation",
+      "Full-stack variant"
+    ],
+    "variants": [
+      "Backend handoff",
+      "Full-stack handoff"
+    ]
+  },
+  {
+    "id": "systems-java",
+    "title": "Systems coding I — concurrency",
+    "track": "Coding",
+    "day": 42,
+    "block": "H1",
+    "start": 5,
+    "minutes": 45,
+    "prompt": "This timed lab varies dependency readiness or queue shutdown from the starter exercise.",
+    "deliverable": "Candidate code, a race or cancellation test, and an ownership explanation.",
+    "critical": "No lost accepted work, deadlock or unbounded wait under the stated contract.",
+    "rubric": [
+      "API contract",
+      "State ownership",
+      "Concurrency correctness",
+      "Cancellation and shutdown",
+      "Tests",
+      "Bounds and trade-off"
+    ],
+    "competencies": [
+      "Locks",
+      "Executors",
+      "Java memory model",
+      "Resource bounds"
+    ]
+  },
+  {
+    "id": "systems-storage",
+    "title": "Systems coding II — storage",
+    "track": "Systems",
+    "day": 42,
+    "block": "H2",
+    "start": 5,
+    "minutes": 45,
+    "prompt": "This timed lab varies the positional file-copy contract with a short read or failure to publish.",
+    "deliverable": "Candidate code, failure and cleanup tests, and a byte/offset trace.",
+    "critical": "Partial or corrupt output is never published as complete.",
+    "rubric": [
+      "Contract",
+      "Offset and short I/O",
+      "Concurrency/limits",
+      "Failure and cleanup",
+      "Tests",
+      "Complexity"
+    ],
+    "competencies": [
+      "FileChannel and OS",
+      "Short I/O",
+      "Atomic publication"
+    ]
+  },
+  {
+    "id": "fx-hld",
+    "title": "Bank FX pricing and execution system design",
+    "track": "Banking",
+    "day": 43,
+    "block": "H1",
+    "start": 5,
+    "minutes": 45,
+    "prompt": "Design RFQ and booking with stale market data, client credit, and a partial external hedge.",
+    "deliverable": "Whiteboard, p99 assumptions, state boundaries, and an RFQ recovery trace.",
+    "critical": "One client acceptance has at most one booking and residual hedge risk remains visible.",
+    "rubric": [
+      "Requirements and sizing",
+      "Pricing and market data",
+      "Quote and credit gates",
+      "Booking/dedup",
+      "Hedge and reconciliation",
+      "Latency and recovery"
+    ],
+    "competencies": [
+      "Bank-side pricing",
+      "Risk",
+      "RFQ",
+      "Trading system design"
+    ]
+  },
+  {
+    "id": "general-hld",
+    "title": "Unfamiliar backend system design",
+    "track": "Backend",
+    "day": 43,
+    "block": "H2",
+    "start": 5,
+    "minutes": 45,
+    "prompt": "Design a multi-tenant job-status service. Handle noisy tenants, late updates and a regional fault.",
+    "deliverable": "Whiteboard, sizing, API and storage choices, and failure/rollout notes.",
+    "critical": "No cross-tenant visibility or unbounded work on dependency failure.",
+    "rubric": [
+      "Requirements and sizing",
+      "APIs and data model",
+      "Boundaries and scale",
+      "Consistency",
+      "Failure and security",
+      "Cost and rollout"
+    ],
+    "competencies": [
+      "Generic HLD",
+      "Caching and queues",
+      "Multitenancy",
+      "Cost"
+    ]
+  },
+  {
+    "id": "behavioural",
+    "title": "Hiring-manager and behavioural loop",
+    "track": "Career",
+    "day": 44,
+    "block": "H2",
+    "start": 5,
+    "minutes": 45,
+    "prompt": "Use six truthful prepared stories and face follow-ups on two projects and a trade-off.",
+    "deliverable": "Scored mock with two deep dives, defensible outcomes, and one follow-up to refine.",
+    "critical": "Evidence and ownership are accurate and disclosable.",
+    "rubric": [
+      "Scope and ownership",
+      "Technical judgement",
+      "Outcome evidence",
+      "Influence or conflict",
+      "Mentoring and failure",
+      "Reflection and clarity"
+    ],
+    "competencies": [
+      "Hiring manager",
+      "Behavioural",
+      "Influence",
+      "Mentoring"
+    ]
+  },
+  {
+    "id": "integrated-final",
+    "title": "Integrated senior oral and failure defence",
+    "track": "General",
+    "day": 45,
+    "block": "H1",
+    "start": 5,
+    "minutes": 45,
+    "prompt": "Defend the capstone end to end, then respond to one changed correctness, scale, or recovery requirement.",
+    "deliverable": "Architecture defence, failure trace, score, and one explicit next practice action.",
+    "critical": "The explanation preserves data and risk invariants and distinguishes measured results from assumptions.",
+    "rubric": [
+      "Architecture",
+      "Input and data invariants",
+      "Concurrency",
+      "Failure and recovery",
+      "Performance evidence",
+      "Communication"
+    ],
+    "competencies": [
+      "Capstone defence",
+      "Scale",
+      "Reliability",
+      "Senior trade-offs"
+    ]
+  }
+]

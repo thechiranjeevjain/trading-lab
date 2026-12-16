@@ -19,6 +19,9 @@ EMPTY = "—"
 RUBRIC = ("Explain the invariant", "Implement independently", "Verify tests",
           "Reproduce and debug a failure", "Reason about performance", "Defend the design in a viva")
 MARKER = ("### Session log", "## Daily status")
+ROUND_HEADING = "### Senior round attempts"
+ROUND_COLUMNS = ("Actual date (IST)", "Round ID", "Unlogged minutes", "Variant", "Six marks",
+                 "Critical check", "Evidence", "Next action")
 PHASES = (
     (1, 10, "Venue and FX"), (11, 17, "Concurrency and JVM"), (18, 26, "Storage and integration"),
     (27, 33, "Distributed systems"), (34, 40, "Platform and diagnostics"), (41, 45, "Capstone and mocks"),
@@ -101,12 +104,42 @@ def clock_range(data):
         raise ValueError("End time must be later than start time. Log midnight-spanning work in two blocks.")
     return f"{start}–{end}"
 
+def study_minutes(data):
+    minutes = data.get("minutes")
+    if minutes is not None and (type(minutes) is not int or not 1 <= minutes <= 1440):
+        raise ValueError("Enter 1 to 1440 study minutes, or leave minutes blank.")
+    return minutes or EMPTY
+
+
+def assessment(data):
+    marks = data.get("marks")
+    if not isinstance(marks, list) or len(marks) != 6 or any(type(mark) is not int or not 0 <= mark <= 2 for mark in marks):
+        raise ValueError("Score all six criteria from 0 to 2.")
+    critical = data.get("critical")
+    if type(critical) is not bool:
+        raise ValueError("Record whether all critical checks passed.")
+    evidence = field(data, "evidence", required=True)
+    followup = field(data, "next", 200)
+    passed = sum(marks) >= 9 and critical
+    if not passed and not followup:
+        raise ValueError("Record one next step for the retry.")
+    return marks, critical, passed, evidence, followup
+
+
+def mark_activity(day, recorded):
+    if day[2] == EMPTY or recorded > day[2]:
+        day[2] = recorded
+    if day[4] == "Pending":
+        day[4] = "In progress"
+
 
 class Tracker:
     def __init__(self, path):
         self.path = path
         self.lock = Lock()
         self.lessons = [self.read_lesson(path.parent, number) for number in range(1, 46)]
+        round_plan = json.loads((path.parent / "SENIOR_ROUNDS.json").read_text(encoding="utf-8"))
+        self.rounds = {round_["id"]: round_ for round_ in round_plan}
 
     @staticmethod
     def read_lesson(curriculum, number):
@@ -126,10 +159,26 @@ class Tracker:
             match_day[:4] != f"[{num:02d}]" for num, (match_day, *_) in enumerate(days[2], 1)
         ):
             raise ValueError("The daily status table must contain Days 01–45 in order.")
-        return hashlib.sha256(data).hexdigest(), lines, logs, days
+        senior = table(lines, ROUND_HEADING, len(ROUND_COLUMNS)) if ROUND_HEADING in lines else None
+        return hashlib.sha256(data).hexdigest(), lines, logs, days, senior
+
+    def round_attempts(self, saved_rows):
+        attempts = []
+        for recorded, round_id, minutes, variant, values, critical, evidence, followup in saved_rows:
+            round_ = self.rounds.get(round_id)
+            if round_ is None or not re.fullmatch(r"[0-2](?:,[0-2]){5}", values) or critical not in ("Passed", "Open"):
+                raise ValueError(f"Invalid senior attempt entry for {round_id}.")
+            marks = [int(mark) for mark in values.split(",")]
+            score = sum(marks)
+            passed = score >= 9 and critical == "Passed"
+            attempts.append({"date": recorded, "id": round_id, "day": round_["day"], "title": round_["title"],
+                             "minutes": minutes, "variant": variant, "marks": marks, "critical": critical,
+                             "score": score, "status": "Passed" if passed else "Retry needed",
+                             "evidence": evidence, "next": followup})
+        return attempts
 
     def snapshot(self):
-        revision, _, logs, days = self.read()
+        revision, _, logs, days, senior = self.read()
         day_data = [
             {**lesson, "day": i, "planned": entry[1], "last": entry[2], "passed": entry[3],
              "status": entry[4], "score": entry[5], "evidence": entry[6], "next": entry[7]}
@@ -139,12 +188,29 @@ class Tracker:
             dict(zip(("date", "time", "minutes", "block", "activity", "evidence", "next"), entry, strict=True))
             for entry in logs[2]
         ]
+        attempts = self.round_attempts(senior[2] if senior else [])
+        rounds = []
+        for round_ in self.rounds.values():
+            history = [attempt for attempt in attempts if attempt["id"] == round_["id"]]
+            cleared = any(attempt["status"] == "Passed" for attempt in history)
+            day = day_data[round_["day"] - 1]
+            status = "Passed" if cleared else "Retry needed" if history else "Pending"
+            block = next(hour for hour in day["hours"] if hour["block"] == round_["block"])
+            opening = datetime.combine(date.fromisoformat(day["planned"]), time.fromisoformat(block["time"].split("–")[0]))
+            starts = opening + timedelta(minutes=round_["start"])
+            ends = starts + timedelta(minutes=round_["minutes"])
+            rounds.append({**round_, "status": status, "attempts": len(history),
+                           "latest": history[-1] if history else None, "planned": day["planned"],
+                           "time": f"{starts:%H:%M}–{ends:%H:%M}"})
         return {"revision": revision, "today": today_ist().isoformat(), "phases": PHASES,
-                "rubric": RUBRIC, "days": day_data, "sessions": sessions}
+                "rubric": RUBRIC, "days": day_data, "sessions": sessions,
+                "rounds": rounds, "roundAttempts": attempts}
 
     def save(self, action, data):
+        if action == "round":
+            return self.save_round(data)
         with self.lock:
-            revision, lines, logs, days = self.read()
+            revision, lines, logs, days, senior = self.read()
             if data.get("revision") != revision:
                 raise Conflict("Progress changed since this dashboard was loaded. Refresh and try again.")
             selected = data.get("day")
@@ -157,16 +223,12 @@ class Tracker:
                 block = field(data, "block", 12, required=True)
                 if block not in {hour["block"] for hour in self.lessons[selected - 1]["hours"]} | {"Catch-up"}:
                     raise ValueError("Select one of this day's study blocks.")
-                minutes = data.get("minutes")
-                if minutes is not None and (type(minutes) is not int or not 1 <= minutes <= 1440):
-                    raise ValueError("Enter 1 to 1440 study minutes, or leave minutes blank.")
+                minutes = study_minutes(data)
                 activity = field(data, "activity", required=True)
                 evidence = field(data, "evidence")
                 followup = field(data, "next", 200)
-                entry = [recorded, clock_range(data), minutes or EMPTY, f"{prefix} · {block}", activity,
+                entry = [recorded, clock_range(data), minutes, f"{prefix} · {block}", activity,
                          f"Reported · {evidence}" if evidence else "Reported", followup or EMPTY]
-                if day[4] == "Pending":
-                    day[4] = "In progress"
                 if day[2] == EMPTY or recorded >= day[2]:
                     if evidence:
                         day[6] = entry[5]
@@ -177,22 +239,15 @@ class Tracker:
                     raise ValueError("This day already passed. Log follow-up practice as a study session.")
                 earlier = [item for item in logs[2] if item[3].startswith(f"{prefix} · ")
                            and not item[3].endswith(" · Assessment")]
-                if not earlier:
+                round_days = [item["date"] for item in self.round_attempts(senior[2] if senior else [])
+                              if item["day"] == selected]
+                dates = [item[0] for item in earlier] + round_days
+                if not dates:
                     raise ValueError("Log a study session for this day before marking it.")
-                if recorded < min(item[0] for item in earlier):
+                if recorded < min(dates):
                     raise ValueError("The assessment date must be on or after the first study session.")
-                marks = data.get("marks")
-                if not isinstance(marks, list) or len(marks) != 6 or any(type(mark) is not int or not 0 <= mark <= 2 for mark in marks):
-                    raise ValueError("Score all six criteria from 0 to 2.")
-                critical = data.get("critical")
-                if type(critical) is not bool:
-                    raise ValueError("Record whether all critical checks passed.")
-                evidence = field(data, "evidence", required=True)
-                followup = field(data, "next", 200)
+                marks, critical, passed, evidence, followup = assessment(data)
                 score = sum(marks)
-                passed = score >= 9 and critical
-                if not passed and not followup:
-                    raise ValueError("Record one next step for the retry.")
                 previous_assessments = [item[0] for item in logs[2] if item[3] == f"{prefix} · Assessment"]
                 if previous_assessments and recorded < max(previous_assessments):
                     raise ValueError("Use a date on or after the previous assessment.")
@@ -203,13 +258,40 @@ class Tracker:
                 entry = [recorded, EMPTY, EMPTY, f"{prefix} · Assessment", f"{score}/12 · {scores} · {checks}",
                          day[6], followup or EMPTY]
 
-            if day[2] == EMPTY or recorded > day[2]:
-                day[2] = recorded
+            mark_activity(day, recorded)
             lines[days[0] + selected - 1] = row(day)
             insert_at = next((logs[0] + i for i, item in enumerate(logs[2]) if item[0] > recorded or (
                 item[0] == recorded and item[1] != EMPTY and entry[1] != EMPTY and item[1] > entry[1]
             )), logs[1])
             lines.insert(insert_at, row(entry))
+            self.write(lines, revision)
+            return self.snapshot()
+
+    def save_round(self, data):
+        with self.lock:
+            revision, lines, _, days, senior = self.read()
+            if data.get("revision") != revision:
+                raise Conflict("Progress changed since this dashboard was loaded. Refresh and try again.")
+            round_id = field(data, "round", 70, required=True)
+            round_ = self.rounds.get(round_id)
+            if round_ is None:
+                raise ValueError("Select a scheduled senior round.")
+            variant = field(data, "variant", 80)
+            if variant not in round_.get("variants", [""]):
+                raise ValueError("Choose a round variant.")
+            recorded = actual_date(field(data, "date", 10, required=True)).isoformat()
+            marks, critical, _, evidence, followup = assessment(data)
+            selected = round_["day"]
+            day = days[2][selected - 1]
+            mark_activity(day, recorded)
+            lines[days[0] + selected - 1] = row(day)
+            if senior is None:
+                lines.extend(["", ROUND_HEADING, "", row(ROUND_COLUMNS), "|" + "---|" * len(ROUND_COLUMNS)])
+                senior = (len(lines), len(lines), [])
+            insert_at = next((senior[0] + i for i, item in enumerate(senior[2]) if item[0] > recorded), senior[1])
+            lines.insert(insert_at, row([recorded, round_id, study_minutes(data), variant or EMPTY,
+                                        ",".join(map(str, marks)), "Passed" if critical else "Open",
+                                        f"Reported · {evidence}", followup or EMPTY]))
             self.write(lines, revision)
             return self.snapshot()
 
@@ -266,6 +348,9 @@ def create_server(root=ROOT, port=8765):
             if lesson:
                 content = (root / "curriculum" / f"day-{lesson[1]}" / "README.md").read_bytes()
                 return self.respond(HTTPStatus.OK, content, "text/plain")
+            if path == "/senior-rounds":
+                content = (root / "curriculum" / "SENIOR_ROUNDS.md").read_bytes()
+                return self.respond(HTTPStatus.OK, content, "text/plain")
             return self.json_reply(HTTPStatus.NOT_FOUND, {"error": "Page not found."})
 
         def do_POST(self):
@@ -273,7 +358,7 @@ def create_server(root=ROOT, port=8765):
             if not self.same_host() or self.headers.get("Origin") != origin or self.headers.get("X-TradingLab-Client") != "dashboard":
                 return self.json_reply(HTTPStatus.FORBIDDEN, {"error": "Open the local dashboard to edit progress."})
             path = urlsplit(self.path).path
-            if path not in {"/api/session", "/api/assessment"}:
+            if path not in {"/api/session", "/api/assessment", "/api/round"}:
                 return self.json_reply(HTTPStatus.NOT_FOUND, {"error": "Action not found."})
             if self.headers.get_content_type() != "application/json":
                 return self.json_reply(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, {"error": "Send JSON."})

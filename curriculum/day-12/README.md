@@ -20,8 +20,14 @@ Validate DAGs before dispatch. Allow independent work to finish. A failed depend
 |---|---|---|---|---|
 | H1 | 07:30–08:30 | Build dependency graph, indegree and cycle detection | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | Stable topological ordering and rejected cycle |
 | H2 | 08:30–09:30 | Implement concurrent DAG scheduler with worker pool; propagate failure and cancel pending tasks | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | Completed, failed and blocked nodes from one execution |
-| H3 | 09:30–10:30 | Practice fair reader-writer lock or group access; compare starvation and interruption | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | Fair reader/writer contention trace or paper timeline |
-| H4 | 10:30–11:30 | Test deterministic concurrency and fail-fast behavior; topo-sort mock; artifact + commit | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | Failure propagation test and scheduler checkpoint notes |
+| H3 | 09:30–10:30 | Compare fair access and verify the scheduler's failure boundary | 00–08 plan · 08–38 fairness lab · 38–53 scheduler failure and interruption tests · 53–60 capture and break | Fair access trace and evidence that dependent tasks skip after failure |
+| H4 | 10:30–11:30 | Cold Java coding I | 00–05 open prompt and blank editor · 05–50 unseen Java coding I · 50–55 score and commit · 55–60 notes | Runnable cold solution, own tests, changed constraint and score |
+
+## Senior interview rounds
+
+- H4 · 45 min · [Cold Java coding I](../SENIOR_ROUNDS.md#dsa-one)
+
+Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 ## Ten-minute reading
 
@@ -47,6 +53,8 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 The exercise starts red. Read the assertion or exception, capture a failing case, and run it again after your implementation. Save the exact command, its observed result and one issue or trade-off in your local evidence.
 
 ## DSA and viva
+
+For H4 use the linked Senior coding I prompt as the second coding sample. Keep the ordinary H2 graph drill within H2.
 
 **DSA (30 min in H2).** Alien Dictionary ordering with invalid-prefix input.
 

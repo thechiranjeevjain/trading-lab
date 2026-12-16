@@ -15,6 +15,13 @@ Add rows in the order the work occurred. Keep earlier attempts and their marks w
 | Actual date (IST) | Start–end (IST) | Study minutes | Day / block | What we did and outcome | Evidence / reported or verified | Next action |
 |---|---|---:|---|---|---|---|
 
+### Senior round attempts
+
+Use **Log attempt** on a card in the dashboard's **Senior rounds** section, or give the mentor your round name, actual date, six marks, critical-check result and evidence. The round score and the lesson score serve different rubrics. Enter minutes here only when the time has yet to be included in a study block. [Round timetable and prompts](SENIOR_ROUNDS.md)
+
+| Actual date (IST) | Round ID | Unlogged minutes | Variant | Six marks | Critical check | Evidence | Next action |
+|---|---|---|---|---|---|---|---|
+
 ### How we mark a day
 
 Give **0–2 points each** for explaining the invariant, implementing independently, verifying tests, reproducing and debugging a failure, reasoning about performance, and defending the design in the viva. Give 0 when an attempted criterion is unmet, 1 for partial evidence, and 2 when met. Use **—** while a criterion is unassessed. Record the six marks and any critical checks in the session log before assigning a final score.

@@ -20,8 +20,14 @@ RPO in missing acknowledged events is a lab proxy for normal time-based recovery
 |---|---|---|---|---|
 | H1 | 07:30–08:30 | Run primary/replica demo and simulate disconnect/slow consumer | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | Primary-only ack and disconnected replica baseline |
 | H2 | 08:30–09:30 | Test crash/replay, split-brain protection assumptions, RPO/RTO; document limits | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | Replayed watermark, lost acks and measured service recovery |
-| H3 | 09:30–10:30 | HLD: design scalable backup/file transfer or distributed task system; diagrams and estimates | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | Backup or transfer HLD with capacity and failure estimates |
+| H3 | 09:30–10:30 | Cold HLD — resilient backup and restore | 00–05 open the prompt · 05–50 storage HLD and changed requirement · 50–55 grade and save board · 55–60 break | Backup/restore board with sizing, RPO/RTO, tenant isolation and metadata failure |
 | H4 | 10:30–11:30 | Closed-book Rubrik coding: scheduler or positional file-copy; DSA; review actual project story | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | Timed coding checkpoint output and private project story evidence |
+
+## Senior interview rounds
+
+- H3 · 45 min · [Backup and restore system design](../SENIOR_ROUNDS.md#storage-hld)
+
+Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 ## Ten-minute reading
 

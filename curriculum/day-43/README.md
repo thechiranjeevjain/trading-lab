@@ -1,4 +1,4 @@
-# Day 43 — Wed 27 Jan 2027 — HLD, DSA and debugging (2h)
+# Day 43 — Wed 27 Jan 2027 — Bank FX and backend HLD (2h)
 
 [Day 42](../day-42/README.md) · [Timetable](../SEMESTER.md) · [Progress](../PROGRESS.md) · [Day 44](../day-44/README.md)
 
@@ -18,12 +18,21 @@ Start with a request path and capacity envelope, then pin down failures, recover
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:00–08:00 | 45-minute HLD: resilient distributed backup or FX pricing/execution service and sizing | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | Whiteboard with sizing, failure domain and recovery target |
-| H2 | 08:00–09:00 | Timed medium-hard DSA plus JVM/OS debugging exercise; review gaps; no solutions before attempt | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | Timed path solution and prioritized JVM/OS diagnosis |
+| H1 | 07:00–08:00 | Cold HLD — bank FX pricing and execution | 00–05 setup · 05–50 bank pricing/execution HLD · 50–55 evidence and score · 55–60 notes | RFQ-to-hedge board, time and capacity budget, partial-hedge recovery and score |
+| H2 | 08:00–09:00 | Cold HLD — unfamiliar multi-tenant backend | 00–05 setup · 05–50 general backend HLD · 50–55 evidence and score · 55–60 notes | Unfamiliar-service board with tenant isolation, scaling, regional failure and score |
+
+## Senior interview rounds
+
+- H1 · 45 min · [Bank FX pricing and execution system design](../SENIOR_ROUNDS.md#fx-hld)
+- H2 · 45 min · [Unfamiliar backend system design](../SENIOR_ROUNDS.md#general-hld)
+
+Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 ## Ten-minute reading
 
 Start with [the lab notes](../../curriculum/ASSESSMENTS.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-43). Write down the failure or invariant the reading helped clarify.
+
+Use the sizing helper during the HLD and bring the diagnostic reasoning from Day 33. Capture its fixture during the evidence slot.
 
 ## Assignment and acceptance
 
@@ -45,6 +54,8 @@ Start with [the lab notes](../../curriculum/ASSESSMENTS.md). Spend five minutes 
 The exercise starts red. Read the assertion or exception, capture a failing case, and run it again after your implementation. Capture the HLD whiteboard, the DSA time and the diagnosis for the incident fixture before reading the rubric.
 
 ## DSA and viva
+
+The full cold DSA rounds run on Days 12 and 22, and the incident mock runs on Day 33. Day 43 uses both hours for HLD. The drill below is an alternate prompt for later review.
 
 **DSA (timed assessment or short debrief after the primary mock).** Timed cheapest flights with at most K stops.
 

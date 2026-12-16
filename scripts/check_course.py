@@ -1,6 +1,7 @@
 """Check timetable, lesson wiring and expected-red Surefire results."""
 import argparse
 from datetime import date, timedelta
+import json
 import os
 from pathlib import Path
 import re
@@ -27,6 +28,7 @@ def check_timetable():
     hour_rows = r"^\| H[1-4] \|[^\n]+$"
     total = 0
     tests = set()
+    hour_bounds = {}
     for n in range(1, 46):
         path = lesson(n)
         body = path.read_text(encoding="utf-8")
@@ -43,6 +45,13 @@ def check_timetable():
         hours = re.findall(r"^\| H[1-4] \| ([^| ]+) \|", body, re.M)
         assert hours == expected, (path, hours, expected)
         assert re.findall(hour_rows, body, re.M) == re.findall(hour_rows, semester_blocks[n - 1], re.M), path
+        for line in re.findall(hour_rows, body, re.M):
+            block, _, _, timeboxes, _ = (cell.strip() for cell in line[1:-1].split("|"))
+            intervals = [(int(a), int(b)) for a, b in re.findall(r"(?:^| · )(\d\d)–(\d\d) ", timeboxes)]
+            assert intervals and intervals[0][0] == 0 and intervals[-1][1] == 60, (path, timeboxes)
+            assert all(a < b for a, b in intervals), (path, intervals)
+            assert all(left[1] == right[0] for left, right in zip(intervals, intervals[1:])), (path, intervals)
+            hour_bounds[n, block] = {bound for interval in intervals for bound in interval}
         for index, when in enumerate(hours, 1):
             event = events[total + index - 1]
             start, end = (clock.replace(":", "") for clock in when.split("–"))
@@ -62,7 +71,32 @@ def check_timetable():
         assert (ROOT / "reference" / source.group(1)).is_file(), path
     assert len(tests) == 45 and total == 114
     assert len(re.findall(r"^\| H[1-4] \|", semester, re.M)) == total
+    check_senior_rounds(hour_bounds)
     print(f"{len(lessons)} lessons, {total} hourly blocks and calendar events, {len(tests)} matching suites")
+
+
+def check_senior_rounds(hour_bounds):
+    rounds = json.loads((ROOT / "curriculum/SENIOR_ROUNDS.json").read_text(encoding="utf-8"))
+    ids = {item["id"] for item in rounds}
+    assert len(rounds) == len(ids) == 21
+    by_hour = {}
+    for item in rounds:
+        key = item["day"], item["block"]
+        start, end = item["start"], item["start"] + item["minutes"]
+        assert 0 <= start < end <= 60 and start in hour_bounds[key] and end in hour_bounds[key], item
+        assert len(item["rubric"]) == len(set(item["rubric"])) == 6 and item["critical"], item
+        assert item["competencies"] and item["deliverable"]
+        lesson_link = f"../SENIOR_ROUNDS.md#{item['id']}"
+        assert lesson_link in lesson(item["day"]).read_text(encoding="utf-8"), item
+        intervals = by_hour.setdefault(key, [])
+        assert all(end <= left or start >= right for left, right in intervals), item
+        intervals.append((start, end))
+    supplemental = sorted(ROOT.glob("src/test/java/**/Senior*ExerciseTest.java"))
+    assert len(supplemental) == 2
+    for trial in supplemental:
+        assert trial.read_bytes() == (ROOT / "reference" / trial.relative_to(ROOT)).read_bytes(), trial
+    print(f"{len(rounds)} senior rounds, {sum(item['minutes'] for item in rounds)} minutes inside scheduled hours, "
+          f"{len(supplemental)} matching supplemental suites")
 
 def local_links():
     count = 0

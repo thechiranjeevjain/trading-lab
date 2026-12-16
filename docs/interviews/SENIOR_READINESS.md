@@ -1,5 +1,7 @@
 # Senior engineering readiness audit
 
+The audit identified the gaps below. They now have [scheduled senior rounds](../../curriculum/SENIOR_ROUNDS.md) and dashboard tracking inside the original 114 study hours. Readiness is assessed from actual attempts and their evidence.
+
 **16 December 2026 · Senior Java/backend, distributed systems and electronic trading.** This audits the material and practice evidence available for an 8+ YOE senior individual-contributor or technical-lead loop. Employer guides and role descriptions provide examples of what teams value. Confirm the round formats, level, seniority expectations and tool policy with the recruiter. [Amazon SDE III interview guide](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/software-development-engineer-iii) · [Microsoft technical interviewing](https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing.html)
 
 TradingLab has substantial exercises in Java concurrency, OS/JVM diagnosis, exchange and bank flows, messaging, storage, recovery and distributed failure. Its strongest assessment formats are systems coding and project-based practicals. The largest practice gaps are repeated cold interviews, LLD and code change in a service, executed SQL exercises, an owned incident and release, and leadership evidence from actual work.

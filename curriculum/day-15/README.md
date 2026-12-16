@@ -18,8 +18,14 @@ Per-partition queues isolate progress. Reserve global allowance atomically, rele
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:00–08:00 | Partition by instrument; bounded admission, timeout and reject strategy | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Partition/constraint sketch and in-flight reservation model |
-| H2 | 08:00–09:00 | Test independent symbols, fairness, shared risk constraints; DSA resource allocator; commit | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | Independent instrument sequence and shared budget rejection results |
+| H1 | 07:00–08:00 | Partition by symbol with shared admission and verify saturation | 00–08 recap · 08–18 invariants · 18–43 implementation · 43–55 run independent-symbol and shared-budget tests · 55–60 evidence | Instrument sequences, rejection/failover trace and risk-limit observation |
+| H2 | 08:00–09:00 | Two-problem online assessment | 00–05 read both prompts · 05–30 problem A · 30–55 problem B · 55–60 submit, score and log | Two Java submissions or smallest failing cases and the time spent on each |
+
+## Senior interview rounds
+
+- H2 · 60 min · [Two-problem online assessment](../SENIOR_ROUNDS.md#online-assessment)
+
+Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 ## Ten-minute reading
 
@@ -45,6 +51,8 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 The exercise starts red. Read the assertion or exception, capture a failing case, and run it again after your implementation. Save the exact command, its observed result and one issue or trade-off in your local evidence.
 
 ## DSA and viva
+
+Use the two linked OA questions in H2. The earlier resource allocator prompt remains an optional alternative when a recruiter confirms that format.
 
 **DSA (20 min in H2).** Parking or meeting-room allocation with end times.
 

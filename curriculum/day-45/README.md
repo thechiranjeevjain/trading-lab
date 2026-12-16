@@ -18,8 +18,14 @@ Assess code, concurrency, pricing, OS and recovery under time pressure. A failur
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:00–08:00 | Closed-book integrated mock: correctness, concurrency, OS, pricing and recovery; defend architecture | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | Closed-book score and integrated failure trace |
-| H2 | 08:00–09:00 | Run verified capstone demo, score all round rubrics, list remaining gaps and next interview actions; final commit | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | Replayed capstone evidence, round scores and explicit gaps |
+| H1 | 07:00–08:00 | Integrated senior oral and failure defence | 00–05 setup · 05–50 integrated oral and changed requirement · 50–55 evidence and score · 55–60 notes | Trade-to-recovery defence, one failure trace and one readiness gap |
+| H2 | 08:00–09:00 | Capstone demo and senior-readiness review | 00–05 setup · 05–33 run and defend demo · 33–50 review evidence by round · 50–55 record one retry · 55–60 final notes | Capstone results, round-by-round evidence and next timed retry |
+
+## Senior interview rounds
+
+- H1 · 45 min · [Integrated senior oral and failure defence](../SENIOR_ROUNDS.md#integrated-final)
+
+Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 ## Ten-minute reading
 

@@ -19,7 +19,13 @@ HTTP retry keys bind payloads to prior replies. A boundary lock is a teaching ch
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
 | H1 | 07:00–08:00 | Expose REST order/quote submission and health endpoint; hand commands to engine | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | HTTP route and engine ownership sketch |
-| H2 | 08:00–09:00 | Run HTTP tests for invalid input/idempotency; compare hot path vs control plane; DSA; commit | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | Invalid, exact retry and conflicting retry HTTP results |
+| H2 | 08:00–09:00 | Low-level design, backward-compatible API change and review | 00–05 REST baseline checks · 05–50 compatibility design/code/review mock · 50–55 evidence and commit · 55–60 break | Contract, tested compatibility diff, code review comments and rollback trigger |
+
+## Senior interview rounds
+
+- H2 · 45 min · [Low-level design, API change and code review](../SENIOR_ROUNDS.md#lld-api-review)
+
+Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 ## Ten-minute reading
 
@@ -45,6 +51,8 @@ Start with [the lab notes](../../docs/runbooks/INTEGRATIONS.md). Spend five minu
 The exercise starts red. Read the assertion or exception, capture a failing case, and run it again after your implementation. Run the Spring health recipe and exercise HTTP invalid payload, duplicate and conflict cases.
 
 ## DSA and viva
+
+H2 is reserved for the API change round. Use the DSA drill below only as a substitution in a later review slot.
 
 **DSA (20 min in H2).** Group anagrams by canonical signature.
 

@@ -19,7 +19,9 @@ A consolidated bid can come from one venue and ask from another. Consolidation u
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
 | H1 | 06:30–07:30 | Build venue tick adapter with bid/ask/sequence and staleness | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Venue timestamp/sequence fixture and stale boundary trace |
-| H2 | 20:45–21:45 | Aggregate bid/ask for EUR/USD, validate crossed/stale data; sliding-window drill; commit | 00–10 tests · 10–30 DSA · 30–45 career draft or tracker · 45–55 viva/commit · 55–60 break | Best bid/ask example including crossed-market rejection |
+| H2 | 20:45–21:45 | Validate stale/crossed data, sliding-window DSA and ownership story | 00–10 tests · 10–30 DSA · 30–45 write ownership story · 45–55 viva and commit · 55–60 break | Quote tests and one private ownership story with an observed outcome |
+
+Use the [six-story checklist](../SENIOR_ROUNDS.md#story-preparation) for today's private career block.
 
 ## Ten-minute reading
 

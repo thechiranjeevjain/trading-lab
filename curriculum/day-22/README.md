@@ -19,7 +19,13 @@ Verify blocks in manifest order, reject length mismatch, stage beside output and
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
 | H1 | 07:00–08:00 | Restore from manifest, verify checksums, safe atomic publish; measure storage saving | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Clean verified restore and dedup ratio |
-| H2 | 08:00–09:00 | Inject corruption into test copy and verify rejection; practice file transfer follow-ups; commit | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | Existing output preserved after corruption test |
+| H2 | 08:00–09:00 | Corruption validation and cold Java coding II | 00–10 run corruption case · 10–55 unseen Java coding II · 55–60 score and commit | Prior restore preserved, runnable cold solution, changed constraint and score |
+
+## Senior interview rounds
+
+- H2 · 45 min · [Cold Java coding II](../SENIOR_ROUNDS.md#dsa-two)
+
+Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 ## Ten-minute reading
 
@@ -45,6 +51,8 @@ Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes o
 The exercise starts red. Read the assertion or exception, capture a failing case, and run it again after your implementation. Save the exact command, its observed result and one issue or trade-off in your local evidence.
 
 ## DSA and viva
+
+Use the linked Senior coding II prompt in H2. The earlier DSA drill can be used as a future substitution.
 
 **DSA (20 min in H2).** Longest common contiguous segment of two arrays.
 

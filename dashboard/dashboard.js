@@ -21,7 +21,7 @@ const statuses = {
   Passed: "done",
   "Retry needed": "retry",
 };
-const ui = { data: null, selected: null, mode: "session", loading: false };
+const ui = { data: null, selected: null, mode: "session", round: null, loading: false };
 const dialog = byId("editor");
 const form = byId("entry-form");
 
@@ -45,7 +45,7 @@ function timeText(minutes) {
 function renderSummary() {
   const { days, sessions } = ui.data;
   const passed = days.filter((day) => day.status === "Passed").length;
-  const study = sessions.filter((session) => !session.block.endsWith(" · Assessment"));
+  const study = sessions.filter((session) => !session.block.endsWith(" · Assessment")).concat(ui.data.roundAttempts);
   const active = new Set(study.map((session) => session.date)).size;
   const minutes = study.reduce((sum, session) => sum + (/^\d+$/.test(session.minutes) ? Number(session.minutes) : 0), 0);
   byId("passed").textContent = passed;
@@ -58,6 +58,8 @@ function renderSummary() {
   const milestones = [
     ["First session", "Log a study block", study.length ? 1 : 0, 1],
     ["First lesson passed", "Clear the rubric and critical tests", passed, 1],
+    ["First senior round passed", "Meet a senior-round rubric and its critical check",
+      ui.data.rounds.filter((round) => round.status === "Passed").length, 1],
     ["Five study dates", "Study on five actual dates", active, 5],
     ["Venue and FX phase", "Pass the first ten lessons", firstPhase, 10],
     ["Half the semester", "Pass 23 lessons", passed, 23],
@@ -89,6 +91,23 @@ function renderFocus() {
     : `Planned ${datestr(choice.planned)}${upcoming ? ` · ${upcoming.time} IST` : ""}`;
   byId("brief").href = `/lesson/${pad(choice.day)}`;
   byId("mark-focus").hidden = choice.status === "Passed";
+  const scheduled = ui.data.rounds.filter((round) => round.day === choice.day);
+  const roundLinks = byId("focus-rounds");
+  roundLinks.hidden = scheduled.length === 0;
+  roundLinks.replaceChildren(...scheduled.map((round) => {
+    const link = element("a", `${round.block} · ${round.title} ↗`);
+    link.href = `#round-${round.id}`;
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      byId("round-filter").value = "";
+      renderSenior();
+      const card = byId("round-" + round.id);
+      card.open = true;
+      card.querySelector("summary").focus();
+      card.scrollIntoView({block: "nearest"});
+    });
+    return link;
+  }));
 }
 
 function renderRoadmap() {
@@ -126,7 +145,13 @@ function renderRoadmap() {
 }
 
 function renderHistory() {
-  const sessions = [...ui.data.sessions].reverse().sort((a, b) => b.date.localeCompare(a.date));
+  const rounds = ui.data.roundAttempts.map((attempt) => ({
+    ...attempt,
+    time: "—",
+    block: `Day ${pad(attempt.day)} · Senior round`,
+    activity: `${attempt.title} · ${attempt.status} · ${attempt.score}/12${attempt.variant === "—" ? "" : " · " + attempt.variant}`,
+  }));
+  const sessions = [...ui.data.sessions, ...rounds].reverse().sort((a, b) => b.date.localeCompare(a.date));
   byId("empty-log").hidden = sessions.length > 0;
   byId("history-wrap").hidden = sessions.length === 0;
   byId("history").replaceChildren(...sessions.map(({ date, time, minutes, block, activity, evidence, next }) => {
@@ -141,12 +166,52 @@ function renderHistory() {
   }));
 }
 
+function renderSenior() {
+  const { rounds } = ui.data;
+  const filter = byId("round-filter");
+  const pick = filter.value;
+  const tracks = [...new Set(rounds.map((round) => round.track))];
+  filter.replaceChildren(option("", "All tracks"), ...tracks.map((track) => option(track, track)));
+  filter.value = pick;
+  const passed = rounds.filter((round) => round.status === "Passed").length;
+  byId("senior-summary").textContent = `${passed} / ${rounds.length} rounds passed · within existing lesson hours`;
+  const container = byId("rounds");
+  const expanded = new Set(Array.from(container.querySelectorAll("details[open]"), (node) => node.dataset.round));
+  container.replaceChildren(...rounds.filter((round) => !pick || round.track === pick).map((round) => {
+    const card = element("details", undefined, "round-card");
+    card.dataset.round = round.id;
+    card.id = "round-" + round.id;
+    card.open = expanded.has(round.id);
+    const top = element("summary");
+    top.append(element("strong", round.title));
+    const meta = element("small", undefined, "round-meta");
+    meta.append(element("span", `Day ${pad(round.day)} · ${round.block} · ${round.minutes} min`),
+      element("span", round.status, `round-state ${statuses[round.status] || "pending"}`));
+    top.append(meta);
+    const body = element("div", undefined, "round-body");
+    body.append(element("p", `${datestr(round.planned)} · ${round.time} IST`, "small"),
+      element("p", round.prompt), element("p", round.deliverable),
+      element("p", round.competencies.join(" · "), "small"));
+    if (round.latest) {
+      body.append(element("p", `Last attempt · ${round.latest.score}/12 · ${round.latest.status}`, "small"));
+    }
+    const button = element("button", "Log attempt", "button secondary");
+    button.type = "button";
+    button.setAttribute("aria-label", `Log attempt for ${round.title}`);
+    button.addEventListener("click", () => openEditor("round", round));
+    body.append(button);
+    card.append(top, body);
+    return card;
+  }));
+}
+
 function update(snapshot) {
   ui.data = snapshot;
   ui.selected ??= snapshot.days.find((day) => day.status !== "Passed")?.day ?? snapshot.days.at(-1).day;
   renderSummary();
   renderFocus();
   renderRoadmap();
+  renderSenior();
   renderHistory();
 }
 
@@ -174,16 +239,18 @@ function updateFormLesson() {
   blocks.value = day.hours.find((hour) => !seen.has(hour.block))?.block || "Catch-up";
 }
 
-function openEditor(mode) {
+function openEditor(mode, round = null) {
   if (!ui.data) return notice("Load progress before adding an entry.", true);
-  if (mode === "assessment" && !ui.data.sessions.some(
+  if (mode === "assessment" && !ui.data.roundAttempts.some((attempt) => attempt.day === ui.selected) && !ui.data.sessions.some(
     (session) => session.block.startsWith("Day " + pad(ui.selected) + " · ") && !session.block.endsWith(" · Assessment"),
   )) return notice("Log a study session for this lesson before marking it.", true);
+  notice("");
   ui.mode = mode;
+  ui.round = round;
   form.reset();
-  const marking = mode === "assessment";
-  byId("editor-title").textContent = marking ? "Mark a lesson" : "Log a study session";
-  byId("save-entry").textContent = marking ? "Save assessment" : "Save session";
+  const marking = mode !== "session";
+  byId("editor-title").textContent = round ? round.title : marking ? "Mark a lesson" : "Log a study session";
+  byId("save-entry").textContent = round ? "Save attempt" : marking ? "Save assessment" : "Save session";
   byId("entry-date").value = ui.data.today;
   byId("entry-date").max = ui.data.today;
   byId("entry-day").replaceChildren(...ui.data.days.map(({ day, title, status }) => {
@@ -191,13 +258,22 @@ function openEditor(mode) {
     node.disabled = marking && status === "Passed";
     return node;
   }));
-  byId("entry-day").value = ui.selected;
+  byId("entry-day").value = round?.day ?? ui.selected;
+  byId("entry-day").disabled = Boolean(round);
+  byId("entry-lesson-field").hidden = Boolean(round);
   byId("session-fields").hidden = marking;
+  byId("round-fields").hidden = !round;
+  const variants = round?.variants ?? [];
+  byId("variant-field").hidden = variants.length === 0;
+  byId("round-variant").replaceChildren(...variants.map((variant) => option(variant, variant)));
+  byId("critical-description").textContent = round
+    ? round.critical : "A pass requires at least 9/12 and all critical checks.";
   byId("assessment-fields").hidden = !marking;
   for (const field of byId("session-fields").querySelectorAll("input, textarea, select")) field.disabled = marking;
   byId("entry-evidence").required = marking;
   byId("evidence-label").querySelector("span").textContent = marking ? "Assessment evidence" : "Result or evidence";
-  byId("rubric-rows").replaceChildren(...(marking ? ui.data.rubric.map((criterion, index) => {
+  const rubric = round?.rubric ?? ui.data.rubric;
+  byId("rubric-rows").replaceChildren(...(marking ? rubric.map((criterion, index) => {
     const label = element("label", criterion, "rubric-row");
     const score = document.createElement("select");
     score.id = `mark-${index}`;
@@ -215,7 +291,7 @@ async function submit(event) {
   event.preventDefault();
   if (ui.loading) return;
   ui.loading = true;
-  byId("save-entry").disabled = true;
+  for (const id of ["save-entry", "close-editor", "cancel-editor"]) byId(id).disabled = true;
   byId("form-error").hidden = true;
   const day = Number(byId("entry-day").value);
   const data = { revision: ui.data.revision, day, date: byId("entry-date").value,
@@ -227,6 +303,10 @@ async function submit(event) {
   } else {
     data.marks = Array.from(byId("rubric-rows").querySelectorAll("select"), (field) => Number(field.value));
     data.critical = byId("entry-critical").checked;
+    if (ui.mode === "round") {
+      const minutes = byId("round-minutes").value;
+      Object.assign(data, { round: ui.round.id, variant: byId("round-variant").value, minutes: minutes ? Number(minutes) : null });
+    }
   }
   try {
     const reply = await fetch(`/api/${ui.mode}`, {
@@ -240,13 +320,17 @@ async function submit(event) {
     ui.selected = day;
     update(result);
     dialog.close();
-    notice(ui.mode === "assessment"
-      ? `Assessment saved · Day ${pad(day)} · ${selectedDay().status}` : `Session saved · Day ${pad(day)}`);
+    if (ui.mode === "round") {
+      notice(`Round attempt saved · ${ui.round.title}`);
+    } else {
+      notice(ui.mode === "assessment"
+        ? `Assessment saved · Day ${pad(day)} · ${selectedDay().status}` : `Session saved · Day ${pad(day)}`);
+    }
   } catch (error) {
     byId("form-error").textContent = error.message;
     byId("form-error").hidden = false;
   } finally {
-    byId("save-entry").disabled = false;
+    for (const id of ["save-entry", "close-editor", "cancel-editor"]) byId(id).disabled = false;
     ui.loading = false;
   }
 }
@@ -254,7 +338,11 @@ async function submit(event) {
 for (const id of ["log-top", "log-focus", "log-bottom"]) byId(id).addEventListener("click", () => openEditor("session"));
 byId("mark-focus").addEventListener("click", () => openEditor("assessment"));
 for (const id of ["close-editor", "cancel-editor"]) byId(id).addEventListener("click", () => dialog.close());
+dialog.addEventListener("cancel", (event) => {
+  if (ui.loading) event.preventDefault();
+});
 byId("entry-day").addEventListener("change", updateFormLesson);
+byId("round-filter").addEventListener("change", renderSenior);
 byId("refresh").addEventListener("click", () => readProgress()
   .then(() => notice("Progress refreshed."))
   .catch((error) => notice(error.message, true)));

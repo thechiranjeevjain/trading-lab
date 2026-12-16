@@ -12,6 +12,8 @@ Or from WSL, run `python3 scripts/progress_dashboard.py` and open `http://127.0.
 2. Once you have a study session, select **Mark lesson**. Score the six criteria from 0 to 2 and record your evidence. The dashboard marks **Passed** at 9/12 or higher when you confirm that all critical checks passed. It saves incomplete assessments as **Retry needed** with your next step and retains earlier attempts.
 3. Use **Refresh progress** after you or the mentor edits [PROGRESS.md](../curriculum/PROGRESS.md) outside the dashboard. The dashboard saves entries as reported. Review evidence with your mentor in chat to verify results.
 
+Open **Senior rounds** for the timed interviews and practical assessments. Filter by track, expand a round to see its day, duration, prompt and deliverable, then choose **Log attempt**. Enter the round's six marks, evidence and critical-check result. A retry remains in Study log even after a pass. Round scores and daily scores have independent rubrics. Leave **Minutes to add** blank if the round's time is already in a session. [Round briefs and rubrics](../curriculum/SENIOR_ROUNDS.md)
+
 XP gives 10 points per actual study date and 40 per passed lesson. Extra sessions on the same date still count toward study time. Missing dates leave XP and lessons passed intact. Milestones are computed from recorded sessions and passed lessons.
 
 The server listens on loopback and saves to `curriculum/PROGRESS.md`. Data stays in that file. The dashboard uses no account, external assets or separate database. To test persistence and scoring without touching your progress, run `py -3 -m unittest discover -s scripts -p test_progress_dashboard.py`.

@@ -21,6 +21,13 @@ Use the exam as a design-and-code sample. Round one requires cycle detection and
 | H1 | 06:30–07:30 | 45-minute closed-book DAG scheduler or bounded queue + follow-ups | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | Round I timer, DAG or queue code and failure case |
 | H2 | 20:45–21:45 | 45-minute timed positional copy/snapshot map or RW lock; score correctness, interruptions, complexity | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | Round II timer, positional copy or snapshot attempt and interrupt/short-I/O result |
 
+## Senior interview rounds
+
+- H1 · 45 min · [Systems coding I — concurrency](../SENIOR_ROUNDS.md#systems-java)
+- H2 · 45 min · [Systems coding II — storage](../SENIOR_ROUNDS.md#systems-storage)
+
+Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
+
 ## Ten-minute reading
 
 Start with [the lab notes](../../curriculum/ASSESSMENTS.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-42). Write down the failure or invariant the reading helped clarify.

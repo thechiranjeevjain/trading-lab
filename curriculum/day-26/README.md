@@ -18,10 +18,16 @@ At-least-once consumers replay records. Partition offsets describe position and 
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:30–08:30 | Run single broker profile; define topic partition keys and event contract | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | Topic, partition key and committed event envelope |
-| H2 | 08:30–09:30 | Publish committed trade events, consume read model with deduplication and offsets | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | Four offset/event rows with dedup position |
-| H3 | 09:30–10:30 | Pause/restart consumer; observe lag, retries and duplicates; optionally PostgreSQL read model | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | Restart/lag observation or optional PostgreSQL duplicate check |
-| H4 | 10:30–11:30 | Write consumer test, DSA ordered windows; viva on at-least-once and transactional outbox; commit | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | Projection suite and at-least-once/outbox viva |
+| H1 | 07:30–08:30 | Run a single broker and prepare the disposable SQL lab | 00–10 reading and prerequisites · 10–37 broker/topic/event contract · 37–52 prepare SQL lab · 52–60 record availability and break | Topic/partition design, event envelope and local PostgreSQL availability |
+| H2 | 08:30–09:30 | Publish committed events, consume with dedup and offsets | 00–23 one-broker projection · 23–53 ordered-window DSA · 53–60 evidence and break | Four offsets, deduplicated position and DSA trace |
+| H3 | 09:30–10:30 | PostgreSQL, transaction and messaging round | 00–05 open SQL lab · 05–55 SQL query/plan/dedup/crash round · 55–60 score and save evidence | Query and plans, duplicate transaction outcome, and commit/offset timeline |
+| H4 | 10:30–11:30 | Pause/restart the consumer, inspect retries and defend the outbox boundary | 00–05 reset · 05–27 pause/restart and observe lag · 27–45 projection tests and crash replay · 45–55 viva and commit · 55–60 break | Restart lag, projection result, and a reasoned at-least-once/outbox answer |
+
+## Senior interview rounds
+
+- H3 · 50 min · [PostgreSQL and messaging correctness](../SENIOR_ROUNDS.md#sql-messaging)
+
+Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 ## Ten-minute reading
 

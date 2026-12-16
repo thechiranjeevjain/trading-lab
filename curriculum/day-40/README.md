@@ -21,7 +21,14 @@ Differentiate lack of evidence from normal operation. Claims require observable 
 | H1 | 07:30–08:30 | Integrate optional Spring AI/local Ollama; implement evidence-based diagnostic workflow | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | Rule-based baseline and optional local-model comparison |
 | H2 | 08:30–09:30 | Inject safe latency scenario and verify diagnosis against facts; test hallucination/missing data | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | Malformed/missing evidence and safe latency trace |
 | H3 | 09:30–10:30 | Add read-only MCP tool contracts, error handling, tool limits and human approval for remediation | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | Read-only tool schema and human approval flow |
-| H4 | 10:30–11:30 | Demonstrate agent incident triage; AI/MCP interview mock, DSA review and commit | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | Triage score, measured evidence and next investigation |
+| H4 | 10:30–11:30 | Technical lead alignment and AI-assisted engineering evaluation | 00–05 open scenario · 05–30 leadership and stakeholder round · 30–50 compare diagnostic outputs · 50–55 log both rounds · 55–60 break | Decision memo with owners, triage evaluation and one unsupported claim |
+
+## Senior interview rounds
+
+- H4 · 25 min · [Technical leadership and alignment](../SENIOR_ROUNDS.md#tech-lead)
+- H4 · 20 min · [AI-assisted engineering judgement](../SENIOR_ROUNDS.md#ai-engineering)
+
+Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 ## Ten-minute reading
 

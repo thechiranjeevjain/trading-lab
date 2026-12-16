@@ -19,7 +19,9 @@ Positional I/O avoids sharing a mutable channel cursor. A read or write may tran
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
 | H1 | 06:30–07:30 | Implement FileChannel positional read/write in chunks; handle short I/O and failure | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Disjoint offsets and a copy of a bounded sample |
-| H2 | 20:45–21:45 | Test exact bytes, offsets, empty file, partial final chunk; explain fd and page cache; commit | 00–10 tests · 10–30 DSA · 30–45 career draft or tracker · 45–55 viva/commit · 55–60 break | Byte equality, empty-copy and short-read results |
+| H2 | 20:45–21:45 | Verify short I/O, binary-search drill and incident story | 00–10 byte/EOF checks · 10–30 DSA · 30–45 write incident/failure story · 45–55 viva and commit · 55–60 break | Byte-equality/EOF trace and a private incident story with recovery evidence |
+
+Use the [six-story checklist](../SENIOR_ROUNDS.md#story-preparation) for today's private career block.
 
 ## Ten-minute reading
 

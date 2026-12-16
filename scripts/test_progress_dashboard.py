@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from progress_dashboard import Conflict, EMPTY, Tracker, row, today_ist
+from progress_dashboard import Conflict, EMPTY, ROOT, Tracker, row, today_ist
 
 
 class DashboardTrackerTest(unittest.TestCase):
@@ -11,6 +11,7 @@ class DashboardTrackerTest(unittest.TestCase):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         path = Path(tmp.name) / "PROGRESS.md"
+        (path.parent / "SENIOR_ROUNDS.json").write_bytes((ROOT / "curriculum/SENIOR_ROUNDS.json").read_bytes())
         lines = [
             "# Progress", "", "### Session log", "",
             "| Date | Time | Minutes | Block | Work | Evidence | Next |", "|---|---|---|---|---|---|---|",
@@ -22,7 +23,8 @@ class DashboardTrackerTest(unittest.TestCase):
         for day in range(1, 46):
             lesson = path.parent / f"day-{day:02d}" / "README.md"
             lesson.parent.mkdir()
-            lesson.write_text(f"# Day {day:02d} — Monday — Intro\n| H1 | 07:00–08:00 | Coding |\n", encoding="utf-8")
+            hours = "\n".join(f"| H{hour} | {hour+6:02d}:00–{hour+7:02d}:00 | Coding |" for hour in range(1, 5))
+            lesson.write_text(f"# Day {day:02d} — Monday — Intro\n{hours}\n", encoding="utf-8")
             lines.append(row([f"[{day:02d}](day-{day:02d}/README.md)", (begin + timedelta(days=day-1)).isoformat(),
                               EMPTY, EMPTY, "Pending", EMPTY, EMPTY, EMPTY]))
         path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -65,6 +67,32 @@ class DashboardTrackerTest(unittest.TestCase):
         with self.assertRaises(Conflict):
             self.tracker.save("session", stale)
         self.assertEqual(len(self.tracker.snapshot()["sessions"]), 1)
+
+    def test_tracks_round_evidence_independently_and_keeps_retries(self):
+        def mark(checks, round_id="recruiter", **overrides):
+            return self.entry(round=round_id, marks=[2] * 6, critical=checks, minutes=None,
+                              evidence="Observed synthetic mock", next="Rehearse scope", **overrides)
+        retry = self.tracker.save("round", mark(False))
+        self.assertEqual(retry["rounds"][0]["status"], "Retry needed")
+        self.assertEqual(retry["days"][3]["status"], "In progress")
+        self.assertEqual(retry["days"][3]["score"], EMPTY)
+        passed = self.tracker.save("round", mark(True))
+        self.assertEqual(passed["rounds"][0]["status"], "Passed")
+        self.assertEqual(passed["rounds"][0]["attempts"], 2)
+        self.assertEqual([item["status"] for item in passed["roundAttempts"]], ["Retry needed", "Passed"])
+        self.assertEqual(passed["roundAttempts"][0]["minutes"], EMPTY)
+        self.assertEqual(passed["sessions"], [])
+
+    def test_rejects_unknown_round_and_requires_the_scheduled_variant(self):
+        data = self.entry(round="unlisted", marks=[2] * 6, critical=True, evidence="Fixture")
+        with self.assertRaisesRegex(ValueError, "scheduled senior round"):
+            self.tracker.save("round", data)
+        data["round"] = "tech-lead"
+        with self.assertRaisesRegex(ValueError, "variant"):
+            self.tracker.save("round", data)
+        data["variant"] = "People manager"
+        result = self.tracker.save("round", data)
+        self.assertEqual(result["roundAttempts"][0]["variant"], "People manager")
 
 
 if __name__ == "__main__":

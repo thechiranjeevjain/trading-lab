@@ -15,7 +15,7 @@ A private, 45-day Java 21 engineering semester using synthetic EUR/USD. The fixe
 
 ## Study dashboard
 
-Open the local dashboard to log actual study blocks, mark lessons, and see the 45-day roadmap, milestones and XP. It uses [Progress](curriculum/PROGRESS.md) as its single record and needs only Python 3.10 or later.
+Open the local dashboard to log study blocks, mark lessons, and score the [21 senior interview rounds](curriculum/SENIOR_ROUNDS.md). It shows the 45-day roadmap, round status, milestones and XP, and uses [Progress](curriculum/PROGRESS.md) as its single record. It needs only Python 3.10 or later.
 
 ```powershell
 py -3 scripts/progress_dashboard.py --open
@@ -107,6 +107,6 @@ Use the contract and tests before asking for hints. Send your approach before co
 | [40](curriculum/day-40/README.md) | Sun 24 Jan 2027 — Agentic AI (4h) | `Day40ExerciseTest` |
 | [41](curriculum/day-41/README.md) | Mon 25 Jan 2027 — Capstone integration (2h) | `Day41ExerciseTest` |
 | [42](curriculum/day-42/README.md) | Tue 26 Jan 2027 — Timed system coding (2h) | `Day42ExerciseTest` |
-| [43](curriculum/day-43/README.md) | Wed 27 Jan 2027 — HLD, DSA and debugging (2h) | `Day43ExerciseTest` |
+| [43](curriculum/day-43/README.md) | Wed 27 Jan 2027 — Bank FX and backend HLD (2h) | `Day43ExerciseTest` |
 | [44](curriculum/day-44/README.md) | Thu 28 Jan 2027 — Hiring manager and behavioural (2h) | `Day44ExerciseTest` |
 | [45](curriculum/day-45/README.md) | Fri 29 Jan 2027 — Final exam and demo (2h) | `Day45ExerciseTest` |
