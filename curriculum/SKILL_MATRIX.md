@@ -2,6 +2,8 @@
 
 The named rounds are practice categories. Confirm actual interview formats with a recruiter. Each row names a kit of evidence for discussion.
 
+For the senior Java, systems and e-trading gaps and the evidence to collect, see the [senior engineering readiness audit](../docs/interviews/SENIOR_READINESS.md).
+
 | Round | Lessons | Acceptance evidence | Mock |
 |---|---|---|---|
 | Recruiter / outreach | 01, 04, 06–15, 44 | Private resume mapping and [story check](../src/test/java/org/tradinglab/assessment/Day44ExerciseTest.java) | 10-minute scope, impact and role-fit screen |

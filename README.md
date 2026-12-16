@@ -7,7 +7,7 @@ A private, 45-day Java 21 engineering semester using synthetic EUR/USD. The fixe
 | Path | Use |
 |---|---|
 | [Semester](curriculum/SEMESTER.md) · [Calendar file](curriculum/calendar.ics) · [Progress](curriculum/PROGRESS.md) | Fixed schedule, optional calendar import, evidence and scores |
-| [Assessments](curriculum/ASSESSMENTS.md) · [Skill matrix](curriculum/SKILL_MATRIX.md) | Diagnostics, weekly practicals, mock interview prompts and rubrics |
+| [Assessments](curriculum/ASSESSMENTS.md) · [Skill matrix](curriculum/SKILL_MATRIX.md) · [Senior readiness audit](docs/interviews/SENIOR_READINESS.md) | Diagnostics, mock interviews and senior competency gaps |
 | [Engine model](docs/architecture/ENGINE.md) · [ADR](docs/adr/0001-local-boundaries.md) | Units, ownership, acknowledgements and recovery boundaries |
 | [Glossary](docs/glossary/README.md) · [Reading map](docs/READINGS.md) · [Dependency pins](docs/DEPENDENCIES.md) | Domain vocabulary, primary manuals and tool versions |
 | [Platform](docs/runbooks/PLATFORM.md) · [AWS](infrastructure/aws/README.md) | Optional local profiles and separately authorized cloud lab |
