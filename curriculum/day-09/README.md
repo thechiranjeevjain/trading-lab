@@ -25,6 +25,8 @@ Signed base and quote balances provide marked value in a consistent unit. Realiz
 
 Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-09). Write down the failure or invariant the reading helped clarify.
 
+Use the [FX maths sheet](../../docs/glossary/FX_MATH.md) to reconcile the two currencies and walk through the hedge example.
+
 ## Assignment and acceptance
 
 1. Read [Day09ExerciseTest](../../src/test/java/org/tradinglab/bank/Day09ExerciseTest.java) before editing [PositionBook.java](../../src/main/java/org/tradinglab/bank/PositionBook.java) (`org.tradinglab.bank.PositionBook`).

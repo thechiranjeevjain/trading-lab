@@ -25,6 +25,8 @@ The input range is the midpoint plus outward-rounded half-spread. Increment each
 
 Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-07). Write down the failure or invariant the reading helped clarify.
 
+Use the [FX maths sheet](../../docs/glossary/FX_MATH.md) to check the units of the spread and inventory skew.
+
 ## Assignment and acceptance
 
 1. Read [Day07ExerciseTest](../../src/test/java/org/tradinglab/bank/Day07ExerciseTest.java) before editing [Pricing.java](../../src/main/java/org/tradinglab/bank/Pricing.java) (`org.tradinglab.bank.Pricing`).

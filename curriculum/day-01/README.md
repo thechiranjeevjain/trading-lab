@@ -25,6 +25,8 @@ EUR/USD uses USD per EUR. One price tick is USD 0.00001 per EUR and quantity is 
 
 Start with [the lab notes](../../docs/runbooks/SETUP.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-01). Write down the failure or invariant the reading helped clarify.
 
+Before the H2 model exercise, review the [price-scale and notional example](../../docs/glossary/FX_MATH.md).
+
 ## Assignment and acceptance
 
 1. Read [Day01ExerciseTest](../../src/test/java/org/tradinglab/common/Day01ExerciseTest.java) before editing [Market.java](../../src/main/java/org/tradinglab/common/Market.java) (`org.tradinglab.common.Market`).

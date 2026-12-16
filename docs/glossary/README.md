@@ -1,5 +1,7 @@
 # TradingLab glossary
 
+Use the [FX maths sheet](FX_MATH.md) for worked examples and formulas by lesson.
+
 | Term | Lab meaning |
 |---|---|
 | EUR/USD | USD per EUR, EUR base and USD quote |
