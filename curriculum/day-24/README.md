@@ -4,7 +4,7 @@
 
 ## Objectives and prerequisite recap
 
-Separate HTTP transport and request validation from the single-writer owner.
+Trace Maven artifact wiring, an in-JVM risk check, and an event sent to another process. Bring the owner-thread and admission concepts from Day 13.
 
 By the end, implement or demonstrate the contract below, reproduce its negative case, and defend the design using the stated constraints.
 
@@ -18,8 +18,8 @@ HTTP retry keys bind payloads to prior replies. A boundary lock is a teaching ch
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:00–08:00 | Expose REST order/quote submission and health endpoint; hand commands to engine | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | HTTP route and engine ownership sketch |
-| H2 | 08:00–09:00 | Low-level design, backward-compatible API change and review | 00–05 REST baseline checks · 05–50 compatibility design/code/review mock · 50–55 evidence and commit · 55–60 break | Contract, tested compatibility diff, code review comments and rollback trigger |
+| H1 | 07:00–08:00 | Assemble a Maven runnable JAR and trace an order to a separate consumer | 00–10 reading · 10–20 draw build and process boundaries · 20–50 wire, package, and trace · 50–55 capture · 55–60 break | BOM and runtime dependency, runnable JAR, and one order ID across two PIDs |
+| H2 | 08:00–09:00 | Low-level design, backward-compatible API change and review | 00–05 API baseline checks · 05–50 compatibility design/code/review mock · 50–55 evidence and commit · 55–60 break | Contract, tested compatibility diff, code review comments and rollback trigger |
 
 ## Senior interview rounds
 
@@ -29,9 +29,13 @@ Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 ## Ten-minute reading
 
-Start with [the lab notes](../../docs/runbooks/INTEGRATIONS.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-24). Write down the failure or invariant the reading helped clarify.
+Start with the [Maven lab module map](../../connectivity/messaging/maven-lab/README.md). Use the official [Maven dependency mechanism](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html) to distinguish version management from dependency inclusion. For the Spring option, use the [adapter notes](../../docs/runbooks/INTEGRATIONS.md) and [Day 24 reading](../../docs/READINGS.md#day-24).
 
 ## Assignment and acceptance
+
+**H1 Maven track.** Follow the [Maven wiring exercise](../../connectivity/messaging/maven-lab/README.md#practice-within-h1). Complete the BOM entry, declare the runtime dependency, and wire the sync risk gate to the async publisher. Keep the Failsafe trace proving the two process IDs and the rejected order's lack of a publish. The H2 API compatibility round uses its own fixture with either H1 track.
+
+**H1 Spring track.** Use this option in the same block if your priority is the HTTP boundary.
 
 1. Read [Day24ExerciseTest](../../curriculum/src/test/java/org/tradinglab/application/Day24ExerciseTest.java) before editing [OrderEndpoint.java](../../exchange/order-book/src/main/java/org/tradinglab/application/OrderEndpoint.java) (`org.tradinglab.application.OrderEndpoint`).
 2. **Contract.** Implement OrderEndpoint.submit and exercise the optional Spring boundary. Invalid returns 400, accepted returns 202, exact retry returns its receipt, same key with changed body returns 409.
@@ -59,8 +63,8 @@ H2 is reserved for the API change round. Use the DSA drill below only as a subst
 **Pattern and evidence.** Hash signature. Compare Unicode assumptions and complexity.
 
 1. Why 202? Follow-up: when use 201 or 409?
-2. Where is the hot path? Follow-up: queue backpressure to HTTP.
-3. Is idempotency durable? Follow-up: recovery.
+2. What does importing a BOM configure? Follow-up: finding the risk provider at runtime.
+3. Which thread and process handle each order step? Follow-up: the synchronous gate rejects the order.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
 

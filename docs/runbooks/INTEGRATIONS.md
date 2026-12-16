@@ -2,6 +2,16 @@
 
 All endpoints are synthetic and local. These optional projects live under `reference/adapters`. Build them after attempting the learner exercise. Spring Boot 3.5.16 is separate from the owner thread, QuickFIX/J uses FIX 4.4, and Kafka uses the single broker profile.
 
+## Maven assembly and process trace
+
+Open the [Day 24 Maven lab](../../connectivity/messaging/maven-lab/README.md) to work through the BOM, runtime dependency, service provider, and packaged-JAR trace. After your attempt, compare with the separate reference reactor.
+
+```powershell
+.\mvnw.cmd -B -f reference/maven-lab/pom.xml clean verify
+```
+
+The Failsafe tests launch the executable producer and consumer as child JVMs with loopback networking. They verify the synchronous approval thread, the separate publisher thread, matching event IDs across PIDs, and silence after a risk rejection.
+
 ## Spring and HTTP
 
 ```bash

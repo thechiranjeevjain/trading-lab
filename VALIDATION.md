@@ -42,3 +42,7 @@ The SQL fixture and reference queries ran in PostgreSQL compiled to WebAssembly.
 ## Day 41 venue order flow
 
 On 17 December 2026 IST, the Windows reference build and the Linux reference image build each passed all 72 tests. The new [Day 41 lab](curriculum/day-41/README.md) used a loopback TCP client and killed a child JVM after commit and before its reply. Restart replayed one committed command, and the retry returned the original receipt, one fill, the expected buyer and seller balances, and identical journal bytes. The learner build and smoke passed. All four Day 41 learner cases reached their intended TODO failures. The dashboard and calendar still contain 45 days and 114 planned hours.
+
+## Day 24 Maven lab
+
+On 17 December 2026 IST, the [Maven lab](connectivity/messaging/maven-lab/README.md) reference reactor passed both packaged-JAR Failsafe tests on Windows and containerized Linux. The approval trace matched the order ID across the synchronous risk call, publisher thread, and a consumer in a different JVM. The rejection trace opened no connection to the async peer. The untouched learner reactor packaged both JARs and reached the expected missing-provider failures. In a disposable learner copy, the POM edits exposed the runtime TODO, and incremental verification passed both tests after the method was implemented. The course checker validated all 114 scheduled blocks.

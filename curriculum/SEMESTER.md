@@ -181,8 +181,8 @@ Phases cover venue and bank (01–10), Java and latency (11–17), storage and i
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:00–08:00 | Expose REST order/quote submission and health endpoint; hand commands to engine | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | HTTP route and engine ownership sketch |
-| H2 | 08:00–09:00 | Low-level design, backward-compatible API change and review | 00–05 REST baseline checks · 05–50 compatibility design/code/review mock · 50–55 evidence and commit · 55–60 break | Contract, tested compatibility diff, code review comments and rollback trigger |
+| H1 | 07:00–08:00 | Assemble a Maven runnable JAR and trace an order to a separate consumer | 00–10 reading · 10–20 draw build and process boundaries · 20–50 wire, package, and trace · 50–55 capture · 55–60 break | BOM and runtime dependency, runnable JAR, and one order ID across two PIDs |
+| H2 | 08:00–09:00 | Low-level design, backward-compatible API change and review | 00–05 API baseline checks · 05–50 compatibility design/code/review mock · 50–55 evidence and commit · 55–60 break | Contract, tested compatibility diff, code review comments and rollback trigger |
 
 ## [Day 25 — Sat 09 Jan 2027 — FIX transport (4h)](day-25/README.md)
 

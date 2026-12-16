@@ -15,6 +15,7 @@ jobs:
           cache: maven
       - run: ./scripts/verify.sh
       - run: ./mvnw -B -f reference/pom.xml clean verify
+      - run: ./mvnw -B -f reference/maven-lab/pom.xml clean verify
       - run: python3 scripts/check_course.py
       - run: python3 -m unittest discover -s scripts -p test_progress_dashboard.py
       - run: python3 -m unittest discover -s operations-agent -p 'test_*.py'

@@ -584,8 +584,8 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270108T070000
 DTEND;TZID=Asia/Kolkata:20270108T080000
 SUMMARY:TradingLab Day 24 H1 — Spring Boot boundary (2h)
-DESCRIPTION:Expose REST order/quote submission and health endpoint\; hand c
- ommands to engine
+DESCRIPTION:Assemble a Maven runnable JAR and trace an order to a separate
+  consumer
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
