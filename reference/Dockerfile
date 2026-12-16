@@ -1,5 +1,9 @@
 FROM eclipse-temurin:21.0.12_8-jdk-jammy@sha256:c7d5863b5dd8f26b90c64f1d80cc2b0e5a5e4642f8db9955a370d348edd8f438 AS build
 WORKDIR /src
+# Maven Wrapper uses the checksum-pinned ZIP when unzip is installed.
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends unzip \
+    && rm -rf /var/lib/apt/lists/*
 COPY .mvn .mvn
 COPY mvnw ./
 COPY reference/pom.xml reference/pom.xml
