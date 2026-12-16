@@ -20,6 +20,18 @@ java -jar reference/target/trading-lab.jar capstone $labRun
 
 It prints quote ID, client price, hedge fill units, restored bank inventory and journal event count. Keep the reference closed during first attempts. Day 41's learner command tests your own components. The reference is one fixed synthetic scenario where IOC behavior is unnecessary: known resting liquidity exactly covers the hedge. The design discussion for general hedge routing must handle partial fill, no liquidity and clear retry semantics.
 
+## Venue crash and retry
+
+Start with the [Day 41 learner exercise](../../curriculum/day-41/README.md#assignment-and-acceptance). Its test launches a loopback gateway in a child JVM, waits until the forced command-and-receipt frame is recorded, then kills that child before it replies. The restarted gateway reads the same log. A retry must return the same receipt, preserve both balances and the fill count, and leave the log bytes identical.
+
+After your attempt, run the corresponding reference scenarios.
+
+```powershell
+.\mvnw.cmd -q -f reference/pom.xml '-Dtest=Day41ExerciseTest#orderFlow*' test
+```
+
+The test workspace, journal, and child processes belong to the test harness. The recovery guarantee here is for a process restart with its local journal still available.
+
 ## Disposable failure cases
 
 Use the printed path as `run` in Bash. The script writes a uniquely suffixed copy beside the fixture and refuses an existing copy. Record byte comparison and replay result.

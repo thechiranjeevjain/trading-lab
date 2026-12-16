@@ -4,22 +4,22 @@
 
 ## Objectives and prerequisite recap
 
-Bring venue, pricing/RFQ, journal, restore and evidence from earlier days.
+Bring the order book and reservations from Days 2–5, the bounded owner from Day 13, and the journal and retry contracts from Days 18 and 24.
 
 By the end, implement or demonstrate the contract below, reproduce its negative case, and defend the design using the stated constraints.
 
 ## From intuition to engineering
 
-Make one small end-to-end path explainable from a price update to a restored position.
+An order response can disappear after the exchange has committed the fill. The client sends the same command ID and payload after restart to find out what happened.
 
-Venue fills and OTC client fills are different events. The teaching demo journals bank inventory deltas with force and verifies restore. A live-grade design would also need atomic audit/receipt transactions and independent recovery evidence.
+In this venue lab, one writer owns both the order book and the reservation ledger. It can work on private in-memory state, then force a single command-and-receipt frame before exposing a result. On an uncertain write, stop serving and rebuild from committed frames. The separate bank capstone exercises the RFQ, hedge, and inventory-restore path.
 
 ## Schedule in Asia/Kolkata
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 06:30–07:30 | Run compact end-to-end demo: market data → quote → trade → hedge → journal → backup | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | RFQ ID, client price, hedge fill and journal watermark |
-| H2 | 20:45–21:45 | Verify restore, then complete a take-home-style handoff | 00–10 restore and byte check · 10–25 capture benchmark and limitations · 25–50 reviewable handoff round or full-stack variant · 50–55 next action and commit · 55–60 break | Byte comparison, measured limits, one reviewable diff and reproducible handoff |
+| H1 | 06:30–07:30 | Wire the order gateway through risk, matching, and the durable receipt | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Command ID, fill price, buyer and seller balances, and committed sequence |
+| H2 | 20:45–21:45 | Prove crash and retry, then complete the take-home-style handoff | 00–10 crash and replay · 10–25 retry, verify balances and capture evidence · 25–50 reviewable handoff round or full-stack variant · 50–55 next action and commit · 55–60 break | Lost response, identical receipt, one fill and settlement, and reproducible handoff |
 
 ## Senior interview rounds
 
@@ -33,12 +33,26 @@ Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes o
 
 ## Assignment and acceptance
 
-1. Read [Day41ExerciseTest](../../curriculum/src/test/java/org/tradinglab/application/Day41ExerciseTest.java) before editing [Capstone.java](../../bank/execution-engine/src/main/java/org/tradinglab/application/Capstone.java) (`org.tradinglab.application.Capstone`).
-2. **Contract.** Implement Capstone.run and run it in an empty owned directory. Require byte-identical WAL restore and a reproducible net bank position.
-3. **Example.** A client buy of 10 makes the bank short; a synthetic venue fills the 10-unit hedge. Restored net inventory is zero with two journal events.
-4. **Hint ladder.** Prove happy path before adding tampered checksum and late RFQ. Trace each price, ID and unit.
-5. **Common trap.** A zero net position alone does not prove both actions were recorded.
-6. **Stretch.** Compare one no-liquidity case and demonstrate nonzero residual.
+1. Read [Day41ExerciseTest](../src/test/java/org/tradinglab/application/Day41ExerciseTest.java). Implement `commit` and `recover` in [DurableOrderFlow.java](../../exchange/matching-engine/src/main/java/org/tradinglab/exchange/DurableOrderFlow.java). The [loopback gateway](../../connectivity/messaging/src/main/java/org/tradinglab/connectivity/DurableOrderGateway.java) and [frame I/O](../../exchange/matching-engine/src/main/java/org/tradinglab/exchange/OrderCommitLog.java) are provided.
+2. **Contract.** Accept full-fill buys against the seeded EUR/USD ask. Reserve at the client's limit and settle buyer and seller once at the resting price. Give a new accepted command the next contiguous committed sequence. The same ID and payload return the original receipt. The same ID with a changed payload is a conflict. Rebuild state from the seed and committed receipts before the gateway accepts traffic. Reject an invalid or unaffordable command with no committed record.
+3. **Example.** `ORDER 7 110010 5` returns `RECEIPT 1 7 110004 5`. After losing that response, retry it. The buyer still has 5 EUR and 1,449,980 cash tick units. The seller has 15 EUR and 550,020 cash tick units. The committed sequence and fill count both remain 1.
+4. **Hint ladder.** Trace risk and one match first. Identify the last operation allowed to fail before a receipt is visible. Then ask what you need from the journal to recognize a retry immediately after restart. Reuse `Matching`, `PriceLevels`, and `ReservationLedger`.
+5. **Common trap.** A process-local receipt map works until restart. A fresh map rebuilt from committed records must recognize the old ID before checking today's liquidity or reserving again.
+6. **Stretch.** Explain which additional guarantees would be needed for a partially filled order, a replicated acknowledgement, or loss of the storage device.
+
+Run the order-flow track from the repository root.
+
+```bash
+./mvnw -q -Pexercises '-Dtest=Day41ExerciseTest#orderFlow*' test
+```
+
+```powershell
+.\mvnw.cmd -q -Pexercises '-Dtest=Day41ExerciseTest#orderFlow*' test
+```
+
+The crash test creates its own directory and loopback listener. It waits for the post-commit marker, forcibly stops its child JVM before the reply, restarts the gateway, and retries. Capture the receipt, fill count, both balances, and whether the journal bytes changed. Record the actual failure if any check fails.
+
+**Bank FX variant for the same blocks.** Implement [Capstone.java](../../bank/execution-engine/src/main/java/org/tradinglab/application/Capstone.java) to demonstrate RFQ → booking → hedge → byte-identical restore. Run the `restoresHedgedNetInventoryFromAByteIdenticalJournal` method if this is your chosen track. Run both tracks together with the day suite after both implementations are ready.
 
 ```bash
 ./mvnw -q -Pexercises -Dtest=Day41ExerciseTest test
@@ -48,7 +62,7 @@ Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes o
 .\mvnw.cmd -q -Pexercises -Dtest=Day41ExerciseTest test
 ```
 
-The exercise starts red. Read the assertion or exception, capture a failing case, and run it again after your implementation. Produce one clean trace and one forced failure trace with journal and restored byte checks.
+The learner suite starts red. Use the focused command for your chosen track while you implement it.
 
 ## DSA and viva
 
@@ -58,9 +72,9 @@ H2 uses the reviewable handoff round. The DSA drill below is an optional substit
 
 **Pattern and evidence.** Eulerian traversal, lexical tie breaks and disconnected inputs.
 
-1. Which effects are committed? Follow-up: send after durable outcome.
-2. Where can retries double trade? Follow-up: durable receipts.
-3. What did recovery prove? Follow-up: what state is omitted?
+1. What is in the committed frame, and when can the gateway answer? Follow-up: force throws after a partial append.
+2. Where can retries double trade? Follow-up: the same ID arrives with a different limit price.
+3. What did recovery prove? Follow-up: distinguish child-process termination from loss of storage.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
 

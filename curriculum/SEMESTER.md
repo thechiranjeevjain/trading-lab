@@ -312,8 +312,8 @@ Phases cover venue and bank (01–10), Java and latency (11–17), storage and i
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 06:30–07:30 | Run compact end-to-end demo: market data → quote → trade → hedge → journal → backup | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | RFQ ID, client price, hedge fill and journal watermark |
-| H2 | 20:45–21:45 | Verify restore, then complete a take-home-style handoff | 00–10 restore and byte check · 10–25 capture benchmark and limitations · 25–50 reviewable handoff round or full-stack variant · 50–55 next action and commit · 55–60 break | Byte comparison, measured limits, one reviewable diff and reproducible handoff |
+| H1 | 06:30–07:30 | Wire the order gateway through risk, matching, and the durable receipt | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Command ID, fill price, buyer and seller balances, and committed sequence |
+| H2 | 20:45–21:45 | Prove crash and retry, then complete the take-home-style handoff | 00–10 crash and replay · 10–25 retry, verify balances and capture evidence · 25–50 reviewable handoff round or full-stack variant · 50–55 next action and commit · 55–60 break | Lost response, identical receipt, one fill and settlement, and reproducible handoff |
 
 ## [Day 42 — Tue 26 Jan 2027 — Timed system coding (2h)](day-42/README.md)
 

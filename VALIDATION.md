@@ -38,3 +38,7 @@ See [scope](SCOPE.md) for the limitations of each implementation and the learnin
 The updated timetable and calendar were checked against all 114 existing hourly slots. The checker verified 21 round assignments totaling 800 minutes within those slots, interval boundaries, no overlap, and the two additional learner/reference test-suite pairs. On Windows, the three learner smoke tests passed, the four supplemental learner cases reached their expected TODO exceptions, and all 69 reference tests passed.
 
 The SQL fixture and reference queries ran in PostgreSQL compiled to WebAssembly. The repeatable seed, ranking result, two EXPLAIN plans and sequential duplicate/conflict outcomes passed. The Docker-hosted two-session concurrency exercise and kind rollout remain unverified on this host. The dashboard was exercised on an isolated progress copy; see the [dashboard guide](frontend/README.md).
+
+## Day 41 venue order flow
+
+On 17 December 2026 IST, the Windows reference build and the Linux reference image build each passed all 72 tests. The new [Day 41 lab](curriculum/day-41/README.md) used a loopback TCP client and killed a child JVM after commit and before its reply. Restart replayed one committed command, and the retry returned the original receipt, one fill, the expected buyer and seller balances, and identical journal bytes. The learner build and smoke passed. All four Day 41 learner cases reached their intended TODO failures. The dashboard and calendar still contain 45 days and 114 planned hours.
