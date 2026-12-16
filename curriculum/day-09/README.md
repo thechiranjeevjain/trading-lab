@@ -31,7 +31,7 @@ Use the [FX maths sheet](../../docs/glossary/FX_MATH.md) to reconcile the two cu
 
 ## Assignment and acceptance
 
-1. Read [Day09ExerciseTest](../../src/test/java/org/tradinglab/bank/Day09ExerciseTest.java) before editing [PositionBook.java](../../src/main/java/org/tradinglab/bank/PositionBook.java) (`org.tradinglab.bank.PositionBook`).
+1. Read [Day09ExerciseTest](../../curriculum/src/test/java/org/tradinglab/bank/Day09ExerciseTest.java) before editing [PositionBook.java](../../bank/pnl-engine/src/main/java/org/tradinglab/bank/PositionBook.java) (`org.tradinglab.bank.PositionBook`).
 2. **Contract.** Implement PositionBook.book and marked. Bound signed exposure, detect conflicting duplicate RFQ IDs, and compute marked value at a positive price with checked arithmetic.
 3. **Example.** Client buy 10 at 102 then sell 4 at 100 gives bank base −6, cash 620 and marked value 14 at 101.
 4. **Hint ladder.** Make a two-column sign table. Compute proposed state and check limits before mutating either total.

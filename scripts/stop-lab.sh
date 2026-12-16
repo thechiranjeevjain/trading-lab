@@ -7,7 +7,7 @@ if [[ $# != 1 ]]; then
 fi
 case "$1" in
   app|capstone|kafka|db|mock|metrics)
-    exec docker compose -f infrastructure/compose/compose.yaml --profile "$1" down
+    exec docker compose -f infrastructure/docker/compose.yaml --profile "$1" down
     ;;
   *)
     printf 'Unknown lab profile: %s\n' "$1" >&2

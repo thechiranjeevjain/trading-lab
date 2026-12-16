@@ -33,7 +33,7 @@ Start with [the lab notes](../../curriculum/ASSESSMENTS.md). Spend five minutes 
 
 ## Assignment and acceptance
 
-1. Read [Day45ExerciseTest](../../src/test/java/org/tradinglab/assessment/Day45ExerciseTest.java) before editing [FinalGate.java](../../src/main/java/org/tradinglab/assessment/FinalGate.java) (`org.tradinglab.assessment.FinalGate`).
+1. Read [Day45ExerciseTest](../../curriculum/src/test/java/org/tradinglab/assessment/Day45ExerciseTest.java) before editing [FinalGate.java](../../curriculum/src/main/java/org/tradinglab/assessment/FinalGate.java) (`org.tradinglab.assessment.FinalGate`).
 2. **Contract.** Implement FinalGate.grade and run the capstone. Require dsa, systems-i, systems-ii, debug, hld, hm and capstone rounds observed, safe and scored at least 9/12.
 3. **Example.** A perfect but unobserved or unsafe score is a blocker. Record exact command and failure evidence.
 4. **Hint ladder.** Read the checklist before running, then score without referring to the solution.

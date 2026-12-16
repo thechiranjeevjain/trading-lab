@@ -27,7 +27,7 @@ Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes o
 
 ## Assignment and acceptance
 
-1. Read [Day29ExerciseTest](../../src/test/java/org/tradinglab/resilience/Day29ExerciseTest.java) before editing [Replica.java](../../src/main/java/org/tradinglab/resilience/Replica.java) (`org.tradinglab.resilience.Replica`).
+1. Read [Day29ExerciseTest](../../curriculum/src/test/java/org/tradinglab/resilience/Day29ExerciseTest.java) before editing [Replica.java](../../resilience/replication/src/main/java/org/tradinglab/resilience/Replica.java) (`org.tradinglab.resilience.Replica`).
 2. **Contract.** Implement Replica.sync. Verify common prefix and all incoming sequence numbers before appending missing confirmed events.
 3. **Example.** Existing event 1 plus primary events [1,2] appends only event 2. Retrying gives the same log.
 4. **Hint ladder.** Check sequence and contents of shared prefix. Record secondary watermark only after write succeeds.

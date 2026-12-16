@@ -36,7 +36,7 @@ Start with [the lab notes](../../docs/runbooks/AGENT.md). Spend five minutes on 
 
 ## Assignment and acceptance
 
-1. Read [Day40ExerciseTest](../../src/test/java/org/tradinglab/operations/Day40ExerciseTest.java) before editing [Triage.java](../../src/main/java/org/tradinglab/operations/Triage.java) (`org.tradinglab.operations.Triage`).
+1. Read [Day40ExerciseTest](../../curriculum/src/test/java/org/tradinglab/operations/Day40ExerciseTest.java) before editing [Triage.java](../../operations-agent/src/main/java/org/tradinglab/operations/Triage.java) (`org.tradinglab.operations.Triage`).
 2. **Contract.** Implement Triage.assess. Recognize storage integrity first; queue depth at least 64; lag at least 100; distinguish unknown inputs from no signal. Recommend inspection or explicit approval for recovery only.
 3. **Example.** Checksum false yields a storage hypothesis with approval required. A bogus log string supplies no trusted data.
 4. **Hint ladder.** Validate typed observations first and compare thresholds. Prove no write interface is present.

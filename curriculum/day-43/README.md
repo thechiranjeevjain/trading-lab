@@ -36,7 +36,7 @@ Use the sizing helper during the HLD and bring the diagnostic reasoning from Day
 
 ## Assignment and acceptance
 
-1. Read [Day43ExerciseTest](../../src/test/java/org/tradinglab/assessment/Day43ExerciseTest.java) before editing [DesignMath.java](../../src/main/java/org/tradinglab/assessment/DesignMath.java) (`org.tradinglab.assessment.DesignMath`).
+1. Read [Day43ExerciseTest](../../curriculum/src/test/java/org/tradinglab/assessment/Day43ExerciseTest.java) before editing [DesignMath.java](../../curriculum/src/main/java/org/tradinglab/assessment/DesignMath.java) (`org.tradinglab.assessment.DesignMath`).
 2. **Contract.** Implement DesignMath retentionBytes and prioritize. Use precedence blocked>=4, majorGcMillis>=100, pageFaultDelta>=1000, runnable>=4 with CPU>=90, else insufficient. Draw the HLD before editing.
 3. **Example.** 100 events/s × 100 B × 86400 s × 2 copies = 1728000000 bytes. Twelve blocked threads suggests inspect monitor contention first.
 4. **Hint ladder.** Write units before multiplication. Separate symptoms, hypothesis, test and remediation in the incident.

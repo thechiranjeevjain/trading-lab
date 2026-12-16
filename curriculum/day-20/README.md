@@ -29,7 +29,7 @@ Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes o
 
 ## Assignment and acceptance
 
-1. Read [Day20ExerciseTest](../../src/test/java/org/tradinglab/storage/Day20ExerciseTest.java) before editing [PositionalCopy.java](../../src/main/java/org/tradinglab/storage/PositionalCopy.java) (`org.tradinglab.storage.PositionalCopy`).
+1. Read [Day20ExerciseTest](../../curriculum/src/test/java/org/tradinglab/storage/Day20ExerciseTest.java) before editing [PositionalCopy.java](../../resilience/backup/src/main/java/org/tradinglab/storage/PositionalCopy.java) (`org.tradinglab.storage.PositionalCopy`).
 2. **Contract.** Implement PositionalCopy.copy and transfer with bounded workers/scratch, checked EOF, positive chunk size and same-file rejection.
 3. **Example.** 1031 bytes with chunk 63 includes an odd final chunk. An empty source replaces existing output with empty output.
 4. **Hint ladder.** First solve a single exact-interval copy. Then assign nonoverlapping intervals across workers.

@@ -34,7 +34,7 @@ Start with [the lab notes](../../curriculum/ASSESSMENTS.md). Spend five minutes 
 
 ## Assignment and acceptance
 
-1. Read [Day42ExerciseTest](../../src/test/java/org/tradinglab/assessment/Day42ExerciseTest.java) before editing [TimedSystems.java](../../src/main/java/org/tradinglab/assessment/TimedSystems.java) (`org.tradinglab.assessment.TimedSystems`).
+1. Read [Day42ExerciseTest](../../curriculum/src/test/java/org/tradinglab/assessment/Day42ExerciseTest.java) before editing [TimedSystems.java](../../curriculum/src/main/java/org/tradinglab/assessment/TimedSystems.java) (`org.tradinglab.assessment.TimedSystems`).
 2. **Contract.** Reimplement TimedSystems.schedule and copy independently. Use tests after submitting both attempts. Discuss executor termination and interruptions as follow-ups.
 3. **Example.** Schedule a,b,x where x depends on a and b; copy bytes including a partial last chunk and preserve old destination on failure.
 4. **Hint ladder.** Before timing, read only the prompt and tests. After the timer, record the smallest failing example.

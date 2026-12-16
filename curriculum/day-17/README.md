@@ -27,7 +27,7 @@ Start with [the lab notes](../../docs/benchmarks/MEASURE.md). Spend five minutes
 
 ## Assignment and acceptance
 
-1. Read [Day17ExerciseTest](../../src/test/java/org/tradinglab/benchmarks/Day17ExerciseTest.java) before editing [Measurements.java](../../src/main/java/org/tradinglab/benchmarks/Measurements.java) (`org.tradinglab.benchmarks.Measurements`).
+1. Read [Day17ExerciseTest](../../curriculum/src/test/java/org/tradinglab/benchmarks/Day17ExerciseTest.java) before editing [Measurements.java](../../benchmarks/src/main/java/org/tradinglab/benchmarks/Measurements.java) (`org.tradinglab.benchmarks.Measurements`).
 2. **Contract.** Implement Measurements.percentile with nearest rank, ordered copy and range checks, plus per-second rate. Run JMH and record your actual settings.
 3. **Example.** For [9,1,5,2,100], p50=5 and p99=100; 1000 completions in 2 seconds is 500/s.
 4. **Hint ladder.** Start by defining sample and quantile convention, then test one-element and no-sample cases.

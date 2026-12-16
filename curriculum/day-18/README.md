@@ -29,7 +29,7 @@ Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes o
 
 ## Assignment and acceptance
 
-1. Read [Day18ExerciseTest](../../src/test/java/org/tradinglab/storage/Day18ExerciseTest.java) before editing [Journal.java](../../src/main/java/org/tradinglab/storage/Journal.java) (`org.tradinglab.storage.Journal`).
+1. Read [Day18ExerciseTest](../../curriculum/src/test/java/org/tradinglab/storage/Day18ExerciseTest.java) before editing [Journal.java](../../resilience/journal/src/main/java/org/tradinglab/storage/Journal.java) (`org.tradinglab.storage.Journal`).
 2. **Contract.** Implement Journal.read and append, including bounded frame reads, truncated tail reporting, gap/corruption detection and repair before next valid append.
 3. **Example.** After one 24-byte frame plus 3 bytes, recover one event and flag truncation. Repair before writing event two.
 4. **Hint ladder.** Classify end-of-file at boundary, incomplete tail, and bad complete frame separately.

@@ -33,7 +33,7 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 
 ## Assignment and acceptance
 
-1. Read [Day15ExerciseTest](../../src/test/java/org/tradinglab/concurrency/Day15ExerciseTest.java) before editing [Partitions.java](../../src/main/java/org/tradinglab/concurrency/Partitions.java) (`org.tradinglab.concurrency.Partitions`).
+1. Read [Day15ExerciseTest](../../curriculum/src/test/java/org/tradinglab/concurrency/Day15ExerciseTest.java) before editing [Partitions.java](../../common/src/main/java/org/tradinglab/concurrency/Partitions.java) (`org.tradinglab.concurrency.Partitions`).
 2. **Contract.** Implement Partitions.admit. Reject unknown symbols and bad size. Preserve per-symbol ordering and shared budget across concurrent callers.
 3. **Example.** A owns 2 of 3 units. B may reserve 1, and a concurrent B request for 2 rejects.
 4. **Hint ladder.** Write where reserve/release occur for each exit path. Distinguish cancellation before queue removal from interruption of executing user work.

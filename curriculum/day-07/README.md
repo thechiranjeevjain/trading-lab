@@ -29,7 +29,7 @@ Use the [FX maths sheet](../../docs/glossary/FX_MATH.md) to check the units of t
 
 ## Assignment and acceptance
 
-1. Read [Day07ExerciseTest](../../src/test/java/org/tradinglab/bank/Day07ExerciseTest.java) before editing [Pricing.java](../../src/main/java/org/tradinglab/bank/Pricing.java) (`org.tradinglab.bank.Pricing`).
+1. Read [Day07ExerciseTest](../../curriculum/src/test/java/org/tradinglab/bank/Day07ExerciseTest.java) before editing [Pricing.java](../../bank/pricing-engine/src/main/java/org/tradinglab/bank/Pricing.java) (`org.tradinglab.bank.Pricing`).
 2. **Contract.** Implement Pricing.quote with checked arithmetic and reject missing/crossed input or a nonpositive output bid. Keep the signal synthetic.
 3. **Example.** Best 100/103 gives 99/104 for 99 units, then 97/102 for a long inventory of 200 units.
 4. **Hint ladder.** Track spread and center separately. Check the direction with a verbal bank sale example.

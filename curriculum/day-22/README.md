@@ -33,7 +33,7 @@ Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes o
 
 ## Assignment and acceptance
 
-1. Read [Day22ExerciseTest](../../src/test/java/org/tradinglab/storage/Day22ExerciseTest.java) before editing [Restore.java](../../src/main/java/org/tradinglab/storage/Restore.java) (`org.tradinglab.storage.Restore`).
+1. Read [Day22ExerciseTest](../../curriculum/src/test/java/org/tradinglab/storage/Day22ExerciseTest.java) before editing [Restore.java](../../resilience/backup/src/main/java/org/tradinglab/storage/Restore.java) (`org.tradinglab.storage.Restore`).
 2. **Contract.** Implement Restore.restore. Prevent writing into the chunk store, verify the declared total and compare repaired bytes.
 3. **Example.** Corrupt the final hashed chunk in a test copy. Restore fails and the previous output stays intact.
 4. **Hint ladder.** Separate input trust, staging and commit. Test a valid restore before forcing corruption.

@@ -33,7 +33,7 @@ Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes o
 
 ## Assignment and acceptance
 
-1. Read [Day41ExerciseTest](../../src/test/java/org/tradinglab/application/Day41ExerciseTest.java) before editing [Capstone.java](../../src/main/java/org/tradinglab/application/Capstone.java) (`org.tradinglab.application.Capstone`).
+1. Read [Day41ExerciseTest](../../curriculum/src/test/java/org/tradinglab/application/Day41ExerciseTest.java) before editing [Capstone.java](../../bank/execution-engine/src/main/java/org/tradinglab/application/Capstone.java) (`org.tradinglab.application.Capstone`).
 2. **Contract.** Implement Capstone.run and run it in an empty owned directory. Require byte-identical WAL restore and a reproducible net bank position.
 3. **Example.** A client buy of 10 makes the bank short; a synthetic venue fills the 10-unit hedge. Restored net inventory is zero with two journal events.
 4. **Hint ladder.** Prove happy path before adding tampered checksum and late RFQ. Trace each price, ID and unit.

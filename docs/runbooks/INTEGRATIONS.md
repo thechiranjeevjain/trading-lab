@@ -35,8 +35,8 @@ For Linux TCP/UDP introspection, use the [socket fixture](../../scripts/socket_l
 ## Kafka and PostgreSQL
 
 ```bash
-docker compose -f infrastructure/compose/compose.yaml --profile kafka up -d
-docker compose -f infrastructure/compose/compose.yaml --profile kafka exec kafka /opt/kafka/bin/kafka-topics.sh \
+docker compose -f infrastructure/docker/compose.yaml --profile kafka up -d
+docker compose -f infrastructure/docker/compose.yaml --profile kafka exec kafka /opt/kafka/bin/kafka-topics.sh \
   --bootstrap-server kafka:29092 --create --if-not-exists --topic tradinglab-inventory --partitions 1 --replication-factor 1
 ./mvnw -B -f reference/adapters/pom.xml -pl kafka -am install
 ./scripts/demo.sh reference
@@ -47,9 +47,9 @@ Use the path from the demo as `run`. The capstone journal supplies the committed
 ```bash
 ./mvnw -q -f reference/adapters/kafka/pom.xml exec:java -Dexec.mainClass=org.tradinglab.adapter.kafka.LocalKafka "-Dexec.args=publish $run/orders.wal"
 ./mvnw -q -f reference/adapters/kafka/pom.xml exec:java -Dexec.mainClass=org.tradinglab.adapter.kafka.LocalKafka -Dexec.args=read
-docker compose -f infrastructure/compose/compose.yaml --profile kafka exec kafka /opt/kafka/bin/kafka-get-offsets.sh \
+docker compose -f infrastructure/docker/compose.yaml --profile kafka exec kafka /opt/kafka/bin/kafka-get-offsets.sh \
   --bootstrap-server kafka:29092 --topic tradinglab-inventory
-docker compose -f infrastructure/compose/compose.yaml --profile kafka down
+docker compose -f infrastructure/docker/compose.yaml --profile kafka down
 ```
 
 Expected after the first publish in a clean topic: four records, two business duplicate records, zero net base units. A stop/restart preserves broker records on the named volume. In the optional `db` profile start only PostgreSQL and call `SELECT apply_inventory_event('e1','EUR/USD',10);` twice using `psql` in the container. The function returns true then false, projection remains 10. A changed body must conflict. [Apache Kafka Docker](https://kafka.apache.org/41/getting-started/docker/)

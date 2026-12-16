@@ -17,7 +17,7 @@ jobs:
       - run: ./mvnw -B -f reference/pom.xml clean verify
       - run: python3 scripts/check_course.py
       - run: python3 -m unittest discover -s scripts -p test_progress_dashboard.py
-      - run: python3 -m unittest discover -s infrastructure/agent -p 'test_*.py'
+      - run: python3 -m unittest discover -s operations-agent -p 'test_*.py'
       - run: |
           set +e
           ./scripts/lesson.sh 01 >day01.log 2>&1
@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4.3.0
-      - run: docker build -t tradinglab:local .
+      - run: docker build -f infrastructure/docker/Dockerfile -t tradinglab:local .
       - run: docker run --rm --network none tradinglab:local smoke
   mock-aws:
     runs-on: ubuntu-24.04

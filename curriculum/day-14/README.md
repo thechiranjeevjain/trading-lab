@@ -27,7 +27,7 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 
 ## Assignment and acceptance
 
-1. Read [Day14ExerciseTest](../../src/test/java/org/tradinglab/concurrency/Day14ExerciseTest.java) before editing [SpscRing.java](../../src/main/java/org/tradinglab/concurrency/SpscRing.java) (`org.tradinglab.concurrency.SpscRing`).
+1. Read [Day14ExerciseTest](../../curriculum/src/test/java/org/tradinglab/concurrency/Day14ExerciseTest.java) before editing [SpscRing.java](../../common/src/main/java/org/tradinglab/concurrency/SpscRing.java) (`org.tradinglab.concurrency.SpscRing`).
 2. **Contract.** Implement SpscRing put/get with power-of-two masking, full/empty detection and a checked slot lifetime. Capacity includes all slots.
 3. **Example.** Capacity two: offer A,B; C rejected; poll A; offer C; poll B,C. Also test signed counter wrap.
 4. **Hint ladder.** Write the cross-thread publication and reclamation edges on paper before editing.

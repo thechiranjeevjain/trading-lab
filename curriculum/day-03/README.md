@@ -27,7 +27,7 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 
 ## Assignment and acceptance
 
-1. Read [Day03ExerciseTest](../../src/test/java/org/tradinglab/exchange/Day03ExerciseTest.java) before editing [Matching.java](../../src/main/java/org/tradinglab/exchange/Matching.java) (`org.tradinglab.exchange.Matching`).
+1. Read [Day03ExerciseTest](../../curriculum/src/test/java/org/tradinglab/exchange/Day03ExerciseTest.java) before editing [Matching.java](../../exchange/matching-engine/src/main/java/org/tradinglab/exchange/Matching.java) (`org.tradinglab.exchange.Matching`).
 2. **Contract.** Implement Matching.submit. Sequence trades in matching order, stop at the first incompatible price, and preserve the priority of a partially filled resting order.
 3. **Example.** Sell a=3 and b=3 at 100. Buy 4 at 110 produces a:3 then b:1, both at 100.
 4. **Hint ladder.** Trace best-price evolution, then maker transitions for exact, partial and empty fills.

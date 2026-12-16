@@ -27,7 +27,7 @@ Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes o
 
 ## Assignment and acceptance
 
-1. Read [Day23ExerciseTest](../../src/test/java/org/tradinglab/storage/Day23ExerciseTest.java) before editing [BackupWorkflow.java](../../src/main/java/org/tradinglab/storage/BackupWorkflow.java) (`org.tradinglab.storage.BackupWorkflow`).
+1. Read [Day23ExerciseTest](../../curriculum/src/test/java/org/tradinglab/storage/Day23ExerciseTest.java) before editing [BackupWorkflow.java](../../resilience/backup/src/main/java/org/tradinglab/storage/BackupWorkflow.java) (`org.tradinglab.storage.BackupWorkflow`).
 2. **Contract.** Implement BackupWorkflow.run by wiring callables to TaskGraph. Prove callback order and that publish never runs following copy or verify failure.
 3. **Example.** A failing copy yields snapshot DONE, copy FAILED and subsequent steps BLOCKED.
 4. **Hint ladder.** Draw the graph before writing callbacks. Keep actions idempotent at retry boundaries.

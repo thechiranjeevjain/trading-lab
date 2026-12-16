@@ -27,7 +27,7 @@ Start with [the lab notes](../../docs/runbooks/INTEGRATIONS.md). Spend five minu
 
 ## Assignment and acceptance
 
-1. Read [Day31ExerciseTest](../../src/test/java/org/tradinglab/connectivity/Day31ExerciseTest.java) before editing [LineProtocol.java](../../src/main/java/org/tradinglab/connectivity/LineProtocol.java) (`org.tradinglab.connectivity.LineProtocol`).
+1. Read [Day31ExerciseTest](../../curriculum/src/test/java/org/tradinglab/connectivity/Day31ExerciseTest.java) before editing [LineProtocol.java](../../connectivity/messaging/src/main/java/org/tradinglab/connectivity/LineProtocol.java) (`org.tradinglab.connectivity.LineProtocol`).
 2. **Contract.** Implement LineProtocol.read for newline-terminated printable ASCII, max payload cap and truncated EOF. Inspect bounded localhost behavior.
 3. **Example.** ABC newline followed by DEF newline yields two frames at max 3. Missing newline fails.
 4. **Hint ladder.** Draw read boundaries that split one message and coalesce two messages.

@@ -4,7 +4,10 @@
 private
 .env*
 reference
-infrastructure
-curriculum
+frontend
+curriculum/*
+!curriculum/src
 docs
 scripts
+.idea
+**/__pycache__

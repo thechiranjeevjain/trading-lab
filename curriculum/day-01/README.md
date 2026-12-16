@@ -29,7 +29,7 @@ Before the H2 model exercise, review the [price-scale and notional example](../.
 
 ## Assignment and acceptance
 
-1. Read [Day01ExerciseTest](../../src/test/java/org/tradinglab/common/Day01ExerciseTest.java) before editing [Market.java](../../src/main/java/org/tradinglab/common/Market.java) (`org.tradinglab.common.Market`).
+1. Read [Day01ExerciseTest](../../curriculum/src/test/java/org/tradinglab/common/Day01ExerciseTest.java) before editing [Market.java](../../common/src/main/java/org/tradinglab/common/Market.java) (`org.tradinglab.common.Market`).
 2. **Contract.** Implement Market.validate, validateTrade and quoteTickUnits. Reject blank IDs, invalid symbol format, missing side, zero or negative values, nonpositive trade sequence and identical maker/taker IDs. Check notional on construction.
 3. **Example.** 110025 ticks and 100 units yield 11002500 USD tick-units, or USD 110.02500. Long.MAX_VALUE times 2 must raise ArithmeticException.
 4. **Hint ladder.** First annotate units on paper. Next list constructor invariants. Only then choose how Java surfaces arithmetic overflow.

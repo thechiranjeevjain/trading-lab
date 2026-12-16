@@ -29,7 +29,7 @@ Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes o
 
 ## Assignment and acceptance
 
-1. Read [Day19ExerciseTest](../../src/test/java/org/tradinglab/storage/Day19ExerciseTest.java) before editing [Snapshots.java](../../src/main/java/org/tradinglab/storage/Snapshots.java) (`org.tradinglab.storage.Snapshots`).
+1. Read [Day19ExerciseTest](../../curriculum/src/test/java/org/tradinglab/storage/Day19ExerciseTest.java) before editing [Snapshots.java](../../resilience/snapshots/src/main/java/org/tradinglab/storage/Snapshots.java) (`org.tradinglab.storage.Snapshots`).
 2. **Contract.** Implement Snapshots put, at, replay, publish and load. Retain newest K, read floor version, reject sequence gaps, encode stable key order and reject duplicate/trailing data.
 3. **Example.** Snapshot 1 has four units; event 2 adds five; restored version 2 has nine.
 4. **Hint ladder.** Separate immutable value capture from publication. Test concurrent reads and retention boundaries.

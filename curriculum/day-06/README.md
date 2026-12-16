@@ -29,7 +29,7 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 
 ## Assignment and acceptance
 
-1. Read [Day06ExerciseTest](../../src/test/java/org/tradinglab/bank/Day06ExerciseTest.java) before editing [VenueFeed.java](../../src/main/java/org/tradinglab/bank/VenueFeed.java) (`org.tradinglab.bank.VenueFeed`).
+1. Read [Day06ExerciseTest](../../curriculum/src/test/java/org/tradinglab/bank/Day06ExerciseTest.java) before editing [VenueFeed.java](../../bank/market-data/src/main/java/org/tradinglab/bank/VenueFeed.java) (`org.tradinglab.bank.VenueFeed`).
 2. **Contract.** Implement ingest and aggregate. Ignore duplicate or regressing updates, future timestamps and prices outside maxAge. Return empty for no eligible or a crossed aggregate.
 3. **Example.** A 99/105 and B 102/104 at compatible times consolidate to 102/104.
 4. **Hint ladder.** Draw separate eligibility and ranking gates. Check both age boundary and future timestamp.

@@ -29,7 +29,7 @@ Start with [the lab notes](../../docs/runbooks/PLATFORM.md). Spend five minutes 
 
 ## Assignment and acceptance
 
-1. Read [Day34ExerciseTest](../../src/test/java/org/tradinglab/platform/Day34ExerciseTest.java) before editing [Drain.java](../../src/main/java/org/tradinglab/platform/Drain.java) (`org.tradinglab.platform.Drain`).
+1. Read [Day34ExerciseTest](../../curriculum/src/test/java/org/tradinglab/platform/Day34ExerciseTest.java) before editing [Drain.java](../../infrastructure/docker/src/main/java/org/tradinglab/platform/Drain.java) (`org.tradinglab.platform.Drain`).
 2. **Contract.** Implement Drain enter, leave, stop and drained. Observe no new admission while existing work can finish. Build the provided Dockerfile and observe stop.
 3. **Example.** An active request exists at stop. Readiness drops, then drain succeeds after leave.
 4. **Hint ladder.** Separate stop admission, signal, drain and process exit. Identify timeout escalation.

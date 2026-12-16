@@ -11,6 +11,8 @@ from xml.etree import ElementTree
 from progress_dashboard import STUDY_SOURCE, read_study_links, study_source
 
 ROOT = Path(__file__).resolve().parents[1]
+LEARNER_TESTS = ROOT / "curriculum/src/test/java"
+REFERENCE_TESTS = ROOT / "reference/src/test/java"
 GENERATED = {"target", ".git", ".lab-state", ".venv", ".terraform", "private"}
 
 def lesson(day):
@@ -65,15 +67,15 @@ def check_timetable():
             assert f"DTSTART;TZID=Asia/Kolkata:{stamp}T{start}00" in event
             assert f"DTEND;TZID=Asia/Kolkata:{stamp}T{end}00" in event
         total += len(hours)
-        learner_test = next(ROOT.glob(f"src/test/java/**/Day{n:02d}ExerciseTest.java"))
-        ref_test = ROOT / "reference" / learner_test.relative_to(ROOT)
+        learner_test = next(LEARNER_TESTS.rglob(f"Day{n:02d}ExerciseTest.java"))
+        ref_test = REFERENCE_TESTS / learner_test.relative_to(LEARNER_TESTS)
         assert learner_test.read_bytes() == ref_test.read_bytes(), learner_test
         assert f"-Dtest={learner_test.stem} test" in body, path
         tests.add(learner_test)
-        source = re.search(r"\]\(\.\./\.\./(src/main/java/[^\s)]+)\)", body)
+        source = re.search(r"\]\(\.\./\.\./([^\s)]+/src/main/java/([^\s)]+))\)", body)
         assert source, path
         assert (ROOT / source.group(1)).is_file(), path
-        assert (ROOT / "reference" / source.group(1)).is_file(), path
+        assert (ROOT / "reference/src/main/java" / source.group(2)).is_file(), path
     assert len(tests) == 45 and total == 114
     assert len(re.findall(r"^\| H[1-4] \|", semester, re.M)) == total
     check_senior_rounds(hour_bounds)
@@ -100,10 +102,10 @@ def check_senior_rounds(hour_bounds):
         intervals = by_hour.setdefault(key, [])
         assert all(end <= left or start >= right for left, right in intervals), item
         intervals.append((start, end))
-    supplemental = sorted(ROOT.glob("src/test/java/**/Senior*ExerciseTest.java"))
+    supplemental = sorted(LEARNER_TESTS.rglob("Senior*ExerciseTest.java"))
     assert len(supplemental) == 2
     for trial in supplemental:
-        assert trial.read_bytes() == (ROOT / "reference" / trial.relative_to(ROOT)).read_bytes(), trial
+        assert trial.read_bytes() == (REFERENCE_TESTS / trial.relative_to(LEARNER_TESTS)).read_bytes(), trial
     print(f"{len(rounds)} senior rounds, {sum(item['minutes'] for item in rounds)} minutes inside scheduled hours, "
           f"{len(supplemental)} matching supplemental suites")
 

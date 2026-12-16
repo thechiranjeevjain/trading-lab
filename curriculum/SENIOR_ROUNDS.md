@@ -64,7 +64,7 @@ Given nonnegative int trade sizes and a nonnegative risk budget, return the maxi
 
 An existing trade read API accepts an explicit legacy date format, DD-MM-YYYY. Add an ISO opt-in, YYYY-MM-DD, during a compatibility window. Normalize to a domain date and reject malformed or impossible dates, including years outside 0001–9999. Keep the legacy contract available. Decide how the client opts in and how to reverse rollout.
 
-Use the [learner starter](../src/main/java/org/tradinglab/assessment/VersionedTradeDate.java) and [acceptance tests](../src/test/java/org/tradinglab/assessment/SeniorApiContractExerciseTest.java). Run `.\mvnw.cmd -q -Pexercises -Dtest=SeniorApiContractExerciseTest test` in PowerShell or the equivalent `./mvnw`. Add one candidate-authored test. Review Spring boundaries, coupling, compatibility and dependency failure. Include one concrete code-review comment and a merge/rollback decision.
+Use the [learner starter](../curriculum/src/main/java/org/tradinglab/assessment/VersionedTradeDate.java) and [acceptance tests](../curriculum/src/test/java/org/tradinglab/assessment/SeniorApiContractExerciseTest.java). Run `.\mvnw.cmd -q -Pexercises -Dtest=SeniorApiContractExerciseTest test` in PowerShell or the equivalent `./mvnw`. Add one candidate-authored test. Review Spring boundaries, coupling, compatibility and dependency failure. Include one concrete code-review comment and a merge/rollback decision.
 
 **Evidence.** Contract, code and tests for old/new and invalid inputs, review note, and rollback trigger.
 
@@ -88,19 +88,19 @@ Disconnect after FIX report sequence 7. On reconnect you get repeated 7, then 9.
 
 **PostgreSQL and messaging correctness** · [Day 26](day-26/README.md) H3 · 50 minutes
 
-Use [the SQL fixture](../infrastructure/postgres/senior_lab.sql) against a disposable PostgreSQL instance. Query the latest three trades per instrument with display name, breaking ties on event ID. Separately select 25 recent EUR/USD rows and compare `EXPLAIN (ANALYZE, BUFFERS)` before and after an index you justify.
+Use [the SQL fixture](../infrastructure/docker/postgres/senior_lab.sql) against a disposable PostgreSQL instance. Query the latest three trades per instrument with display name, breaking ties on event ID. Separately select 25 recent EUR/USD rows and compare `EXPLAIN (ANALYZE, BUFFERS)` before and after an index you justify.
 
 From the repository root in WSL, prepare the lab during Day 26 H1:
 
 ```bash
-docker compose -f infrastructure/compose/compose.yaml --profile db up -d db
-docker compose -f infrastructure/compose/compose.yaml --profile db exec -T db psql \
-  -U tradinglab -d tradinglab -v ON_ERROR_STOP=1 < infrastructure/postgres/senior_lab.sql
+docker compose -f infrastructure/docker/compose.yaml --profile db up -d db
+docker compose -f infrastructure/docker/compose.yaml --profile db exec -T db psql \
+  -U tradinglab -d tradinglab -v ON_ERROR_STOP=1 < infrastructure/docker/postgres/senior_lab.sql
 ```
 
-Send the script again only if setup was interrupted. In two separate terminals, open `docker compose -f infrastructure/compose/compose.yaml --profile db exec db psql -U tradinglab -d tradinglab` and use fresh synthetic event and instrument identifiers. The course's Compose profile loads the projection function when it initialises its lab database.
+Send the script again only if setup was interrupted. In two separate terminals, open `docker compose -f infrastructure/docker/compose.yaml --profile db exec db psql -U tradinglab -d tradinglab` and use fresh synthetic event and instrument identifiers. The course's Compose profile loads the projection function when it initialises its lab database.
 
-In two transactions, apply the same synthetic event ID through the [projection function](../infrastructure/postgres/schema.sql). Hold the first open briefly, start the second on another connection, commit the first and record both results and the final delta. Try a changed payload. Explain a crash after database commit but before the consumer records its offset. Place the producer outbox and consumer dedup in their own boundaries. If PostgreSQL is unavailable, record a partial attempt and the intended assertions. [PostgreSQL isolation](https://www.postgresql.org/docs/17/transaction-iso.html) · [Query plans](https://www.postgresql.org/docs/17/using-explain.html)
+In two transactions, apply the same synthetic event ID through the [projection function](../infrastructure/docker/postgres/schema.sql). Hold the first open briefly, start the second on another connection, commit the first and record both results and the final delta. Try a changed payload. Explain a crash after database commit but before the consumer records its offset. Place the producer outbox and consumer dedup in their own boundaries. If PostgreSQL is unavailable, record a partial attempt and the intended assertions. [PostgreSQL isolation](https://www.postgresql.org/docs/17/transaction-iso.html) · [Query plans](https://www.postgresql.org/docs/17/using-explain.html)
 
 **Evidence.** SQL result and plans, a two-session outcome, and a commit/offset timeline.
 
@@ -160,7 +160,7 @@ Use the lab rollout with a backward-compatible configuration or API change. Pick
 
 **Authorization and trust-boundary review** · [Day 39](day-39/README.md) H4 · 30 minutes
 
-Use two fictional tenants and a trusted caller claim. Specify read authorisation, including object ownership and permission. The lab's trusted claim is an input from an assumed authentication boundary. Run the [authorization suite](../src/test/java/org/tradinglab/operations/SeniorTenantAccessExerciseTest.java) with `.\mvnw.cmd -q -Pexercises -Dtest=SeniorTenantAccessExerciseTest test` or `./mvnw`. Demonstrate same-tenant read allow, other-tenant deny, missing role deny and mutation deny. Sketch a redacted audit event, least privilege and where credentials are handled.
+Use two fictional tenants and a trusted caller claim. Specify read authorisation, including object ownership and permission. The lab's trusted claim is an input from an assumed authentication boundary. Run the [authorization suite](../curriculum/src/test/java/org/tradinglab/operations/SeniorTenantAccessExerciseTest.java) with `.\mvnw.cmd -q -Pexercises -Dtest=SeniorTenantAccessExerciseTest test` or `./mvnw`. Demonstrate same-tenant read allow, other-tenant deny, missing role deny and mutation deny. Sketch a redacted audit event, least privilege and where credentials are handled.
 
 **Evidence.** Trust-boundary sketch, permission tests, redacted audit sample, and runbook update.
 

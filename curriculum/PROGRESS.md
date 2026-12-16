@@ -2,7 +2,7 @@
 
 ## How we track a session
 
-You can enter study blocks and score lessons from the [local dashboard](../dashboard/README.md), or send an update in your mentor chat. Both use this file.
+You can enter study blocks and score lessons from the [local dashboard](../frontend/README.md), or send an update in your mentor chat. Both use this file.
 
 After each study block, add one row to the session log and update the corresponding day below. If we split a day across evenings or revisit an exercise, give each block its own row. Record the actual date and time in IST and the minutes spent. If you only remember the date, record it and leave the time or minutes unknown. The [semester timetable](SEMESTER.md) keeps the original planned slots.
 

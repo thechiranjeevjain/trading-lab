@@ -29,7 +29,7 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 
 ## Assignment and acceptance
 
-1. Read [Day13ExerciseTest](../../src/test/java/org/tradinglab/concurrency/Day13ExerciseTest.java) before editing [SingleWriter.java](../../src/main/java/org/tradinglab/concurrency/SingleWriter.java) (`org.tradinglab.concurrency.SingleWriter`).
+1. Read [Day13ExerciseTest](../../curriculum/src/test/java/org/tradinglab/concurrency/Day13ExerciseTest.java) before editing [SingleWriter.java](../../common/src/main/java/org/tradinglab/concurrency/SingleWriter.java) (`org.tradinglab.concurrency.SingleWriter`).
 2. **Contract.** Implement SingleWriter start and accept with one named writer, bounded queue, finish-accepted-work shutdown and explicit rejected execution.
 3. **Example.** A blocked first command permits one waiting command at capacity one. A third rejects.
 4. **Hint ladder.** Draw the producer-to-owner handoff. Identify where sequence advances and where result publication happens.

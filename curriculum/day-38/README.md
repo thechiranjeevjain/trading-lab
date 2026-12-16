@@ -27,7 +27,7 @@ Start with [the lab notes](../../infrastructure/aws/README.md). Spend five minut
 
 ## Assignment and acceptance
 
-1. Read [Day38ExerciseTest](../../src/test/java/org/tradinglab/platform/Day38ExerciseTest.java) before editing [CloudGuard.java](../../src/main/java/org/tradinglab/platform/CloudGuard.java) (`org.tradinglab.platform.CloudGuard`).
+1. Read [Day38ExerciseTest](../../curriculum/src/test/java/org/tradinglab/platform/Day38ExerciseTest.java) before editing [CloudGuard.java](../../infrastructure/aws/src/main/java/org/tradinglab/platform/CloudGuard.java) (`org.tradinglab.platform.CloudGuard`).
 2. **Contract.** Implement CloudGuard.mockEndpoint and approved. Run the loopback-only Moto recipe; review VPC, IAM, storage, ECR and compute alternatives.
 3. **Example.** http://127.0.0.1:5000 passes. Lookalike hosts and plans outside the named allowlist fail.
 4. **Hint ladder.** Separate endpoint parsing from approval. Inspect which API commands would authenticate even in a plan.

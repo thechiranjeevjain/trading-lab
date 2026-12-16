@@ -35,7 +35,7 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 
 ## Assignment and acceptance
 
-1. Read [Day12ExerciseTest](../../src/test/java/org/tradinglab/concurrency/Day12ExerciseTest.java) before editing [TaskGraph.java](../../src/main/java/org/tradinglab/concurrency/TaskGraph.java) (`org.tradinglab.concurrency.TaskGraph`).
+1. Read [Day12ExerciseTest](../../curriculum/src/test/java/org/tradinglab/concurrency/Day12ExerciseTest.java) before editing [TaskGraph.java](../../common/src/main/java/org/tradinglab/concurrency/TaskGraph.java) (`org.tradinglab.concurrency.TaskGraph`).
 2. **Contract.** Implement TaskGraph.order, run and fairAccess. Stable lexicographic topological order, bounded independent work, DONE/FAILED/BLOCKED outcomes.
 3. **Example.** A fails, B depends on A and is blocked, C runs independently. Unknown parents and cycles reject before starting work.
 4. **Hint ladder.** Separate graph validity from an execution outcome. Use a barrier to prove that independent nodes can overlap.

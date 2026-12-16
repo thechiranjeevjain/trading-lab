@@ -27,7 +27,7 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 
 ## Assignment and acceptance
 
-1. Read [Day08ExerciseTest](../../src/test/java/org/tradinglab/bank/Day08ExerciseTest.java) before editing [RfqBook.java](../../src/main/java/org/tradinglab/bank/RfqBook.java) (`org.tradinglab.bank.RfqBook`).
+1. Read [Day08ExerciseTest](../../curriculum/src/test/java/org/tradinglab/bank/Day08ExerciseTest.java) before editing [RfqBook.java](../../bank/rfq-engine/src/main/java/org/tradinglab/bank/RfqBook.java) (`org.tradinglab.bank.RfqBook`).
 2. **Contract.** Implement issue and accept. Client BUY pays ask. Expiry is exclusive, IDs monotonically increase, wrong client leaves the quote intact and acceptance consumes it once. Reclaim expired entries before issuance and reject new offers above 256 live entries.
 3. **Example.** Issued at 1000 with TTL 20 accepts at 1019 and expires at 1020.
 4. **Hint ladder.** Enumerate unknown, live, expired and accepted states. Use a single owner for acceptance transitions.

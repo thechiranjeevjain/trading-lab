@@ -35,7 +35,7 @@ Start with [the lab notes](../../docs/interviews/HIRING_MANAGER.md). Spend five 
 
 ## Assignment and acceptance
 
-1. Read [Day44ExerciseTest](../../src/test/java/org/tradinglab/assessment/Day44ExerciseTest.java) before editing [StoryChecklist.java](../../src/main/java/org/tradinglab/assessment/StoryChecklist.java) (`org.tradinglab.assessment.StoryChecklist`).
+1. Read [Day44ExerciseTest](../../curriculum/src/test/java/org/tradinglab/assessment/Day44ExerciseTest.java) before editing [StoryChecklist.java](../../curriculum/src/main/java/org/tradinglab/assessment/StoryChecklist.java) (`org.tradinglab.assessment.StoryChecklist`).
 2. **Contract.** Fill the two story templates, mock a 45-minute loop and implement StoryChecklist.missing using context, ownership, decision, alternative, outcome, evidence and lesson. Truth is graded orally.
 3. **Example.** An empty ownership or evidence field makes a story incomplete even if a polished summary exists.
 4. **Hint ladder.** Write evidence at the same time as the outcome. Mark confidential values explicitly withheld.

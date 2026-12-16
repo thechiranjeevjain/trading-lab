@@ -20,7 +20,7 @@ EXPLAIN (ANALYZE, BUFFERS)
 SELECT event_id, executed_at, units FROM tradinglab_senior.trade_history
 WHERE symbol = 'EUR/USD' ORDER BY executed_at DESC, event_id DESC LIMIT 25;
 
--- To practise the concurrent case, apply infrastructure/postgres/schema.sql first.
+-- To practise the concurrent case, apply infrastructure/docker/postgres/schema.sql first.
 -- Terminal 1: BEGIN; SELECT apply_inventory_event('senior-retry-lab1','LAB/SENIOR',7);
 -- Terminal 2: BEGIN; SELECT apply_inventory_event('senior-retry-lab1','LAB/SENIOR',7);
 -- In Terminal 1: COMMIT. Observe Terminal 2's return value, then COMMIT there.

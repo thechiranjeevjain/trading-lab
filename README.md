@@ -1,8 +1,8 @@
 # TradingLab
 
-A private, 45-day Java 21 engineering semester using synthetic EUR/USD. The fixed calendar runs 16 December 2026 through 29 January 2027 in Asia/Kolkata, with 114 planned hours. Each lesson pairs a small practice contract with an independent acceptance suite and a practical lab.
+A 45-day Java 21 engineering semester using synthetic EUR/USD. The fixed calendar runs 16 December 2026 through 29 January 2027 in Asia/Kolkata, with 114 planned hours. Each lesson pairs a small practice contract with an independent acceptance suite and a practical lab.
 
-**Begin with [Day 1](curriculum/day-01/README.md), [setup](docs/runbooks/SETUP.md), and the [baseline diagnostic](curriculum/ASSESSMENTS.md#baseline-diagnostic).** Keep `reference/` closed until after an attempt. The root and reference are independent Maven builds. Open the root `pom.xml` in IntelliJ and edit only root `src/` for daily Java assignments.
+**Begin with [Day 1](curriculum/day-01/README.md), [setup](docs/runbooks/SETUP.md), and the [baseline diagnostic](curriculum/ASSESSMENTS.md#baseline-diagnostic).** Keep `reference/` closed until after an attempt. Open the root `pom.xml` in IntelliJ and edit the practice file linked from the day's lesson.
 
 | Path | Use |
 |---|---|
@@ -14,6 +14,21 @@ A private, 45-day Java 21 engineering semester using synthetic EUR/USD. The fixe
 | [Platform](docs/runbooks/PLATFORM.md) · [AWS](infrastructure/aws/README.md) | Optional local profiles and separately authorized cloud lab |
 | [Validation](VALIDATION.md) · [Scope](SCOPE.md) | Observed checks, limitations and reference coverage |
 
+## Repository layout
+
+The root Maven build compiles the learner source folders. Run lesson commands from the repository root. The daily briefs link to the exact learner source and the shared acceptance suites in `curriculum/src/test/java`.
+
+| Folder | Responsibilities |
+|---|---|
+| `common/` | Shared market types, the runnable baseline, and concurrency exercises |
+| `exchange/` | Matching engine, order book, and risk engine |
+| `bank/` | Market data, pricing, RFQ, execution capstone, hedging, and P&L |
+| `connectivity/` | FIX session exercise, messaging, and transport |
+| `resilience/` | Journal, snapshots, backup/restore, and replication |
+| `frontend/` · `operations-agent/` · `benchmarks/` | Study dashboard, read-only diagnostics, and measurement exercises |
+| `infrastructure/` | Docker and Compose, Kubernetes, AWS lab, and monitoring |
+| `reference/` | Separate Maven build for solutions and optional runnable adapters |
+
 ## Study dashboard
 
 Open the local dashboard to log study blocks, mark lessons, and score the [21 senior interview rounds](curriculum/SENIOR_ROUNDS.md). It shows the 45-day roadmap, round status, milestones and XP, and uses [Progress](curriculum/PROGRESS.md) as its single record. It needs only Python 3.10 or later.
@@ -22,7 +37,7 @@ Open the local dashboard to log study blocks, mark lessons, and score the [21 se
 py -3 scripts/progress_dashboard.py --open
 ```
 
-In WSL, use `python3 scripts/progress_dashboard.py`, then open `http://127.0.0.1:8765/`. Keep the dashboard process running while you use it. Press Ctrl+C in its terminal to stop it. See the [dashboard guide](dashboard/README.md) for logging and scoring.
+In WSL, use `python3 scripts/progress_dashboard.py`, then open `http://127.0.0.1:8765/`. Keep the dashboard process running while you use it. Press Ctrl+C in its terminal to stop it. See the [dashboard guide](frontend/README.md) for logging and scoring.
 
 ## Run locally
 

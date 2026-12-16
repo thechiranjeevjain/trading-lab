@@ -35,7 +35,7 @@ Start with [the lab notes](../../docs/runbooks/AGENT.md). Spend five minutes on 
 
 ## Assignment and acceptance
 
-1. Read [Day39ExerciseTest](../../src/test/java/org/tradinglab/operations/Day39ExerciseTest.java) before editing [EvidenceTools.java](../../src/main/java/org/tradinglab/operations/EvidenceTools.java) (`org.tradinglab.operations.EvidenceTools`).
+1. Read [Day39ExerciseTest](../../curriculum/src/test/java/org/tradinglab/operations/Day39ExerciseTest.java) before editing [EvidenceTools.java](../../operations-agent/src/main/java/org/tradinglab/operations/EvidenceTools.java) (`org.tradinglab.operations.EvidenceTools`).
 2. **Contract.** Implement EvidenceTools.available and query. Reject unknown actions, cap read output and calls, and keep evidence immutable.
 3. **Example.** After three calls, the fourth fails. Calling restart never performs an action.
 4. **Hint ladder.** List tool capability, inputs, trust and outputs. Keep the allowlist separate from consumer text.

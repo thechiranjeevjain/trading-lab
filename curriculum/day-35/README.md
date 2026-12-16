@@ -27,7 +27,7 @@ Start with [the lab notes](../../docs/runbooks/PLATFORM.md). Spend five minutes 
 
 ## Assignment and acceptance
 
-1. Read [Day35ExerciseTest](../../src/test/java/org/tradinglab/platform/Day35ExerciseTest.java) before editing [ProfileBudget.java](../../src/main/java/org/tradinglab/platform/ProfileBudget.java) (`org.tradinglab.platform.ProfileBudget`).
+1. Read [Day35ExerciseTest](../../curriculum/src/test/java/org/tradinglab/platform/Day35ExerciseTest.java) before editing [ProfileBudget.java](../../infrastructure/docker/src/main/java/org/tradinglab/platform/ProfileBudget.java) (`org.tradinglab.platform.ProfileBudget`).
 2. **Contract.** Implement ProfileBudget.totalMib, run Compose config then start one mode. Observe logs, loopback ports and persistent state.
 3. **Example.** 256 MiB plus 768 MiB totals 1024 MiB; reject a 1000 MiB allowance.
 4. **Hint ladder.** Start with enabled services before summing constraints. Inspect profile activation for dependencies.

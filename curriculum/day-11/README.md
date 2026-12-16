@@ -29,7 +29,7 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 
 ## Assignment and acceptance
 
-1. Read [Day11ExerciseTest](../../src/test/java/org/tradinglab/concurrency/Day11ExerciseTest.java) before editing [WorkQueue.java](../../src/main/java/org/tradinglab/concurrency/WorkQueue.java) (`org.tradinglab.concurrency.WorkQueue`).
+1. Read [Day11ExerciseTest](../../curriculum/src/test/java/org/tradinglab/concurrency/Day11ExerciseTest.java) before editing [WorkQueue.java](../../common/src/main/java/org/tradinglab/concurrency/WorkQueue.java) (`org.tradinglab.concurrency.WorkQueue`).
 2. **Contract.** Implement WorkQueue enqueue, dequeue, shutdown and pool start, schedule and await. Null input is invalid. Close drains; accepted task failures belong to their Future.
 3. **Example.** Close a full queue, reject the blocked producer, drain the buffered item and return empty.
 4. **Hint ladder.** Separate lock ownership, wake-up mechanism and terminal state. Test using latches and bounded waits.

@@ -384,7 +384,7 @@ def create_server(root=ROOT, port=8765):
                     return self.json_reply(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": str(failure)})
             asset = "index.html" if path == "/" else path.removeprefix("/")
             if asset in CONTENT_TYPES:
-                content = (root / "dashboard" / asset).read_bytes()
+                content = (root / "frontend" / asset).read_bytes()
                 return self.respond(HTTPStatus.OK, content, CONTENT_TYPES[asset])
             lesson = re.fullmatch(r"/lesson/(0[1-9]|[1-3]\d|4[0-5])", path)
             if lesson:

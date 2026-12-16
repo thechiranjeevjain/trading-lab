@@ -27,7 +27,7 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 
 ## Assignment and acceptance
 
-1. Read [Day02ExerciseTest](../../src/test/java/org/tradinglab/exchange/Day02ExerciseTest.java) before editing [PriceLevels.java](../../src/main/java/org/tradinglab/exchange/PriceLevels.java) (`org.tradinglab.exchange.PriceLevels`).
+1. Read [Day02ExerciseTest](../../curriculum/src/test/java/org/tradinglab/exchange/Day02ExerciseTest.java) before editing [PriceLevels.java](../../exchange/order-book/src/main/java/org/tradinglab/exchange/PriceLevels.java) (`org.tradinglab.exchange.PriceLevels`).
 2. **Contract.** Implement PriceLevels.add, best, at and the internal helpers. Use descending bids, ascending asks and FIFO arrival. First accepted order sets the symbol, and order IDs stay reserved.
 3. **Example.** Two bids at 102 inserted b2 then b3 return [b2,b3] regardless of older bids at 100.
 4. **Hint ladder.** Separate level selection from queue admission. Then decide what invalid input may mutate.

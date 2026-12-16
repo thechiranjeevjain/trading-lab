@@ -27,7 +27,7 @@ Start with [the lab notes](../../docs/runbooks/PLATFORM.md). Spend five minutes 
 
 ## Assignment and acceptance
 
-1. Read [Day36ExerciseTest](../../src/test/java/org/tradinglab/platform/Day36ExerciseTest.java) before editing [Probes.java](../../src/main/java/org/tradinglab/platform/Probes.java) (`org.tradinglab.platform.Probes`).
+1. Read [Day36ExerciseTest](../../curriculum/src/test/java/org/tradinglab/platform/Day36ExerciseTest.java) before editing [Probes.java](../../infrastructure/kubernetes/src/main/java/org/tradinglab/platform/Probes.java) (`org.tradinglab.platform.Probes`).
 2. **Contract.** Implement Probes.status and run a lab Pod deletion. Inspect retained boot state and readiness before sending traffic.
 3. **Example.** A healthy owner while replaying is live and unready. A dead owner is neither.
 4. **Hint ladder.** Sketch a liveness/readiness truth table before YAML changes.

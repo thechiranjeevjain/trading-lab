@@ -35,7 +35,7 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 
 ## Assignment and acceptance
 
-1. Read [Day04ExerciseTest](../../src/test/java/org/tradinglab/exchange/Day04ExerciseTest.java) before editing [OrderLifecycle.java](../../src/main/java/org/tradinglab/exchange/OrderLifecycle.java) (`org.tradinglab.exchange.OrderLifecycle`).
+1. Read [Day04ExerciseTest](../../curriculum/src/test/java/org/tradinglab/exchange/Day04ExerciseTest.java) before editing [OrderLifecycle.java](../../exchange/order-book/src/main/java/org/tradinglab/exchange/OrderLifecycle.java) (`org.tradinglab.exchange.OrderLifecycle`).
 2. **Contract.** Implement submit, cancel and seeded. Cancel at most remaining units, return zero for inactive IDs, preserve priority on reductions, and reject duplicate historical IDs. Seed makes generation reproducible.
 3. **Example.** A resting order with 4 units reduced by 2 remains ahead of the next same-price order. Sum resting quantities plus twice each fill equals offered units before cancellations.
 4. **Hint ladder.** Identify whether the maker remains after each fill. Separate file-free data generation from engine behavior.

@@ -35,7 +35,7 @@ Start with [the lab notes](../../docs/runbooks/INTEGRATIONS.md). Spend five minu
 
 ## Assignment and acceptance
 
-1. Read [Day26ExerciseTest](../../src/test/java/org/tradinglab/connectivity/Day26ExerciseTest.java) before editing [TradeProjection.java](../../src/main/java/org/tradinglab/connectivity/TradeProjection.java) (`org.tradinglab.connectivity.TradeProjection`).
+1. Read [Day26ExerciseTest](../../curriculum/src/test/java/org/tradinglab/connectivity/Day26ExerciseTest.java) before editing [TradeProjection.java](../../connectivity/messaging/src/main/java/org/tradinglab/connectivity/TradeProjection.java) (`org.tradinglab.connectivity.TradeProjection`).
 2. **Contract.** Implement TradeProjection.apply, position and nextOffset. Verify duplicate IDs and offsets, reject gaps and conflicting payload, and advance offsets on valid duplicate business events.
 3. **Example.** Event e1 at offset 0 applies once. Event e1 at offset 1 updates offset only.
 4. **Hint ladder.** Define offset and publication ordering in a single transaction before adding PostgreSQL.

@@ -27,7 +27,7 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 
 ## Assignment and acceptance
 
-1. Read [Day10ExerciseTest](../../src/test/java/org/tradinglab/bank/Day10ExerciseTest.java) before editing [HedgeRouter.java](../../src/main/java/org/tradinglab/bank/HedgeRouter.java) (`org.tradinglab.bank.HedgeRouter`).
+1. Read [Day10ExerciseTest](../../curriculum/src/test/java/org/tradinglab/bank/Day10ExerciseTest.java) before editing [HedgeRouter.java](../../bank/hedging-engine/src/main/java/org/tradinglab/bank/HedgeRouter.java) (`org.tradinglab.bank.HedgeRouter`).
 2. **Contract.** Implement HedgeRouter.route. If outside the band choose a fresh, valid venue, cap size and route against bank inventory. No eligible venue returns empty.
 3. **Example.** Inventory −20 with target band 2 and best ask size 4 sends one BUY for 4, leaving −16 if filled.
 4. **Hint ladder.** Compute the required sign before sorting. Make deterministic ties explicit.

@@ -27,7 +27,7 @@ Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes o
 
 ## Assignment and acceptance
 
-1. Read [Day21ExerciseTest](../../src/test/java/org/tradinglab/storage/Day21ExerciseTest.java) before editing [ChunkStore.java](../../src/main/java/org/tradinglab/storage/ChunkStore.java) (`org.tradinglab.storage.ChunkStore`).
+1. Read [Day21ExerciseTest](../../curriculum/src/test/java/org/tradinglab/storage/Day21ExerciseTest.java) before editing [ChunkStore.java](../../resilience/backup/src/main/java/org/tradinglab/storage/ChunkStore.java) (`org.tradinglab.storage.ChunkStore`).
 2. **Contract.** Implement ChunkStore backup, verify, digest, publishManifest and loadManifest. Validate digest shape and length, dedup unchanged blocks and reject bad bytes or path traversal. Persist the order and lengths of chunks in a bounded versioned manifest, checksum the payload and stage then atomically publish it. This manifest uses a 16-byte header (int version 1, long original length, int chunk count), 36 bytes per entry (32 raw SHA-256 bytes, int chunk length), then a 32-byte SHA-256 of the entire header and entries.
 3. **Example.** [1,2,1,2,3] at size 2 stores two distinct chunks. Changing only the second pair creates a third.
 4. **Hint ladder.** Verify input paths and decide which fields belong to the manifest versus chunk.

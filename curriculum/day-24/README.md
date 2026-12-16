@@ -33,7 +33,7 @@ Start with [the lab notes](../../docs/runbooks/INTEGRATIONS.md). Spend five minu
 
 ## Assignment and acceptance
 
-1. Read [Day24ExerciseTest](../../src/test/java/org/tradinglab/application/Day24ExerciseTest.java) before editing [OrderEndpoint.java](../../src/main/java/org/tradinglab/application/OrderEndpoint.java) (`org.tradinglab.application.OrderEndpoint`).
+1. Read [Day24ExerciseTest](../../curriculum/src/test/java/org/tradinglab/application/Day24ExerciseTest.java) before editing [OrderEndpoint.java](../../exchange/order-book/src/main/java/org/tradinglab/application/OrderEndpoint.java) (`org.tradinglab.application.OrderEndpoint`).
 2. **Contract.** Implement OrderEndpoint.submit and exercise the optional Spring boundary. Invalid returns 400, accepted returns 202, exact retry returns its receipt, same key with changed body returns 409.
 3. **Example.** POST k/o succeeds; POST k/o again returns identical result. POST k with changed quantity conflicts.
 4. **Hint ladder.** List response statuses and whether the handler should be called. Identify what happens after an exception.

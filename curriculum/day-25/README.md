@@ -35,7 +35,7 @@ Start with [the lab notes](../../docs/runbooks/INTEGRATIONS.md). Spend five minu
 
 ## Assignment and acceptance
 
-1. Read [Day25ExerciseTest](../../src/test/java/org/tradinglab/connectivity/Day25ExerciseTest.java) before editing [SessionGate.java](../../src/main/java/org/tradinglab/connectivity/SessionGate.java) (`org.tradinglab.connectivity.SessionGate`).
+1. Read [Day25ExerciseTest](../../curriculum/src/test/java/org/tradinglab/connectivity/Day25ExerciseTest.java) before editing [SessionGate.java](../../connectivity/fix-gateway/src/main/java/org/tradinglab/connectivity/SessionGate.java) (`org.tradinglab.connectivity.SessionGate`).
 2. **Contract.** Implement SessionGate.receive. Gap does not advance transport sequence. Accept or reject in-order business messages while advancing transport; keep independent accepted ID tracking.
 3. **Example.** Seq 2 before 1 is GAP. Seq 1 action a is accepted; seq 2 action a is duplicate business intent.
 4. **Hint ladder.** Draw transport state and business state side by side. Use loopback only.

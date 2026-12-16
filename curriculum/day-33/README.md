@@ -35,7 +35,7 @@ Start with [the lab notes](../../docs/runbooks/PLATFORM.md). Spend five minutes 
 
 ## Assignment and acceptance
 
-1. Read [Day33ExerciseTest](../../src/test/java/org/tradinglab/application/Day33ExerciseTest.java) before editing [ServiceMetrics.java](../../src/main/java/org/tradinglab/application/ServiceMetrics.java) (`org.tradinglab.application.ServiceMetrics`).
+1. Read [Day33ExerciseTest](../../curriculum/src/test/java/org/tradinglab/application/Day33ExerciseTest.java) before editing [ServiceMetrics.java](../../infrastructure/monitoring/src/main/java/org/tradinglab/application/ServiceMetrics.java) (`org.tradinglab.application.ServiceMetrics`).
 2. **Contract.** Implement ServiceMetrics.encode for consistent Prometheus unit names and low cardinality. Run the optional scrape and design an SLO.
 3. **Example.** 5000000 ns becomes 0.005 seconds. Rejected cannot exceed offered.
 4. **Hint ladder.** Classify counters vs gauges. Sketch request size, percentiles and error budget scope before composing a dashboard.

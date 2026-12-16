@@ -29,7 +29,7 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 
 ## Assignment and acceptance
 
-1. Read [Day05ExerciseTest](../../src/test/java/org/tradinglab/exchange/Day05ExerciseTest.java) before editing [ReservationLedger.java](../../src/main/java/org/tradinglab/exchange/ReservationLedger.java) (`org.tradinglab.exchange.ReservationLedger`).
+1. Read [Day05ExerciseTest](../../curriculum/src/test/java/org/tradinglab/exchange/Day05ExerciseTest.java) before editing [ReservationLedger.java](../../exchange/risk-engine/src/main/java/org/tradinglab/exchange/ReservationLedger.java) (`org.tradinglab.exchange.ReservationLedger`).
 2. **Contract.** Implement register, reserve, fill, release and balance. Reject overcommit and invalid fills without partial accounting; reconcile two clients separately.
 3. **Example.** Reserve 1000 for a 10-unit buy at 100. Execute 3 at 90; cash is 730, resting reserve 700 and free cash 30.
 4. **Hint ladder.** Draw settled versus reserved balances. Compute the entire next account before publishing it.

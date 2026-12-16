@@ -10,4 +10,4 @@
 | Platform and operations | Docker/Compose, one-writer PVC and stateless Helm rollout, monitoring, OpenTofu, loopback Moto, deterministic MCP/AI, optional local Spring AI model | Live AWS requires separate account/cost approval; real Ollama and container runtime availability documented in validation |
 | Capstone | One deterministic market-data → quote → client fill → hedge fill → journal → byte-verified restore trace | Portfolio polish and failure demonstrations remain learning assignments |
 
-The course is scoped to one original educational project. Git is local and private. Keep optional prerequisites off the Day 1 path. Scheduled timeboxes and generated code are scaffolding evidence; they never establish learner completion.
+The course is scoped to one original educational project. Keep optional prerequisites off the Day 1 path. Scheduled timeboxes and generated code are scaffolding evidence.

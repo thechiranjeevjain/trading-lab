@@ -27,7 +27,7 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 
 ## Assignment and acceptance
 
-1. Read [Day30ExerciseTest](../../src/test/java/org/tradinglab/resilience/Day30ExerciseTest.java) before editing [Fencing.java](../../src/main/java/org/tradinglab/resilience/Fencing.java) (`org.tradinglab.resilience.Fencing`).
+1. Read [Day30ExerciseTest](../../curriculum/src/test/java/org/tradinglab/resilience/Day30ExerciseTest.java) before editing [Fencing.java](../../resilience/replication/src/main/java/org/tradinglab/resilience/Fencing.java) (`org.tradinglab.resilience.Fencing`).
 2. **Contract.** Implement Fencing.promote and apply with stale-token rejection and conflicting retry detection.
 3. **Example.** Epoch 1 updates x. Epoch 2 is promoted. A request bearing epoch 1 is rejected. Retry x under epoch 2 returns its receipt.
 4. **Hint ladder.** Draw the predicate and state transition under one monitor. Explain an old leader that is paused during promotion.

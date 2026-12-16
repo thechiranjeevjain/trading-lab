@@ -33,7 +33,7 @@ Start with [the lab notes](../../docs/runbooks/PLATFORM.md). Spend five minutes 
 
 ## Assignment and acceptance
 
-1. Read [Day37ExerciseTest](../../src/test/java/org/tradinglab/platform/Day37ExerciseTest.java) before editing [Rollout.java](../../src/main/java/org/tradinglab/platform/Rollout.java) (`org.tradinglab.platform.Rollout`).
+1. Read [Day37ExerciseTest](../../curriculum/src/test/java/org/tradinglab/platform/Day37ExerciseTest.java) before editing [Rollout.java](../../infrastructure/kubernetes/src/main/java/org/tradinglab/platform/Rollout.java) (`org.tradinglab.platform.Rollout`).
 2. **Contract.** Implement Rollout.assess. Render the Helm recipe and use the stateless Deployment to observe failure and rollback. Keep the workflow read-only.
 3. **Example.** Two new ready replicas and Pending=false completes. A deadline with one ready calls for rollback.
 4. **Hint ladder.** Draw revision state and intended replica count. Identify how failed readiness appears.

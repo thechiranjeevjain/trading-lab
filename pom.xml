@@ -19,8 +19,48 @@
     </dependency>
   </dependencies>
   <build>
+    <sourceDirectory>${project.basedir}/common/src/main/java</sourceDirectory>
+    <testSourceDirectory>${project.basedir}/curriculum/src/test/java</testSourceDirectory>
     <finalName>trading-lab</finalName>
     <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+        <version>3.6.2</version>
+        <executions>
+          <execution>
+            <id>learner-source-folders</id>
+            <phase>generate-sources</phase>
+            <goals><goal>add-source</goal></goals>
+            <configuration>
+              <sources>
+                <source>exchange/matching-engine/src/main/java</source>
+                <source>exchange/order-book/src/main/java</source>
+                <source>exchange/risk-engine/src/main/java</source>
+                <source>bank/market-data/src/main/java</source>
+                <source>bank/pricing-engine/src/main/java</source>
+                <source>bank/rfq-engine/src/main/java</source>
+                <source>bank/execution-engine/src/main/java</source>
+                <source>bank/hedging-engine/src/main/java</source>
+                <source>bank/pnl-engine/src/main/java</source>
+                <source>connectivity/fix-gateway/src/main/java</source>
+                <source>connectivity/messaging/src/main/java</source>
+                <source>resilience/journal/src/main/java</source>
+                <source>resilience/snapshots/src/main/java</source>
+                <source>resilience/backup/src/main/java</source>
+                <source>resilience/replication/src/main/java</source>
+                <source>operations-agent/src/main/java</source>
+                <source>benchmarks/src/main/java</source>
+                <source>infrastructure/docker/src/main/java</source>
+                <source>infrastructure/kubernetes/src/main/java</source>
+                <source>infrastructure/aws/src/main/java</source>
+                <source>infrastructure/monitoring/src/main/java</source>
+                <source>curriculum/src/main/java</source>
+              </sources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-clean-plugin</artifactId>

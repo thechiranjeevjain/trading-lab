@@ -29,7 +29,7 @@ Start with [the lab notes](../../docs/benchmarks/MEASURE.md). Spend five minutes
 
 ## Assignment and acceptance
 
-1. Read [Day27ExerciseTest](../../src/test/java/org/tradinglab/connectivity/Day27ExerciseTest.java) before editing [TransportSample.java](../../src/main/java/org/tradinglab/connectivity/TransportSample.java) (`org.tradinglab.connectivity.TransportSample`).
+1. Read [Day27ExerciseTest](../../curriculum/src/test/java/org/tradinglab/connectivity/Day27ExerciseTest.java) before editing [TransportSample.java](../../connectivity/messaging/src/main/java/org/tradinglab/connectivity/TransportSample.java) (`org.tradinglab.connectivity.TransportSample`).
 2. **Contract.** Implement TransportSample.latencies. Enforce unique event IDs and nonnegative elapsed durations using one monotonic clock.
 3. **Example.** Sent at 20ns and seen at 24ns yields 4ns in the synthetic fixture, not a measured run.
 4. **Hint ladder.** Correlate IDs before deriving durations. Confirm clock domains and define workload.

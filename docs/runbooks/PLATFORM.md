@@ -7,29 +7,29 @@ Practise one profile at a time, on a trusted workstation and named local context
 Run from the repository root.
 
 ```bash
-docker build -t tradinglab:local .
+docker build -f infrastructure/docker/Dockerfile -t tradinglab:local .
 docker run --rm --network none tradinglab:local smoke
 docker image inspect tradinglab:local --format '{{.Config.User}}'
-docker compose -f infrastructure/compose/compose.yaml --profile app config --quiet
-docker compose -f infrastructure/compose/compose.yaml --profile app up -d --build
+docker compose -f infrastructure/docker/compose.yaml --profile app config --quiet
+docker compose -f infrastructure/docker/compose.yaml --profile app up -d --build
 curl -fsS http://127.0.0.1:8080/live
 curl -fsS http://127.0.0.1:8080/metrics
-docker compose -f infrastructure/compose/compose.yaml --profile app restart lab
+docker compose -f infrastructure/docker/compose.yaml --profile app restart lab
 curl -fsS http://127.0.0.1:8080/metrics
-docker compose -f infrastructure/compose/compose.yaml --profile app logs --tail=30 lab
-docker compose -f infrastructure/compose/compose.yaml --profile app down
+docker compose -f infrastructure/docker/compose.yaml --profile app logs --tail=30 lab
+docker compose -f infrastructure/docker/compose.yaml --profile app down
 ```
 
-Check startup after each restart before recording the metric. The counter belongs to the named development volume. Inspect resource caps and SIGTERM with `docker inspect` and `docker stats --no-stream`. See [storage](STORAGE.md) for actual trade and recovery demo. Start optional `kafka`, `db`, `mock` or `metrics` with the same profile syntax. The `metrics` profile also starts the app. Use `docker compose -f infrastructure/compose/compose.yaml --profile metrics stop lab` to simulate a scrape target loss, and `start lab` to recover. Limit destructive cleanup to approved lab volumes. A normal `down` keeps data. Run `docker volume ls --filter label=com.docker.compose.project=tradinglab` to identify the exact lab volumes first.
+Check startup after each restart before recording the metric. The counter belongs to the named development volume. Inspect resource caps and SIGTERM with `docker inspect` and `docker stats --no-stream`. See [storage](STORAGE.md) for actual trade and recovery demo. Start optional `kafka`, `db`, `mock` or `metrics` with the same profile syntax. The `metrics` profile also starts the app. Use `docker compose -f infrastructure/docker/compose.yaml --profile metrics stop lab` to simulate a scrape target loss, and `start lab` to recover. Limit destructive cleanup to approved lab volumes. A normal `down` keeps data. Run `docker volume ls --filter label=com.docker.compose.project=tradinglab` to identify the exact lab volumes first.
 
-After an independent capstone attempt, run `docker compose -f infrastructure/compose/compose.yaml --profile capstone run --build --rm capstone`. This opt-in reference container uses no runtime network. Each run writes a unique directory to the separate capstone volume and prints the recovered inventory report.
+After an independent capstone attempt, run `docker compose -f infrastructure/docker/compose.yaml --profile capstone run --build --rm capstone`. This opt-in reference container uses no runtime network. Each run writes a unique directory to the separate capstone volume and prints the recovered inventory report.
 
 Prometheus targets at `http://127.0.0.1:9090/targets` and Grafana at `http://127.0.0.1:3000` show health, scrape availability and the restart counter. Add histogram buckets, rejection and queue gauges once actual commands are wired. SLO example for discussion: 99% of accepted synthetic orders acknowledge within a chosen local deadline under stated load. Set it after measuring. [Prometheus metric types](https://prometheus.io/docs/concepts/metric_types/)
 
 ## kind and one writer
 
 ```bash
-kind create cluster --name tradinglab --config infrastructure/kind/cluster.yaml --image kindest/node:v1.36.1@sha256:3489c7674813ba5d8b1a9977baea8a6e553784dab7b84759d1014dbd78f7ebd5
+kind create cluster --name tradinglab --config infrastructure/kubernetes/kind/cluster.yaml --image kindest/node:v1.36.1@sha256:3489c7674813ba5d8b1a9977baea8a6e553784dab7b84759d1014dbd78f7ebd5
 kind load docker-image tradinglab:local --name tradinglab
 kubectl --context kind-tradinglab apply -f infrastructure/kubernetes/stateful-lab.yaml
 kubectl --context kind-tradinglab -n tradinglab rollout status deploy/tradinglab --timeout=120s

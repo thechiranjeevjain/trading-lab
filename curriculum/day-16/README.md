@@ -27,7 +27,7 @@ Start with [the lab notes](../../docs/benchmarks/MEASURE.md). Spend five minutes
 
 ## Assignment and acceptance
 
-1. Read [Day16ExerciseTest](../../src/test/java/org/tradinglab/benchmarks/Day16ExerciseTest.java) before editing [JvmSample.java](../../src/main/java/org/tradinglab/benchmarks/JvmSample.java) (`org.tradinglab.benchmarks.JvmSample`).
+1. Read [Day16ExerciseTest](../../curriculum/src/test/java/org/tradinglab/benchmarks/Day16ExerciseTest.java) before editing [JvmSample.java](../../benchmarks/src/main/java/org/tradinglab/benchmarks/JvmSample.java) (`org.tradinglab.benchmarks.JvmSample`).
 2. **Contract.** Implement JvmSample.observations using 0.1 B/ns and nonzero blocked-thread thresholds. Run the bounded workload in the benchmark runbook and capture sample context.
 3. **Example.** 100000000 bytes over 1 second and two blocked threads yields both hypotheses.
 4. **Hint ladder.** Write units beside each field. Choose an event and link it to a recorded stack trace.

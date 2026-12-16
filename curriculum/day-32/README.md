@@ -35,7 +35,7 @@ Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes o
 
 ## Assignment and acceptance
 
-1. Read [Day32ExerciseTest](../../src/test/java/org/tradinglab/resilience/Day32ExerciseTest.java) before editing [RecoveryBudget.java](../../src/main/java/org/tradinglab/resilience/RecoveryBudget.java) (`org.tradinglab.resilience.RecoveryBudget`).
+1. Read [Day32ExerciseTest](../../curriculum/src/test/java/org/tradinglab/resilience/Day32ExerciseTest.java) before editing [RecoveryBudget.java](../../resilience/replication/src/main/java/org/tradinglab/resilience/RecoveryBudget.java) (`org.tradinglab.resilience.RecoveryBudget`).
 2. **Contract.** Implement RecoveryBudget.evaluate and execute the disconnected secondary run. Record observed maxima and assumptions.
 3. **Example.** Acknowledge 10, recover 8, and reopen in 600ms. With max loss 1, the result fails even if 600ms meets time.
 4. **Hint ladder.** Make a timeline with ack line, replica line and restore verification. Keep the failed fixture.
