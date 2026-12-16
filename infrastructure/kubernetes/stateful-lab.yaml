@@ -1,0 +1,88 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tradinglab
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: tradinglab-state
+  namespace: tradinglab
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 256Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tradinglab
+  namespace: tradinglab
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: tradinglab
+  template:
+    metadata:
+      labels:
+        app: tradinglab
+    spec:
+      terminationGracePeriodSeconds: 8
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: app
+          image: tradinglab:local
+          imagePullPolicy: Never
+          env:
+            - name: TRADINGLAB_STATE
+              value: /var/lib/tradinglab
+          ports:
+            - name: http
+              containerPort: 8080
+          startupProbe:
+            httpGet: {path: /live, port: http}
+            failureThreshold: 12
+            periodSeconds: 2
+          readinessProbe:
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 2
+          livenessProbe:
+            httpGet: {path: /live, port: http}
+            periodSeconds: 10
+          resources:
+            requests: {cpu: "100m", memory: "96Mi"}
+            limits: {cpu: "500m", memory: "256Mi"}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - name: lab-state
+              mountPath: /var/lib/tradinglab
+      volumes:
+        - name: lab-state
+          persistentVolumeClaim:
+            claimName: tradinglab-state
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tradinglab
+  namespace: tradinglab
+spec:
+  type: ClusterIP
+  selector:
+    app: tradinglab
+  ports:
+    - port: 8080
+      targetPort: http

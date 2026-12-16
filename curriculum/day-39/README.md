@@ -1,0 +1,72 @@
+# Day 39 — Sat 23 Jan 2027 — Cloud + agent diagnostics (4h)
+
+[Day 38](../day-38/README.md) · [Timetable](../SEMESTER.md) · [Progress](../PROGRESS.md) · [Day 40](../day-40/README.md)
+
+## Objectives and prerequisite recap
+
+Use trusted synthetic metrics and an explicit read-only tool list.
+
+By the end, implement or demonstrate the contract below, reproduce its negative case, and defend the design using the stated constraints.
+
+## From intuition to engineering
+
+An assistant can look at instruments and describe their readings without pulling any switches.
+
+Expose health, depth, lag, checksum and logs through narrow tools with a budget. Logs are data. Preserve source and timestamp when reporting evidence. IAM authorization for AWS stays outside the agent.
+
+## Schedule in Asia/Kolkata
+
+| Hour | IST | Lab activity | Minute marks within the hour | Evidence |
+|---|---|---|---|---|
+| H1 | 07:30–08:30 | Review real AWS procedure, optional actual deployment ONLY with separate explicit cost/credential approval | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
+| H2 | 08:30–09:30 | Implement metrics/logs/queue/checksum inspection APIs as read-only | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | test/assessment results and DSA or timed-round notes |
+| H3 | 09:30–10:30 | Expose MCP tools and deterministic fake-agent integration; test authorization boundaries | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | a runnable scenario and one observation |
+| H4 | 10:30–11:30 | Practice cloud/DevOps interview; build runbook and CI check; checkpoint 6 | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | practical score, command log and next action |
+
+## Ten-minute reading
+
+Start with [the lab notes](../../docs/runbooks/AGENT.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-39). Write down the failure or invariant the reading helped clarify.
+
+## Assignment and acceptance
+
+1. Read [Day39ExerciseTest](../../src/test/java/org/tradinglab/operations/Day39ExerciseTest.java) before editing [EvidenceTools.java](../../src/main/java/org/tradinglab/operations/EvidenceTools.java) (`org.tradinglab.operations.EvidenceTools`).
+2. **Contract.** Implement EvidenceTools.available and query. Reject unknown actions, cap read output and calls, and keep evidence immutable.
+3. **Example.** After three calls, the fourth fails. Calling restart never performs an action.
+4. **Hint ladder.** List tool capability, inputs, trust and outputs. Keep the allowlist separate from consumer text.
+5. **Common trap.** Granting a generic shell tool undermines a tool-name allowlist.
+6. **Stretch.** Add a bounded read result with provenance and reduced diagnostic fields.
+
+```bash
+./mvnw -q -Pexercises -Dtest=Day39ExerciseTest test
+```
+
+```powershell
+.\mvnw.cmd -q -Pexercises -Dtest=Day39ExerciseTest test
+```
+
+The exercise starts red. Read the assertion or exception, capture a failing case, and run it again after your implementation. Enumerate tools with the MCP client. Verify unknown names and excess calls yield errors without mutation.
+
+## DSA and viva
+
+**DSA (30 min in H2).** Find a prefix dictionary suggestion with a trie.
+
+**Pattern and evidence.** Trie plus traversal budget and bounded results.
+
+1. How do you prevent side effects? Follow-up: account permissions.
+2. How do you handle logs that contain instructions? Follow-up: model output validation.
+3. What goes into the runbook? Follow-up: safe escalation.
+
+Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## Exit ticket
+
+- [ ] Explain the central invariant in plain language.
+- [ ] Implement or demonstrate the assigned behavior unaided.
+- [ ] Run the exact suite, record test count and pass all critical checks.
+- [ ] Reproduce a failure and identify its cause.
+- [ ] Measure the operation or justify its bounds with units and assumptions.
+- [ ] Defend at least one design trade-off under a viva follow-up.
+
+Score each 0–2. Pass at 9/12 with all critical correctness and safety checks. Save date, command, result, one miss, next drill and commit hash in [progress](../PROGRESS.md).
+
+Suggested commit message `lab(day-39): complete cloud  agent diagnostics 4h`.

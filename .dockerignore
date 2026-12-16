@@ -1,0 +1,10 @@
+.git
+**/target
+.lab-state
+private
+.env*
+reference
+infrastructure
+curriculum
+docs
+scripts

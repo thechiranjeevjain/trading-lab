@@ -1,0 +1,20 @@
+FROM eclipse-temurin:21.0.12_8-jdk-jammy@sha256:c7d5863b5dd8f26b90c64f1d80cc2b0e5a5e4642f8db9955a370d348edd8f438 AS build
+WORKDIR /src
+COPY .mvn .mvn
+COPY mvnw pom.xml ./
+COPY src src
+RUN ./mvnw -B package
+
+FROM eclipse-temurin:21.0.12_8-jre-jammy@sha256:61d6c7b34d36aee3f45d043101259f97f3c6d428dc2a6f75513789983c5e254f
+RUN groupadd --gid 10001 tradinglab \
+    && useradd --uid 10001 --gid tradinglab --no-create-home tradinglab \
+    && mkdir -p /var/lib/tradinglab /opt/tradinglab \
+    && chown tradinglab:tradinglab /var/lib/tradinglab
+WORKDIR /opt/tradinglab
+COPY --from=build /src/target/trading-lab.jar app.jar
+USER 10001:10001
+ENV TRADINGLAB_BIND=0.0.0.0 TRADINGLAB_PORT=8080 JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=50.0"
+EXPOSE 8080
+STOPSIGNAL SIGTERM
+ENTRYPOINT ["java","-jar","app.jar"]
+CMD ["serve"]

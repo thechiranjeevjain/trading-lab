@@ -1,0 +1,67 @@
+# Local adapters and transport recipes
+
+All endpoints are synthetic and local. These optional projects live under `reference/adapters`. Build them after attempting the learner exercise. Spring Boot 3.5.16 is separate from the owner thread, QuickFIX/J uses FIX 4.4, and Kafka uses the single broker profile.
+
+## Spring and HTTP
+
+```bash
+./mvnw -B -f reference/adapters/pom.xml -pl spring -am package
+java -jar reference/adapters/spring/target/tradinglab-spring-1.0.0-SNAPSHOT.jar
+```
+
+In another shell:
+
+```bash
+curl -fsS http://127.0.0.1:8081/health
+curl -i -H 'Idempotency-Key: day24-1' -H 'Content-Type: application/json' \
+  --data '{"id":"day24-1","symbol":"EUR/USD","side":"BUY","ticks":110025,"units":10}' \
+  http://127.0.0.1:8081/orders
+```
+
+Repeat identical input, then change units without changing the key. The expected outcomes are 202 with the same receipt and 409 respectively. Missing key or invalid record returns 400. The controller publishes work through the in-process single-writer engine. Receipt cache is process-local. The embedded HTTP test covers health and these input cases. [Spring Boot servlet applications](https://docs.spring.io/spring-boot/3.5/reference/web/servlet.html)
+
+`POST /quotes` accepts `{"client":"lab","side":"BUY","units":10}` and returns the issued quote with ID, ticks and expiry. It uses a separate in-process owner and a fixed synthetic market-data sample for the adapter exercise.
+
+## FIX, TCP and UDP
+
+```bash
+./mvnw -B -f reference/adapters/pom.xml -pl fix -am test
+```
+
+The reference loopback fixture starts an acceptor and initiator in one JVM with separate FIX 4.4 CompIDs. It waits for Logon, sends a synthetic NewOrderSingle and checks ExecutionReport, then repeats the client action ID. The transport session is valid both times; application dedup reports the repeated action separately. Use logs or Java debug breakpoints to inspect MsgSeqNum and event order. It is an in-memory FIX learning session. Real counterparties require rules of engagement, authentication, reconnect/resend planning, session persistence and accepted dictionaries. [QuickFIX/J](https://github.com/quickfix-j/quickfixj)
+
+For Linux TCP/UDP introspection, use the [socket fixture](../../scripts/socket_lab.py) with `python3 scripts/socket_lab.py`. Observe the port/owner with `ss -ltn` during a deliberately held local run using `--hold 10`. A successful loopback datagram does not prove reliable delivery. Compare FIN/EOF and application framing on TCP with UDP message boundaries.
+
+## Kafka and PostgreSQL
+
+```bash
+docker compose -f infrastructure/compose/compose.yaml --profile kafka up -d
+docker compose -f infrastructure/compose/compose.yaml --profile kafka exec kafka /opt/kafka/bin/kafka-topics.sh \
+  --bootstrap-server kafka:29092 --create --if-not-exists --topic tradinglab-inventory --partitions 1 --replication-factor 1
+./mvnw -B -f reference/adapters/pom.xml -pl kafka -am install
+./scripts/demo.sh reference
+```
+
+Use the path from the demo as `run`. The capstone journal supplies the committed synthetic projection events. The runner sends each event twice to demonstrate business dedup, starts the consumer from zero and reports duplicate count and position. The reference reads a fresh, un-compacted lab topic with offsets starting at zero and a single partition. For runnable recovery practice, exercise pause/restart and compare end offset and in-process next offset. For durable group offsets and PostgreSQL, persist offsets and projection together or replay using stable IDs; the runnable schema below covers only the business dedup transaction.
+
+```bash
+./mvnw -q -f reference/adapters/kafka/pom.xml exec:java -Dexec.mainClass=org.tradinglab.adapter.kafka.LocalKafka "-Dexec.args=publish $run/orders.wal"
+./mvnw -q -f reference/adapters/kafka/pom.xml exec:java -Dexec.mainClass=org.tradinglab.adapter.kafka.LocalKafka -Dexec.args=read
+docker compose -f infrastructure/compose/compose.yaml --profile kafka exec kafka /opt/kafka/bin/kafka-get-offsets.sh \
+  --bootstrap-server kafka:29092 --topic tradinglab-inventory
+docker compose -f infrastructure/compose/compose.yaml --profile kafka down
+```
+
+Expected after the first publish in a clean topic: four records, two business duplicate records, zero net base units. A stop/restart preserves broker records on the named volume. In the optional `db` profile start only PostgreSQL and call `SELECT apply_inventory_event('e1','EUR/USD',10);` twice using `psql` in the container. The function returns true then false, projection remains 10. A changed body must conflict. [Apache Kafka Docker](https://kafka.apache.org/41/getting-started/docker/)
+
+## Spring AI and local Ollama
+
+Use the local Ollama HTTP API. Start with the deterministic `/triage`. If a local instance on 127.0.0.1:11434 already has `qwen2.5:0.5b`, opt into one synthetic comparison:
+
+```bash
+java -jar reference/adapters/spring/target/tradinglab-spring-1.0.0-SNAPSHOT.jar --tradinglab.local-model=true
+curl -fsS http://127.0.0.1:8081/triage
+curl --max-time 30 -fsS http://127.0.0.1:8081/triage/local-model
+```
+
+The app never auto-pulls a model. A local model is optional. Keep it loopback-only. Only the fixed synthetic evidence map reaches this route. Spring AI uses text generation here, while the [operations runbook](AGENT.md) exposes the deterministic MCP read tools separately. The optional model receives no remediation tools. [Spring AI MCP reference](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html)

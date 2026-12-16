@@ -1,0 +1,72 @@
+# Day 04 — Sat 19 Dec 2026 — Order lifecycle (4h)
+
+[Day 03](../day-03/README.md) · [Timetable](../SEMESTER.md) · [Progress](../PROGRESS.md) · [Day 05](../day-05/README.md)
+
+## Objectives and prerequisite recap
+
+Use matching and write an order-state table for new, resting, partial, filled and cancelled.
+
+By the end, implement or demonstrate the contract below, reproduce its negative case, and defend the design using the stated constraints.
+
+## From intuition to engineering
+
+A cancellation removes only the part still waiting on the book.
+
+The ID directory locates a level. The reference scans within that level to retain FIFO on partial reduction. A production design can index linked nodes for faster unlink.
+
+## Schedule in Asia/Kolkata
+
+| Hour | IST | Lab activity | Minute marks within the hour | Evidence |
+|---|---|---|---|---|
+| H1 | 07:30–08:30 | Implement cancellation and order-ID index | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
+| H2 | 08:30–09:30 | Test duplicate ID, partial cancellation, invalid quantities and price ticks | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | test/assessment results and DSA or timed-round notes |
+| H3 | 09:30–10:30 | Implement synthetic client generator and deterministic event seed; test conservation | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | a runnable scenario and one observation |
+| H4 | 10:30–11:30 | Practical: match and cancel orders end-to-end; DSA interval exercise; resume/referral draft and commit | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | practical score, command log and next action |
+
+## Ten-minute reading
+
+Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-04). Write down the failure or invariant the reading helped clarify.
+
+## Assignment and acceptance
+
+1. Read [Day04ExerciseTest](../../src/test/java/org/tradinglab/exchange/Day04ExerciseTest.java) before editing [OrderLifecycle.java](../../src/main/java/org/tradinglab/exchange/OrderLifecycle.java) (`org.tradinglab.exchange.OrderLifecycle`).
+2. **Contract.** Implement submit, cancel and seeded. Cancel at most remaining units, return zero for inactive IDs, preserve priority on reductions, and reject duplicate historical IDs. Seed makes generation reproducible.
+3. **Example.** A resting order with 4 units reduced by 2 remains ahead of the next same-price order. Sum resting quantities plus twice each fill equals offered units before cancellations.
+4. **Hint ladder.** Identify whether the maker remains after each fill. Separate file-free data generation from engine behavior.
+5. **Common trap.** Full cancellation must remove empty levels and the active ID entry.
+6. **Stretch.** Prototype a cancellation path that avoids scanning price levels.
+
+```bash
+./mvnw -q -Pexercises -Dtest=Day04ExerciseTest test
+```
+
+```powershell
+.\mvnw.cmd -q -Pexercises -Dtest=Day04ExerciseTest test
+```
+
+The exercise starts red. Read the assertion or exception, capture a failing case, and run it again after your implementation. Save the exact command, its observed result and one issue or trade-off in your local evidence.
+
+## DSA and viva
+
+**DSA (30 min in H2).** Minimum meeting rooms from intervals.
+
+**Pattern and evidence.** Sort and min-heap, or sweep. Compare half-open endpoints.
+
+1. When can an ID be reused? Follow-up: process restart.
+2. Partial reduction and amend increase? Follow-up: fairness.
+3. How would you debug a conservation failure? Follow-up: smallest reproducible seed.
+
+Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## Exit ticket
+
+- [ ] Explain the central invariant in plain language.
+- [ ] Implement or demonstrate the assigned behavior unaided.
+- [ ] Run the exact suite, record test count and pass all critical checks.
+- [ ] Reproduce a failure and identify its cause.
+- [ ] Measure the operation or justify its bounds with units and assumptions.
+- [ ] Defend at least one design trade-off under a viva follow-up.
+
+Score each 0–2. Pass at 9/12 with all critical correctness and safety checks. Save date, command, result, one miss, next drill and commit hash in [progress](../PROGRESS.md).
+
+Suggested commit message `lab(day-04): complete order lifecycle 4h`.

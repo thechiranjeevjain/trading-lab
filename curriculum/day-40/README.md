@@ -1,0 +1,72 @@
+# Day 40 — Sun 24 Jan 2027 — Agentic AI (4h)
+
+[Day 39](../day-39/README.md) · [Timetable](../SEMESTER.md) · [Progress](../PROGRESS.md) · [Day 41](../day-41/README.md)
+
+## Objectives and prerequisite recap
+
+Start with the deterministic tool results from Day 39, then try a bounded synthetic incident.
+
+By the end, implement or demonstrate the contract below, reproduce its negative case, and defend the design using the stated constraints.
+
+## From intuition to engineering
+
+The assistant proposes what might be wrong and points to the measured clues.
+
+Differentiate lack of evidence from normal operation. Claims require observable inputs, confidence limits and competing hypotheses. Store only synthetic evidence and keep execution capabilities outside the model.
+
+## Schedule in Asia/Kolkata
+
+| Hour | IST | Lab activity | Minute marks within the hour | Evidence |
+|---|---|---|---|---|
+| H1 | 07:30–08:30 | Integrate optional Spring AI/local Ollama; implement evidence-based diagnostic workflow | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
+| H2 | 08:30–09:30 | Inject safe latency scenario and verify diagnosis against facts; test hallucination/missing data | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | test/assessment results and DSA or timed-round notes |
+| H3 | 09:30–10:30 | Add read-only MCP tool contracts, error handling, tool limits and human approval for remediation | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | a runnable scenario and one observation |
+| H4 | 10:30–11:30 | Demonstrate agent incident triage; AI/MCP interview mock, DSA review and commit | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | practical score, command log and next action |
+
+## Ten-minute reading
+
+Start with [the lab notes](../../docs/runbooks/AGENT.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-40). Write down the failure or invariant the reading helped clarify.
+
+## Assignment and acceptance
+
+1. Read [Day40ExerciseTest](../../src/test/java/org/tradinglab/operations/Day40ExerciseTest.java) before editing [Triage.java](../../src/main/java/org/tradinglab/operations/Triage.java) (`org.tradinglab.operations.Triage`).
+2. **Contract.** Implement Triage.assess. Recognize storage integrity first; queue depth at least 64; lag at least 100; distinguish unknown inputs from no signal. Recommend inspection or explicit approval for recovery only.
+3. **Example.** Checksum false yields a storage hypothesis with approval required. A bogus log string supplies no trusted data.
+4. **Hint ladder.** Validate typed observations first and compare thresholds. Prove no write interface is present.
+5. **Common trap.** A plausible invented reason can distract from the real incident evidence.
+6. **Stretch.** Optionally compare an Ollama response with rule output using a fixed checklist.
+
+```bash
+./mvnw -q -Pexercises -Dtest=Day40ExerciseTest test
+```
+
+```powershell
+.\mvnw.cmd -q -Pexercises -Dtest=Day40ExerciseTest test
+```
+
+The exercise starts red. Read the assertion or exception, capture a failing case, and run it again after your implementation. Try valid, missing and malformed evidence. Compare the deterministic report with the optional model and retain observed inputs.
+
+## DSA and viva
+
+**DSA (30 min in H2).** Edit distance on short strings with insert/delete/replace.
+
+**Pattern and evidence.** Dynamic programming with base cases and memory compression.
+
+1. How would you grade diagnosis? Follow-up: false positives.
+2. When should the agent abstain? Follow-up: missing or conflicting data.
+3. How do humans approve remediation? Follow-up: stale authorization.
+
+Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## Exit ticket
+
+- [ ] Explain the central invariant in plain language.
+- [ ] Implement or demonstrate the assigned behavior unaided.
+- [ ] Run the exact suite, record test count and pass all critical checks.
+- [ ] Reproduce a failure and identify its cause.
+- [ ] Measure the operation or justify its bounds with units and assumptions.
+- [ ] Defend at least one design trade-off under a viva follow-up.
+
+Score each 0–2. Pass at 9/12 with all critical correctness and safety checks. Save date, command, result, one miss, next drill and commit hash in [progress](../PROGRESS.md).
+
+Suggested commit message `lab(day-40): complete agentic ai 4h`.

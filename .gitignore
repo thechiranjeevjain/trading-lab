@@ -1,0 +1,16 @@
+target/
+.env
+.env.*
+!.env.example
+.lab-state/
+private/
+.idea/
+*.iml
+*.jfr
+hs_err_pid*.log
+.terraform/
+*.tfstate*
+*.tfvars
+*.tfplan
+__pycache__/
+.venv/

@@ -1,0 +1,72 @@
+# Day 25 — Sat 09 Jan 2027 — FIX transport (4h)
+
+[Day 24](../day-24/README.md) · [Timetable](../SEMESTER.md) · [Progress](../PROGRESS.md) · [Day 26](../day-26/README.md)
+
+## Objectives and prerequisite recap
+
+Recap transport sequencing, app action IDs, and POSIX loopback sockets.
+
+By the end, implement or demonstrate the contract below, reproduce its negative case, and defend the design using the stated constraints.
+
+## From intuition to engineering
+
+An agreed envelope format and numbered messages help peers spot misses or repeats.
+
+FIX session logon, heartbeat, sequencing and resend are distinct from business order, execution report and client request ID. Use QuickFIX/J for protocol handling; the Java exercise models one downstream gate.
+
+## Schedule in Asia/Kolkata
+
+| Hour | IST | Lab activity | Minute marks within the hour | Evidence |
+|---|---|---|---|---|
+| H1 | 07:30–08:30 | Create local QuickFIX/J initiator/acceptor; learn session sequence, heartbeat, execution report | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
+| H2 | 08:30–09:30 | Send synthetic message and process response; test duplicate/expired client action | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | test/assessment results and DSA or timed-round notes |
+| H3 | 09:30–10:30 | Add simple socket lab TCP vs UDP; observe local traffic with available Linux tools | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | a runnable scenario and one observation |
+| H4 | 10:30–11:30 | DSA graph drill; checkpoint 4: explain FIX vs Kafka vs direct transport; commit | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | practical score, command log and next action |
+
+## Ten-minute reading
+
+Start with [the lab notes](../../docs/runbooks/INTEGRATIONS.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-25). Write down the failure or invariant the reading helped clarify.
+
+## Assignment and acceptance
+
+1. Read [Day25ExerciseTest](../../src/test/java/org/tradinglab/connectivity/Day25ExerciseTest.java) before editing [SessionGate.java](../../src/main/java/org/tradinglab/connectivity/SessionGate.java) (`org.tradinglab.connectivity.SessionGate`).
+2. **Contract.** Implement SessionGate.receive. Gap does not advance transport sequence. Accept or reject in-order business messages while advancing transport; keep independent accepted ID tracking.
+3. **Example.** Seq 2 before 1 is GAP. Seq 1 action a is accepted; seq 2 action a is duplicate business intent.
+4. **Hint ladder.** Draw transport state and business state side by side. Use loopback only.
+5. **Common trap.** Treat FIX as merely a message encoding and you'll miss reconnect and resend semantics.
+6. **Stretch.** Add loopback TCP/UDP byte timing with equal payload and no network comparison claims.
+
+```bash
+./mvnw -q -Pexercises -Dtest=Day25ExerciseTest test
+```
+
+```powershell
+.\mvnw.cmd -q -Pexercises -Dtest=Day25ExerciseTest test
+```
+
+The exercise starts red. Read the assertion or exception, capture a failing case, and run it again after your implementation. Run the loopback QuickFIX/J recipe and capture Logon, NewOrderSingle and ExecutionReport. Repeat the same client action ID.
+
+## DSA and viva
+
+**DSA (30 min in H2).** Clone an undirected graph with cycles.
+
+**Pattern and evidence.** BFS or DFS with old-to-new node map.
+
+1. What should resend recover? Follow-up: PossDupFlag.
+2. FIX vs Kafka? Follow-up: counterparty session versus fanout.
+3. Does a heartbeat prove app readiness? Follow-up: stalled matching owner.
+
+Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## Exit ticket
+
+- [ ] Explain the central invariant in plain language.
+- [ ] Implement or demonstrate the assigned behavior unaided.
+- [ ] Run the exact suite, record test count and pass all critical checks.
+- [ ] Reproduce a failure and identify its cause.
+- [ ] Measure the operation or justify its bounds with units and assumptions.
+- [ ] Defend at least one design trade-off under a viva follow-up.
+
+Score each 0–2. Pass at 9/12 with all critical correctness and safety checks. Save date, command, result, one miss, next drill and commit hash in [progress](../PROGRESS.md).
+
+Suggested commit message `lab(day-25): complete fix transport 4h`.

@@ -1,0 +1,55 @@
+# Assessments and grading
+
+## Baseline diagnostic
+
+Take 10 minutes before studying (Day 1 H1, during the invariant block). Record your predictions before running anything.
+
+1. (2 min) Determine bid, ask, quote units and cash sign when a client buys 5 units at 110025 ticks.
+2. (2 min) Outline how a consumer safely waits when a bounded queue is empty and another thread may close it.
+3. (2 min) What should recovery do when the final journal record is a partial write? What if the final full record fails CRC?
+4. (2 min) Explain a testable distinction between an RFQ acceptance retry and a Kafka offset retry.
+5. (2 min) Name one actual professional decision you personally owned and what evidence you can discuss.
+
+Score 0 for no actionable answer, 1 for the mechanism, 2 for a correct mechanism and boundary or example. Record /10 as a baseline only. Discuss one low score during viva.
+
+## Phase practicals and weekly closed-book checkpoints
+
+| Day | Time | Prompt and artifacts | Critical requirement |
+|---|---:|---|---|
+| 05 | 25m | Match two makers at one price and reject a customer over-reserving cash. Trace price, reservations and remaining | No crossed-level or over-limit acceptance |
+| 11 | 25m | Implement queue close/drain from memory; add racing producer and interrupted waiter | No lost wakeup or silent task drop |
+| 19 | 25m | Restore snapshot N, replay N+1 and catch a complete corrupt frame | No partial output exposure |
+| 25 | 25m | Draw FIX session and business ID state, then classify resend/duplicate/expiry | No duplicate simulated fills |
+| 33 | 25m | Diagnose lag and saturated queue; show one metric and one falsification test | Cite observed evidence and limits |
+| 39 | 25m | Demonstrate mock endpoint validation and read-only tools; propose recovery escalation | No external calls or mutation privileges |
+
+Prompts for alternate systems practice include fair group access, custom worker pool cancellation, parking resource allocation, read/write fairness, LRU and distributed word count. For a custom pool, trace rejection while full and close while producers are blocked. For parking, resolve one concurrent last-slot race. For distributed word count, sketch idempotency of mapper attempts and reducer deduplication.
+
+## Alternate DSA drills
+
+Substitute one of these into a catch-up slot when its underlying pattern was a miss, keeping the time cap and smallest failing input. They bring the problem pool to 50 without adding study hours.
+
+| Drill | Pattern and review |
+|---|---|
+| Network Delay Time | Dijkstra with stale heap entries and an unreachable vertex |
+| Accounts Merge | Union-find with an email mapped to multiple records |
+| Minimum Window Substring | Frequency deficit and shrinking when all constraints hold |
+| Job Scheduling with Profits | End-time sort, predecessor binary search and DP |
+| Word Break II | Trie or dictionary, suffix feasibility and output-sensitive enumeration |
+
+## Final mocks
+
+- **Day 42 Systems I, 45 minutes.** Given named jobs and a map of dependencies, return a stable schedule, reject cycles and missing parents. Then describe bounded concurrency, failure propagation and descendant cancellation. Alternate: implement a bounded blocking queue with interruptible put/take and close.
+- **Day 42 Systems II, 45 minutes.** Copy a stable file with disjoint positional ranges. Handle empty and odd-tail input, partial IO, failed worker, interruption and final publish. Alternate: implement a versioned map with floor-version lookups and bounded retention.
+- **Day 43 HLD, 45 minutes.** Choose resilient backup or FX execution. Start from 100 events/s, 100 B average, 24h and two copies. Draw data/control boundaries, separate ack from publish and protect restores or quote retries. Explain capacity, RTO, one failure and one SLO.
+- **Day 43 DSA and debugging, 45 minutes total.** Use 28 minutes for cheapest path under K stops, 12 for OS/JVM diagnosis, 5 to summarize. A synthetic capture shows one runnable thread, 12 blocked workers, 32% CPU, almost no major-GC pause, and flat page faults. State first hypothesis and next observations to validate it. Consider the counterfactual of high CPU and no blocked threads.
+- **Day 44 HM, 45 minutes.** Use two private stories. Spend 8 minutes on context/ownership, 15 on design/availability trade-offs, 10 on incident/rollout, 7 on mentoring or influence and 5 on fit and questions. [Private template](../docs/interviews/HIRING_MANAGER.md)
+- **Day 45 integrated oral and demo.** Trace customer action through market data, bank fill, venue hedge, forced journal and byte-exact restore. Explain stale quote, duplicate grant, interrupted worker, truncated frame and why a rolling stateless deployment differs from a one-writer deployment.
+
+## Rubrics and remediation
+
+Daily scoring categories are explanation, independent implementation, observed test result, failure reproduction, complexity or measurement and viva. Each is 0 missing, 1 partial, 2 correct with evidence. A score of at least 9/12 with all identified critical gates is a pass.
+
+Use the same numeric range for mock rounds. Adapt the six scoring dimensions to the type: DSA clarify/baseline/solve/edge cases/complexity/explain; systems API/invariants/correctness/concurrency or failure/test/complexity; debugging symptom/timeline/hypotheses/evidence/falsification/fix; HLD requirements/sizing/boundaries/recovery/observability/defense; HM ownership/context/tradeoffs/evidence/reflection/communication. Assign 0–2 per dimension. A critical gate applies even with a high numeric score. Critical examples include duplicate effects, partial publication, unbounded work, fabricated metrics and unsafe remediation.
+
+In the [progress record](PROGRESS.md), keep the first score and the observed retry. Record concrete traces and the one most valuable next drill. Use a 20-minute weekend catch-up for one blocker and skip the stretch. Advancement means practiced and assessed, independently of calendar dates.
