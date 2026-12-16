@@ -18,8 +18,8 @@ Use a bounded replay window. If the cursor is too old, send a complete snapshot 
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 06:30–07:30 | Add minimal client stream endpoint or CLI events; query current book/trades | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 20:45–21:45 | Test slow consumer, bounded buffers and snapshots; DSA cache; connect whole vertical slice | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | test/assessment results and DSA or timed-round notes |
+| H1 | 06:30–07:30 | Add minimal client stream endpoint or CLI events; query current book/trades | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Bounded quote-feed snapshot and cursor contract |
+| H2 | 20:45–21:45 | Test slow consumer, bounded buffers and snapshots; DSA cache; connect whole vertical slice | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | Slow-subscriber reconnect, too-old cursor and current quote evidence |
 
 ## Ten-minute reading
 

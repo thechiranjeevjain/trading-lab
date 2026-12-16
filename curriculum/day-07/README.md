@@ -18,8 +18,8 @@ The input range is the midpoint plus outward-rounded half-spread. Increment each
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 06:30–07:30 | Implement mid, spread, tick rounding, inventory skew; define buy/sell signs | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 20:45–21:45 | Test quote widening on size/volatility, skew direction and stale data; DSA ordered set; viva and commit | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | test/assessment results and DSA or timed-round notes |
+| H1 | 06:30–07:30 | Implement mid, spread, tick rounding, inventory skew; define buy/sell signs | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Worked mid/spread/skew cases and trader sign table |
+| H2 | 20:45–21:45 | Test quote widening on size/volatility, skew direction and stale data; DSA ordered set; viva and commit | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | Pricing tests including checked overflow and one ordered-set trace |
 
 ## Ten-minute reading
 

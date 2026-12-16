@@ -18,8 +18,8 @@ Compare queue and Disruptor under equal message contents, same staging and an ex
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 06:30–07:30 | Learn why Aeron/Disruptor differs from Kafka; run scoped transport or library experiment | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 20:45–21:45 | Measure loopback vs queue under same constraints; record honest limitations; commit | 00–10 tests · 10–30 DSA · 30–45 career draft or tracker · 45–55 viva/commit · 55–60 break | test/assessment results and DSA or timed-round notes |
+| H1 | 06:30–07:30 | Learn why Aeron/Disruptor differs from Kafka; run scoped transport or library experiment | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Pinned Disruptor experiment command and equal-work definition |
+| H2 | 20:45–21:45 | Measure loopback vs queue under same constraints; record honest limitations; commit | 00–10 tests · 10–30 DSA · 30–45 career draft or tracker · 45–55 viva/commit · 55–60 break | Same-mode JMH result file or observed environment blocker |
 
 ## Ten-minute reading
 

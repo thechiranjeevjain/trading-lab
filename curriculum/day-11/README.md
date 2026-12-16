@@ -18,10 +18,10 @@ Guard conditions under a lock and recheck after waking. Closing linearizes admis
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:30–08:30 | Implement bounded blocking queue with lock/conditions | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 08:30–09:30 | Write contention tests, interrupt handling, while guard and shutdown; solve LeetCode-style producer/consumer | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | test/assessment results and DSA or timed-round notes |
-| H3 | 09:30–10:30 | Build custom worker pool around queue; define lifecycle/backpressure | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | a runnable scenario and one observation |
-| H4 | 10:30–11:30 | Closed-book queue + pool follow-ups on rejection, cancellation, timeout; DSA, checkpoint 2 | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | practical score, command log and next action |
+| H1 | 07:30–08:30 | Implement bounded blocking queue with lock/conditions | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | Capacity-one queue trace including empty and full paths |
+| H2 | 08:30–09:30 | Write contention tests, interrupt handling, while guard and shutdown; solve LeetCode-style producer/consumer | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | Wake-up/interrupt result and producer-consumer DSA trace |
+| H3 | 09:30–10:30 | Build custom worker pool around queue; define lifecycle/backpressure | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | Worker lifecycle sketch and completed/failed task Futures |
+| H4 | 10:30–11:30 | Closed-book queue + pool follow-ups on rejection, cancellation, timeout; DSA, checkpoint 2 | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | Queue/pool checkpoint score and shutdown explanation |
 
 ## Ten-minute reading
 

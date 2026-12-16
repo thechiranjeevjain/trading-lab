@@ -18,8 +18,8 @@ Use separate forks, modes, sample sizes and identical work definitions. A microb
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:00–08:00 | Add JMH comparison of synchronized, queue and ring baseline; warmup and forks | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 08:00–09:00 | Record throughput and latency percentiles with honest methodology; identify bottleneck; review concurrency | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | test/assessment results and DSA or timed-round notes |
+| H1 | 07:00–08:00 | Add JMH comparison of synchronized, queue and ring baseline; warmup and forks | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | JMH configuration and warmup/fork choices |
+| H2 | 08:00–09:00 | Record throughput and latency percentiles with honest methodology; identify bottleneck; review concurrency | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | Sample JSON and one fair workload comparison or a documented tool blocker |
 
 ## Ten-minute reading
 

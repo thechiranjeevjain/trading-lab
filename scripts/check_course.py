@@ -18,6 +18,13 @@ def check_timetable():
     lessons = list((ROOT / "curriculum").glob("day-*/README.md"))
     assert len(lessons) == 45
     semester = (ROOT / "curriculum/SEMESTER.md").read_text(encoding="utf-8")
+    calendar = (ROOT / "curriculum/calendar.ics").read_text(encoding="utf-8").replace("\n ", "")
+    events = re.findall(r"BEGIN:VEVENT\n(.*?)\nEND:VEVENT", calendar, re.S)
+    assert len(events) == 114
+    assert sum(line.startswith("TZID:Asia/Kolkata") for line in calendar.splitlines()) == 1
+    semester_blocks = re.split(r"(?m)^## \[Day \d{2} — .*?\n", semester)[1:]
+    assert len(semester_blocks) == len(lessons)
+    hour_rows = r"^\| H[1-4] \|[^\n]+$"
     total = 0
     tests = set()
     for n in range(1, 46):
@@ -35,8 +42,15 @@ def check_timetable():
                     ["07:30–08:30", "08:30–09:30", "09:30–10:30", "10:30–11:30"])
         hours = re.findall(r"^\| H[1-4] \| ([^| ]+) \|", body, re.M)
         assert hours == expected, (path, hours, expected)
+        assert re.findall(hour_rows, body, re.M) == re.findall(hour_rows, semester_blocks[n - 1], re.M), path
+        for index, when in enumerate(hours, 1):
+            event = events[total + index - 1]
+            start, end = (clock.replace(":", "") for clock in when.split("–"))
+            stamp = session.strftime("%Y%m%d")
+            assert f"UID:day-{n:02d}-h{index}@tradinglab.local" in event
+            assert f"DTSTART;TZID=Asia/Kolkata:{stamp}T{start}00" in event
+            assert f"DTEND;TZID=Asia/Kolkata:{stamp}T{end}00" in event
         total += len(hours)
-        assert len(re.findall(pd := rf"(?m)^## \[Day {n:02d} — ", semester)) == 1, pd
         learner_test = next(ROOT.glob(f"src/test/java/**/Day{n:02d}ExerciseTest.java"))
         ref_test = ROOT / "reference" / learner_test.relative_to(ROOT)
         assert learner_test.read_bytes() == ref_test.read_bytes(), learner_test
@@ -48,7 +62,7 @@ def check_timetable():
         assert (ROOT / "reference" / source.group(1)).is_file(), path
     assert len(tests) == 45 and total == 114
     assert len(re.findall(r"^\| H[1-4] \|", semester, re.M)) == total
-    print(f"{len(lessons)} lessons, {total} hourly blocks, {len(tests)} matching suites")
+    print(f"{len(lessons)} lessons, {total} hourly blocks and calendar events, {len(tests)} matching suites")
 
 def local_links():
     count = 0

@@ -18,8 +18,8 @@ Assess code, concurrency, pricing, OS and recovery under time pressure. A failur
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:00–08:00 | Closed-book integrated mock: correctness, concurrency, OS, pricing and recovery; defend architecture | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 08:00–09:00 | Run verified capstone demo, score all round rubrics, list remaining gaps and next interview actions; final commit | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | test/assessment results and DSA or timed-round notes |
+| H1 | 07:00–08:00 | Closed-book integrated mock: correctness, concurrency, OS, pricing and recovery; defend architecture | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | Closed-book score and integrated failure trace |
+| H2 | 08:00–09:00 | Run verified capstone demo, score all round rubrics, list remaining gaps and next interview actions; final commit | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | Replayed capstone evidence, round scores and explicit gaps |
 
 ## Ten-minute reading
 

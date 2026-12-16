@@ -18,8 +18,8 @@ Resting limit sets the execution price. Each fill debits the same quantity from 
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:00–08:00 | Implement compatible limit orders and trade generation; partial fill and remaining quantity | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 08:00–09:00 | Test crossing, non-crossing, FIFO and price rules; heap drill; commit | 00–10 tests · 10–30 DSA · 30–45 career draft or tracker · 45–55 viva/commit · 55–60 break | test/assessment results and DSA or timed-round notes |
+| H1 | 07:00–08:00 | Implement compatible limit orders and trade generation; partial fill and remaining quantity | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Two-level marketable order trace and partial-fill runner |
+| H2 | 08:00–09:00 | Test crossing, non-crossing, FIFO and price rules; heap drill; commit | 00–10 tests · 10–30 DSA · 30–45 career draft or tracker · 45–55 viva/commit · 55–60 break | FIFO, same-price and non-crossing test evidence |
 
 ## Ten-minute reading
 

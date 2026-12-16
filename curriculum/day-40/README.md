@@ -18,10 +18,10 @@ Differentiate lack of evidence from normal operation. Claims require observable 
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:30–08:30 | Integrate optional Spring AI/local Ollama; implement evidence-based diagnostic workflow | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 08:30–09:30 | Inject safe latency scenario and verify diagnosis against facts; test hallucination/missing data | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | test/assessment results and DSA or timed-round notes |
-| H3 | 09:30–10:30 | Add read-only MCP tool contracts, error handling, tool limits and human approval for remediation | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | a runnable scenario and one observation |
-| H4 | 10:30–11:30 | Demonstrate agent incident triage; AI/MCP interview mock, DSA review and commit | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | practical score, command log and next action |
+| H1 | 07:30–08:30 | Integrate optional Spring AI/local Ollama; implement evidence-based diagnostic workflow | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | Rule-based baseline and optional local-model comparison |
+| H2 | 08:30–09:30 | Inject safe latency scenario and verify diagnosis against facts; test hallucination/missing data | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | Malformed/missing evidence and safe latency trace |
+| H3 | 09:30–10:30 | Add read-only MCP tool contracts, error handling, tool limits and human approval for remediation | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | Read-only tool schema and human approval flow |
+| H4 | 10:30–11:30 | Demonstrate agent incident triage; AI/MCP interview mock, DSA review and commit | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | Triage score, measured evidence and next investigation |
 
 ## Ten-minute reading
 

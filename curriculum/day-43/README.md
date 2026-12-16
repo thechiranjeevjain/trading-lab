@@ -18,8 +18,8 @@ Start with a request path and capacity envelope, then pin down failures, recover
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:00–08:00 | 45-minute HLD: resilient distributed backup or FX pricing/execution service and sizing | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 08:00–09:00 | Timed medium-hard DSA plus JVM/OS debugging exercise; review gaps; no solutions before attempt | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | test/assessment results and DSA or timed-round notes |
+| H1 | 07:00–08:00 | 45-minute HLD: resilient distributed backup or FX pricing/execution service and sizing | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | Whiteboard with sizing, failure domain and recovery target |
+| H2 | 08:00–09:00 | Timed medium-hard DSA plus JVM/OS debugging exercise; review gaps; no solutions before attempt | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | Timed path solution and prioritized JVM/OS diagnosis |
 
 ## Ten-minute reading
 

@@ -18,10 +18,10 @@ FIX session logon, heartbeat, sequencing and resend are distinct from business o
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:30–08:30 | Create local QuickFIX/J initiator/acceptor; learn session sequence, heartbeat, execution report | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 08:30–09:30 | Send synthetic message and process response; test duplicate/expired client action | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | test/assessment results and DSA or timed-round notes |
-| H3 | 09:30–10:30 | Add simple socket lab TCP vs UDP; observe local traffic with available Linux tools | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | a runnable scenario and one observation |
-| H4 | 10:30–11:30 | DSA graph drill; checkpoint 4: explain FIX vs Kafka vs direct transport; commit | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | practical score, command log and next action |
+| H1 | 07:30–08:30 | Create local QuickFIX/J initiator/acceptor; learn session sequence, heartbeat, execution report | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | Loopback FIX session and Logon trace |
+| H2 | 08:30–09:30 | Send synthetic message and process response; test duplicate/expired client action | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | NewOrderSingle to ExecutionReport and duplicate ID outcome |
+| H3 | 09:30–10:30 | Add simple socket lab TCP vs UDP; observe local traffic with available Linux tools | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | Local TCP frame and UDP datagram observation |
+| H4 | 10:30–11:30 | DSA graph drill; checkpoint 4: explain FIX vs Kafka vs direct transport; commit | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | FIX/Kafka comparison and checkpoint grade |
 
 ## Ten-minute reading
 

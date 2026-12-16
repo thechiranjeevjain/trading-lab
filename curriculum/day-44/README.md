@@ -18,8 +18,8 @@ A senior interview distinguishes personal ownership and team work, decision evid
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:00–08:00 | Draft two truthful project deep dives; design choices, metrics, incidents, mentoring and impact | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 08:00–09:00 | 45-minute HM mock with follow-up; prepare why Rubrik, why FX, compensation and notice period; referral review | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | test/assessment results and DSA or timed-round notes |
+| H1 | 07:00–08:00 | Draft two truthful project deep dives; design choices, metrics, incidents, mentoring and impact | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | Two private story outlines with personal ownership and evidence |
+| H2 | 08:00–09:00 | 45-minute HM mock with follow-up; prepare why Rubrik, why FX, compensation and notice period; referral review | 00–05 setup · 05–50 closed-book task · 50–55 evidence/score · 55–60 notes | HM score, truthful scale answer and actionable follow-up notes |
 
 ## Ten-minute reading
 

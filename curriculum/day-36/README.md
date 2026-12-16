@@ -18,8 +18,8 @@ Liveness tests whether restart may help. Readiness gates traffic. Startup protec
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:00–08:00 | Create single-node kind cluster; learn Pod/Deployment/Service/probes/requests/limits | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 08:00–09:00 | Deploy app; kill pod and verify restart and durable state; explain StatefulSet; commit | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | test/assessment results and DSA or timed-round notes |
+| H1 | 07:00–08:00 | Create single-node kind cluster; learn Pod/Deployment/Service/probes/requests/limits | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Named kind context, YAML and probe outputs |
+| H2 | 08:00–09:00 | Deploy app; kill pod and verify restart and durable state; explain StatefulSet; commit | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | Pod deletion, new readiness and retained boot counter |
 
 ## Ten-minute reading
 

@@ -18,10 +18,10 @@ Reserve bid cash at the worst acceptable price and ask inventory at offered unit
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:30–08:30 | Model available balances, credit/position limits, reservations/release | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 08:30–09:30 | Validate before database-free hot path; test rejected orders and fill reconciliation | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | test/assessment results and DSA or timed-round notes |
-| H3 | 09:30–10:30 | Create simulator scenario with multiple clients; reconcile balance/positions | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | a runnable scenario and one observation |
-| H4 | 10:30–11:30 | Closed-book checkpoint 1: order book plus risk; topological-sort primer; record gaps | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | practical score, command log and next action |
+| H1 | 07:30–08:30 | Model available balances, credit/position limits, reservations/release | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | Per-client reservation ledger for one buy and one sell |
+| H2 | 08:30–09:30 | Validate before database-free hot path; test rejected orders and fill reconciliation | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | Rejection and price-improvement reconciliation |
+| H3 | 09:30–10:30 | Create simulator scenario with multiple clients; reconcile balance/positions | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | Two-client conservation and balance totals |
+| H4 | 10:30–11:30 | Closed-book checkpoint 1: order book plus risk; topological-sort primer; record gaps | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | Checkpoint score and one evidence-backed miss |
 
 ## Ten-minute reading
 

@@ -18,8 +18,8 @@ EUR/USD uses USD per EUR. One price tick is USD 0.00001 per EUR and quantity is 
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:00–08:00 | Check WSL, Java 21, Maven/Git; create learner scaffold; run smoke test | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 08:00–09:00 | Read trading glossary, model Order/Trade and unit conventions; arrays/hashmap exercise; commit | 00–10 tests · 10–30 DSA · 30–45 career draft or tracker · 45–55 viva/commit · 55–60 break | test/assessment results and DSA or timed-round notes |
+| H1 | 07:00–08:00 | Check WSL, Java 21, Maven/Git; create learner scaffold; run smoke test | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Java 21 wrapper version and successful baseline smoke output |
+| H2 | 08:00–09:00 | Read trading glossary, model Order/Trade and unit conventions; arrays/hashmap exercise; commit | 00–10 tests · 10–30 DSA · 30–45 career draft or tracker · 45–55 viva/commit · 55–60 break | Order/Trade invariant sheet, first failing/passing test transcript and Two Sum edge cases |
 
 ## Ten-minute reading
 

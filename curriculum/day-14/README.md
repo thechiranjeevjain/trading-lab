@@ -18,8 +18,8 @@ Publish written after storing the item. Publish read after clearing the slot. A 
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 06:30–07:30 | Implement simple SPSC bounded ring with clear memory ordering; compare queue | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 20:45–21:45 | Verify wrap-around/full/empty; explain volatile/CAS/happens-before; avoid unsafe MPSC claims; commit | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | test/assessment results and DSA or timed-round notes |
+| H1 | 06:30–07:30 | Implement simple SPSC bounded ring with clear memory ordering; compare queue | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | SPSC publication/reclamation sequence diagram |
+| H2 | 20:45–21:45 | Verify wrap-around/full/empty; explain volatile/CAS/happens-before; avoid unsafe MPSC claims; commit | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | Correct wrap, full and empty tests plus cross-thread transfer result |
 
 ## Ten-minute reading
 

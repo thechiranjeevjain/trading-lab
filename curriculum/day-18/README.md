@@ -18,10 +18,10 @@ A frame contains sequence, value and CRC32C. Force before returning durable ackn
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:30–08:30 | Define event schema, binary/text journal and sequence numbers; append and checksum | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 08:30–09:30 | Implement replay and truncated-tail distinction; journal committed before durable ack | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | test/assessment results and DSA or timed-round notes |
-| H3 | 09:30–10:30 | Crash/restart a disposable local demo; verify invariant and state equivalence | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | a runnable scenario and one observation |
-| H4 | 10:30–11:30 | Solve DSA snapshot-array pattern; viva on fsync vs append, page cache, RPO/RTO | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | practical score, command log and next action |
+| H1 | 07:30–08:30 | Define event schema, binary/text journal and sequence numbers; append and checksum | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | Frame layout and forced append sequence |
+| H2 | 08:30–09:30 | Implement replay and truncated-tail distinction; journal committed before durable ack | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | Short-tail and full-frame CRC outputs |
+| H3 | 09:30–10:30 | Crash/restart a disposable local demo; verify invariant and state equivalence | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | Disposable WAL before/after restore and valid prefix |
+| H4 | 10:30–11:30 | Solve DSA snapshot-array pattern; viva on fsync vs append, page cache, RPO/RTO | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | Snapshot-array trace and page-cache viva notes |
 
 ## Ten-minute reading
 

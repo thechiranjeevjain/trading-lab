@@ -18,8 +18,8 @@ The mock proves API behavior. Real AWS identity, policy, network and billing eac
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:00–08:00 | Write OpenTofu plan for minimal VPC/IAM/ECR/S3 and EC2/EKS alternatives; cost preview | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 08:00–09:00 | Test AWS API integration locally with Moto; no credentials/paid provisioning by default; document deploy/destroy steps | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | test/assessment results and DSA or timed-round notes |
+| H1 | 07:00–08:00 | Write OpenTofu plan for minimal VPC/IAM/ECR/S3 and EC2/EKS alternatives; cost preview | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Mocked plan/validation and cost comparison |
+| H2 | 08:00–09:00 | Test AWS API integration locally with Moto; no credentials/paid provisioning by default; document deploy/destroy steps | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | Loopback Moto hash and named cleanup checklist |
 
 ## Ten-minute reading
 

@@ -18,8 +18,8 @@ Bound backlog and reject at admission. The sequence labels owner execution, so r
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 06:30–07:30 | Route concurrent command producers into one event processing thread; state ownership | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 20:45–21:45 | Test races, sequencing and bounded backlog; compare synchronized baseline; DSA queue; commit | 00–10 tests · 10–30 DSA · 30–45 career draft or tracker · 45–55 viva/commit · 55–60 break | test/assessment results and DSA or timed-round notes |
+| H1 | 06:30–07:30 | Route concurrent command producers into one event processing thread; state ownership | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Writer ownership and bounded admission trace |
+| H2 | 20:45–21:45 | Test races, sequencing and bounded backlog; compare synchronized baseline; DSA queue; commit | 00–10 tests · 10–30 DSA · 30–45 career draft or tracker · 45–55 viva/commit · 55–60 break | Rejected overflow, monotonic admitted sequence and completed futures |
 
 ## Ten-minute reading
 

@@ -18,8 +18,8 @@ Snapshot, copy, verification and publication form a dependency chain. Orchestrat
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:00–08:00 | Reuse DAG pool to schedule snapshot, parallel copy, verify, publish; fail closed | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 08:00–09:00 | Test parent failures/cancellation; compare backup/replication; practice distributed word count HLD; commit | 00–10 tests · 10–30 DSA · 30–45 career draft or tracker · 45–55 viva/commit · 55–60 break | test/assessment results and DSA or timed-round notes |
+| H1 | 07:00–08:00 | Reuse DAG pool to schedule snapshot, parallel copy, verify, publish; fail closed | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Backup DAG and ordered callback log |
+| H2 | 08:00–09:00 | Test parent failures/cancellation; compare backup/replication; practice distributed word count HLD; commit | 00–10 tests · 10–30 DSA · 30–45 career draft or tracker · 45–55 viva/commit · 55–60 break | Failed-copy BLOCKED outcomes and distributed word count sketch |
 
 ## Ten-minute reading
 

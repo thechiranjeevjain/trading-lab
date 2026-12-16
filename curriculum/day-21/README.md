@@ -18,8 +18,8 @@ A SHA-256 digest addresses bytes; a manifest stores sequence, length and origina
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 06:30–07:30 | Implement chunk hashing, manifest and content-addressed dedup in disposable store | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 20:45–21:45 | Test repeated backup, changed chunk, corruption detection; DSA hash/rolling-hash discussion; commit | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | test/assessment results and DSA or timed-round notes |
+| H1 | 06:30–07:30 | Implement chunk hashing, manifest and content-addressed dedup in disposable store | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Repeated chunk hash/size table and persisted manifest |
+| H2 | 20:45–21:45 | Test repeated backup, changed chunk, corruption detection; DSA hash/rolling-hash discussion; commit | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | Corrupt manifest or chunk rejected and unique chunk count |
 
 ## Ten-minute reading
 

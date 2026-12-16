@@ -1,13 +1,34 @@
 # Validation
 
-The repository supplies two independent build commands and explicit acceptance commands. The final validation record below is updated from command output. See [scope](SCOPE.md) for behavior boundaries.
+Observed on 16 December 2026, Asia/Kolkata. Java builds ran from a fresh local clone of the project on Windows 11 with Temurin 21.0.12+8, Maven Wrapper 3.3.4 and Maven 3.9.16. Windows `JAVA_HOME` originally pointed to Java 17, so the verification shell pointed it to the Java 21 installation on `PATH`. See [setup](docs/runbooks/SETUP.md) for the session-only command.
+
+| Surface | Observed result |
+|---|---|
+| Learner default build and smoke | Three baseline tests passed. JAR printed `BASELINE OK seed=42 EUR/USD bid=110001 ask=110016 learner scaffold`. |
+| Learner exercises | Day 01 independently raised its three intended TODO failures. All 45 learner suites (65 cases) reached known TODO failures. The three baseline cases also passed in the aggregate run. |
+| Reference core | All 65 cases across 45 suites passed. Each reference acceptance suite is byte-identical to its learner fixture. |
+| Reference adapters | Clean reactor build passed. Real loopback Spring HTTP exercised health, valid RFQ, invalid order, duplicate retry and payload conflict. QuickFIX/J completed logon/order/report and rejected the second business action. Kafka codec test passed. |
+| Course structure | 45 dated lessons, 114 hourly timetable entries, 114 matching Asia/Kolkata calendar events, and 583 local Markdown links checked. |
+| Capstone and restore | Quote 1 at 110005 ticks, hedge filled 10 base units, two forced journal frames, restored net bank inventory zero. Original, direct restore, separate-process manifest restore and secondary files were byte-identical. Replay recovered one complete frame after truncation of a copy and rejected a complete corrupted frame. Repeated replica synchronization left watermark 2. |
+| Kafka broker | Apache Kafka 4.1.2 binary ran in a disposable loopback process with a single broker/controller. A new topic received four records. Consumer reached offset 4, recorded two duplicate business events and projected zero net base units. The process was stopped after validation. |
+| Performance tools | JMH smoke executed monitor, queue, SPSC and Disruptor with one fork, no warmup and one 200 ms measurement. JFR recorded and summarized a bounded synthetic run. These checks establish that the tools run. |
+| Local operations and AWS mocks | Three MCP tests, two Moto S3 tests, and the local TCP/UDP fixture passed. OpenTofu 1.11.2 validated after provider-only initialization, and two plan assertions passed under a mocked AWS provider. |
+| Platform configuration | All Compose profiles parsed with `config --quiet`. Helm lint and template rendering passed. Git Bash parsed the shell scripts and ran the pinned wrapper and Day 01 test command. |
+
+## Reproduce the core checks
 
 ```powershell
 .\mvnw.cmd -B clean verify
 java -jar target/trading-lab.jar smoke
 .\mvnw.cmd -B -f reference/pom.xml clean verify
-.\mvnw.cmd -B -f reference/adapters/pom.xml verify
+.\mvnw.cmd -B -f reference/adapters/pom.xml clean verify
 py -3 scripts/check_course.py
 ```
 
 The aggregate learner exercise profile is intended to fail on the starter. Use `.\scripts\lesson.ps1 01` to run Day 1 in isolation. For coverage of all intended failures, run `.\mvnw.cmd -B -Pexercises test` followed by `py -3 scripts/check_course.py --expected-red`.
+
+## Limits of this validation
+
+Windows had no installed WSL Linux distribution, and the Docker client could not reach the daemon. Image build/start, Compose service runtime, PostgreSQL execution, kind application and Kubernetes restart/rollback remain unverified. Kafka runtime evidence used a local Java broker with the same Kafka version. The optional Ollama response and hosted GitHub Actions workflow were outside this local run. The AWS provider test and Moto traffic were mocked throughout. No live cloud or trading calls, registry publication, Git push or recruiter contact occurred.
+
+See [scope](SCOPE.md) for the limitations of each implementation and the learning extensions.

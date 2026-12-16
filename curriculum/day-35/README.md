@@ -18,8 +18,8 @@ A profile provides opt-in dependency sets. Resource budgets and named data volum
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 06:30–07:30 | Add opt-in Compose profiles for app, Kafka, DB, mocks/metrics; constrain memory | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 20:45–21:45 | Demonstrate complete local vertical slice; validate persistent state, logs, cleanup; commit | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | test/assessment results and DSA or timed-round notes |
+| H1 | 06:30–07:30 | Add opt-in Compose profiles for app, Kafka, DB, mocks/metrics; constrain memory | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Rendered Compose config and profile memory totals |
+| H2 | 20:45–21:45 | Demonstrate complete local vertical slice; validate persistent state, logs, cleanup; commit | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | Named volume survives restart or recorded daemon limitation |
 
 ## Ten-minute reading
 

@@ -18,10 +18,10 @@ The snapshot state and sequence must describe the same cut. Immutable views perm
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:30–08:30 | Implement versioned state snapshots at sequence N; replay N+1 onward | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 08:30–09:30 | Build snapshot map with point-in-time consistency; test concurrent readers and retention | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | test/assessment results and DSA or timed-round notes |
-| H3 | 09:30–10:30 | Implement temp-write + atomic publication where supported; verify restore and manifest integrity | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | a runnable scenario and one observation |
-| H4 | 10:30–11:30 | Checkpoint 3: crash recovery and snapshot test; mock system coding questions; commit | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | practical score, command log and next action |
+| H1 | 07:30–08:30 | Implement versioned state snapshots at sequence N; replay N+1 onward | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | Immutable snapshot at sequence N |
+| H2 | 08:30–09:30 | Build snapshot map with point-in-time consistency; test concurrent readers and retention | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | Retention boundary and concurrent-reader reasoning |
+| H3 | 09:30–10:30 | Implement temp-write + atomic publication where supported; verify restore and manifest integrity | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | Atomic publication path and loaded snapshot |
+| H4 | 10:30–11:30 | Checkpoint 3: crash recovery and snapshot test; mock system coding questions; commit | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | Crash-recovery checkpoint score with one failing fixture |
 
 ## Ten-minute reading
 

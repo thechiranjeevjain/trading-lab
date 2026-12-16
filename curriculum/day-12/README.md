@@ -18,10 +18,10 @@ Validate DAGs before dispatch. Allow independent work to finish. A failed depend
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:30–08:30 | Build dependency graph, indegree and cycle detection | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | interface/invariant sketch and first implementation or diagnostic output |
-| H2 | 08:30–09:30 | Implement concurrent DAG scheduler with worker pool; propagate failure and cancel pending tasks | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | test/assessment results and DSA or timed-round notes |
-| H3 | 09:30–10:30 | Practice fair reader-writer lock or group access; compare starvation and interruption | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | a runnable scenario and one observation |
-| H4 | 10:30–11:30 | Test deterministic concurrency and fail-fast behavior; topo-sort mock; artifact + commit | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | practical score, command log and next action |
+| H1 | 07:30–08:30 | Build dependency graph, indegree and cycle detection | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | Stable topological ordering and rejected cycle |
+| H2 | 08:30–09:30 | Implement concurrent DAG scheduler with worker pool; propagate failure and cancel pending tasks | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | Completed, failed and blocked nodes from one execution |
+| H3 | 09:30–10:30 | Practice fair reader-writer lock or group access; compare starvation and interruption | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | Fair reader/writer contention trace or paper timeline |
+| H4 | 10:30–11:30 | Test deterministic concurrency and fail-fast behavior; topo-sort mock; artifact + commit | 00–05 reset · 05–30 practical or viva · 30–50 rerun/reflect · 50–55 commit · 55–60 break | Failure propagation test and scheduler checkpoint notes |
 
 ## Ten-minute reading
 
