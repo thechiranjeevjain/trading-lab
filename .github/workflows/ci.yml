@@ -13,6 +13,8 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+      - name: Bootstrap the pinned Maven distribution
+        run: bash scripts/bootstrap-ci-maven.sh
       - run: ./scripts/verify.sh
       - run: ./mvnw -B -f reference/pom.xml clean verify
       - run: ./mvnw -B -f reference/maven-lab/pom.xml clean verify
@@ -40,6 +42,8 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+      - name: Bootstrap the pinned Maven distribution
+        run: bash scripts/bootstrap-ci-maven.sh
       - name: Package the tested JAR on the runner
         run: ./mvnw -B clean package
       - name: Build the runtime image from the runner's JAR
@@ -62,6 +66,8 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+      - name: Bootstrap the pinned Maven distribution
+        run: bash scripts/bootstrap-ci-maven.sh
       - name: Start the replay broker and etcd journal
         run: docker compose up -d --wait --wait-timeout 60 kafka etcd
       - name: Wait for topic metadata
@@ -98,6 +104,8 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+      - name: Bootstrap the pinned Maven distribution
+        run: bash scripts/bootstrap-ci-maven.sh
       - name: Start the lab's etcd authority
         run: docker compose up -d --wait --wait-timeout 60 etcd
       - name: Kill the primary and fence a live stale writer
