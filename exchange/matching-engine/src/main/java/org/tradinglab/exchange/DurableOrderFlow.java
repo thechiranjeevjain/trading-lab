@@ -67,6 +67,11 @@ public final class DurableOrderFlow implements AutoCloseable {
             PriceLevels.add(book, maker);
         }
 
+        List<Receipt> orderedReceipts() {
+            return receipts.values().stream().map(OrderJournal.Entry::receipt)
+                    .sorted(Comparator.comparingLong(Receipt::sequence)).toList();
+        }
+
         Balances balances() {
             var buyer = ReservationLedger.balance(ledger, BUYER);
             var seller = ReservationLedger.balance(ledger, SELLER);
@@ -81,7 +86,7 @@ public final class DurableOrderFlow implements AutoCloseable {
 
     static DurableOrderFlow open(OrderJournal log) throws IOException {
         try {
-            return new DurableOrderFlow(log, recover(log));
+            return new DurableOrderFlow(log, recover(log.read()));
         } catch (IOException | RuntimeException | Error failure) {
             try {
                 log.close();
@@ -92,7 +97,11 @@ public final class DurableOrderFlow implements AutoCloseable {
         }
     }
 
-    private static State recover(OrderJournal log) throws IOException {
+    static List<Receipt> replayedReceipts(List<OrderJournal.Entry> entries) throws IOException {
+        return recover(entries).orderedReceipts();
+    }
+
+    private static State recover(List<OrderJournal.Entry> entries) throws IOException {
         throw new UnsupportedOperationException("Day 41 recover committed commands and receipts");
     }
 
@@ -115,8 +124,7 @@ public final class DurableOrderFlow implements AutoCloseable {
     public Future<List<Receipt>> committedReceipts() {
         return owner.submit(ignored -> {
             requireHealthy();
-            return state.receipts.values().stream().map(OrderJournal.Entry::receipt)
-                    .sorted(Comparator.comparingLong(Receipt::sequence)).toList();
+            return state.orderedReceipts();
         });
     }
 

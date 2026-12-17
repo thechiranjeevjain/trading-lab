@@ -95,6 +95,30 @@ java -jar $jar consume 127.0.0.1:9092 tradinglab-orders-demo $inboxDir normal
 
 This lab uses a single local journal owner and a non-compacted topic retained from offset zero. Give each topic its own inbox directory and one consumer owner. Each run replays from the beginning and atomically persists applied events. A post-save crash can lose console output while preserving the durable effect. Broker checkpoints, multiple consumer instances, and replicated recovery are separate design concerns. [Kafka consumer positioning](https://kafka.apache.org/41/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
 
+### Day 41 etcd primary crash and Kafka replay
+
+Start both services for this track and enable the `etcd` Maven profile alongside `order-kafka`. The profile aligns Netty and SLF4J where the bridge packages the Kafka and etcd clients into one runnable JAR. The extra integration case needs the learner's [Day 41 failover flow](../../curriculum/day-41/README.md#primarystandby-with-etcd) and the [Day 26 inbox](#day-26-learner-commands).
+
+```powershell
+docker compose -p tradinglab-day41-replay -f infrastructure/docker/compose.yaml --profile etcd --profile kafka up -d --wait etcd kafka
+.\mvnw.cmd -B -f connectivity/messaging/maven-lab/pom.xml '-Porder-kafka,etcd' -pl kafka-bridge -am clean verify '-DorderKafkaBroker=127.0.0.1:9092' '-DorderKafkaEtcd=true' '-Dit.test=OrderKafkaReplayIT#replaysEtcdAfterPrimaryDeathIntoOneDay24Effect'
+```
+
+Use `./mvnw` in Bash and use `-f reference/maven-lab/pom.xml` after your attempt for the separate reference implementation. Supply `-Dday41Etcd=http://127.0.0.1:<port>` to use a different local etcd listener. For a manual trace after building with both profiles, use a fresh one-partition topic and an existing empty inbox directory. The namespace below is the one supplied to your Day 41 gateways.
+
+```powershell
+$jar = 'connectivity/messaging/maven-lab/kafka-bridge/target/order-kafka-bridge.jar'
+java -cp $jar org.tradinglab.mavenlab.kafka.EtcdOrderPublisher 127.0.0.1:9092 tradinglab-orders-demo http://127.0.0.1:2379 day41-demo day41-etcd
+java -jar $jar consume 127.0.0.1:9092 tradinglab-orders-demo $inboxDir normal
+java -cp $jar org.tradinglab.mavenlab.kafka.EtcdOrderPublisher 127.0.0.1:9092 tradinglab-orders-demo http://127.0.0.1:2379 day41-demo day41-etcd
+java -jar $jar consume 127.0.0.1:9092 tradinglab-orders-demo $inboxDir normal
+docker compose -p tradinglab-day41-replay -f infrastructure/docker/compose.yaml --profile etcd --profile kafka stop etcd kafka
+```
+
+The publisher reads a linearizable snapshot of the committed order prefix and reuses the gateway's replay validation. It reads alongside a running primary and does not claim a lease or write to etcd. Give each journal a stable source ID within its topic and keep it across runs. A healthy retry can publish the same prefix twice. Kafka's producer idempotence covers a producer session, and the inbox handles repeat sends across processes. [etcd KV guarantees](https://etcd.io/docs/v3.6/learning/api_guarantees/), [Kafka producer API](https://kafka.apache.org/41/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)
+
+The first consumer run logs one `CONSUME id=day41-etcd-7 units=5` and persists one row. After the second publish, restarting the consumer replays offsets 0 and 1 and reports `REPLAY nextOffset=2 duplicates=2 effects=1 units=5`. The inbox bytes remain identical and the replay invokes the Day 24 handler zero times. This is a bounded prefix export with consumer-side deduplication. An ongoing relay would need a durable export position and a retry policy for partially published batches.
+
 ## Spring AI and local Ollama
 
 Use the local Ollama HTTP API. Start with the deterministic `/triage`. If a local instance on 127.0.0.1:11434 already has `qwen2.5:0.5b`, opt into one synthetic comparison:

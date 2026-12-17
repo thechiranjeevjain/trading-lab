@@ -33,10 +33,7 @@ public final class OrderKafkaBridge {
                         + "consume <host:port> <topic> <inbox dir> <normal|crash-after-save>");
         String broker = args[1];
         String topic = args[2];
-        validateBroker(broker);
-        if (!topic.matches("tradinglab-orders-[a-z0-9-]{1,50}")) {
-            throw new IllegalArgumentException("use a dedicated tradinglab-orders-* topic");
-        }
+        validateDestination(broker, topic);
         Path directory = Path.of(args[3]).toAbsolutePath();
         switch (args[0]) {
             case "publish" -> publish(broker, topic, directory, args[4]);
@@ -50,15 +47,22 @@ public final class OrderKafkaBridge {
         }
     }
 
-    private static void validateBroker(String broker) {
+    static void validateDestination(String broker, String topic) {
+        if (!topic.matches("tradinglab-orders-[a-z0-9-]{1,50}")) {
+            throw new IllegalArgumentException("use a dedicated tradinglab-orders-* topic");
+        }
         if (!broker.matches("127\\.0\\.0\\.1:[1-9][0-9]{0,4}")
                 || Integer.parseInt(broker.substring(broker.indexOf(':') + 1)) > 65535) {
             throw new IllegalArgumentException("use a loopback lab broker");
         }
     }
 
-    private static void publish(String broker, String topic, Path directory, String source) throws Exception {
+    static void validateSource(String source) {
         if (!source.matches("[a-z0-9-]{1,19}")) throw new IllegalArgumentException("invalid stable source ID");
+    }
+
+    private static void publish(String broker, String topic, Path directory, String source) throws Exception {
+        validateSource(source);
         if (!Files.isRegularFile(directory.resolve(DurableOrderFlow.JOURNAL))) {
             throw new IllegalArgumentException("use a recovered Day 41 journal");
         }
@@ -66,6 +70,11 @@ public final class OrderKafkaBridge {
         try (var orderFlow = DurableOrderFlow.open(directory)) {
             receipts = orderFlow.committedReceipts().get(5, TimeUnit.SECONDS);
         }
+        publishReceipts(broker, topic, source, receipts);
+    }
+
+    static void publishReceipts(String broker, String topic, String source, List<DurableOrderFlow.Receipt> receipts)
+            throws Exception {
         try (var producer = new KafkaProducer<>(producerConfig(broker),
                 new StringSerializer(), new StringSerializer())) {
             if (producer.partitionsFor(topic).size() != 1) throw new IllegalArgumentException("use one partition");

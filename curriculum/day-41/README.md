@@ -4,7 +4,7 @@
 
 ## Objectives and prerequisite recap
 
-Bring the order book and reservations from Days 2–5, the bounded owner from Day 13, and the journal and retry contracts from Days 18 and 24.
+Bring the order book and reservations from Days 2–5, the bounded owner from Day 13, the journal and retry contracts from Days 18 and 24, and the durable Kafka inbox from Day 26.
 
 By the end, implement or demonstrate the contract below, reproduce its negative case, and defend the design using the stated constraints.
 
@@ -19,7 +19,7 @@ In this venue lab, one writer owns both the order book and the reservation ledge
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
 | H1 | 06:30–07:30 | Wire risk, matching and the durable receipt, then implement the etcd election | 00–10 reading · 10–20 invariants · 20–35 order flow · 35–50 lease and election · 50–55 capture · 55–60 break | Committed command and balances, plus the lease-to-epoch trace |
-| H2 | 20:45–21:45 | Fence stale writers, test crash and retry, then complete the take-home-style handoff | 00–10 fenced append · 10–25 kill, retry and stale-writer test · 25–50 reviewable handoff round or full-stack variant · 50–55 next action and commit · 55–60 break | Lost response, higher epoch, one fill and settlement, and a rejected stale append |
+| H2 | 20:45–21:45 | Fence stale writers, trace the etcd-to-Kafka crash replay, then complete the handoff | 00–10 fenced append · 10–15 wire the publisher · 15–25 run the crash and replay trace · 25–50 reviewable handoff round or full-stack variant · 50–55 next action and commit · 55–60 break | Higher epoch, fenced old writer, identical receipt, and one Day 24 effect across two Kafka offsets |
 
 ## Senior interview rounds
 
@@ -73,9 +73,19 @@ Complete the local order-flow tests first. In clustered mode, a standby waits wh
 1. In H1, read the [failover tests](../src/etcd-test/java/org/tradinglab/exchange/Day41FailoverExerciseTest.java) and implement `tryElect` in the [learner journal](../../resilience/replication/src/etcd/java/org/tradinglab/exchange/EtcdOrderJournal.java). Competing candidates must claim the same leader key only when absent and attach the winning key to their lease. Derive the fencing epoch from that key creation, then run just `competingClaimsCannotReplaceTheCurrentEpoch`.
 2. In H2, implement `append`. Put the existing order frame under the next sequence in the **same** etcd transaction that checks the leader's epoch and the unused sequence. An unsuccessful transaction must fence the writer. Run the [failover commands](../../docs/runbooks/STORAGE.md#primarystandby-failover-with-etcd).
 3. Capture `TAKEOVER` with the receipt and settled balances, then `FENCED` with the old and new epochs. Explain how the test rules out an unrelated sequence collision. Use these traces in the existing 25-minute handoff round.
-4. If the earlier order flow uses the full practical block, use the existing H2 evidence slot to trace the failover tests and explain where the lease check must happen. Finish only what fits and record the next step. The Kafka and bank variants use the same blocks as alternatives.
+4. If the earlier order flow uses the full practical block, use the existing H2 evidence slot to trace the failover tests and explain where the lease check must happen. Finish only what fits and record the next step. Use the file-based or bank variants in the same blocks if you are following one of those tracks.
 
 **Hint ladder.** Draw the lease key and the separate order keys. Ask what creation revision an old writer still holds after the key is recreated. Finally, show where a pause between a leadership read and an unconditional write would admit an old order.
+
+## Replay the etcd journal into the Day 24 consumer
+
+Use the H2 crash and replay block for this track after the Day 26 durable inbox and the Day 41 election and append checks pass. The suite creates its own synthetic order, topics and processes.
+
+1. Open the [learner publisher](../../connectivity/messaging/maven-lab/kafka-bridge/src/etcd/java/org/tradinglab/mavenlab/kafka/EtcdOrderPublisher.java) and implement `publishCommitted`. Use the supplied read-only journal API to replay one committed snapshot and the existing Kafka publisher to send the receipts in sequence. Keep one stable source ID for that journal across publisher restarts.
+2. Run [the combined acceptance test](../../docs/runbooks/INTEGRATIONS.md#day-41-etcd-primary-crash-and-kafka-replay). It kills the primary after commit and before its TCP reply, waits for the standby, and publishes the committed order before the client retries. The retry returns the original receipt. A separate publisher sends the same order again and a new consumer process replays both offsets.
+3. Record `ETCD_KAFKA_TAKEOVER`, the two `PUBLISHED` offsets for the same ID, the single Day 24 `CONSUME` line and the final `effects=1 units=5`. Use the trace to explain why losing the order acknowledgement and restarting the publisher are distinct cases.
+
+**Hint ladder.** Ask which data survives the missing acknowledgement. Identify the stable fields shared by both publisher invocations. Locate the durable operation in the Day 24 consumer path that makes a replay harmless.
 
 ## DSA and viva
 
@@ -87,7 +97,7 @@ H2 uses the reviewable handoff round. The DSA drill below is an optional substit
 
 1. What is in the committed frame, and when can the gateway answer? Follow-up: force throws after a partial append.
 2. Where can retries double trade? Follow-up: the same ID arrives with a different limit price.
-3. What did recovery prove? Follow-up: explain why the storage write must compare the epoch in its own transaction, then explain what the single etcd member leaves untested.
+3. What did recovery prove? Follow-up: explain why the storage write must compare the epoch in its own transaction, then explain which operation deduplicates an order published by two separate Kafka producers.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
 

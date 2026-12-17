@@ -41,7 +41,7 @@ public final class EtcdOrderJournal implements OrderJournal {
     private EtcdOrderJournal(Client client, String namespace, ByteSequence leader, long leaseId, long epoch) {
         kv = client.getKVClient();
         this.leader = leader;
-        records = "/" + namespace + "/orders/";
+        records = recordPrefix(namespace);
         this.epoch = epoch;
         keepAlive = client.getLeaseClient().keepAlive(leaseId, new StreamObserver<LeaseKeepAliveResponse>() {
             @Override public void onNext(LeaseKeepAliveResponse response) {}
@@ -64,8 +64,9 @@ public final class EtcdOrderJournal implements OrderJournal {
     }
 
     public static Primary elect(Client client, String namespace, String node) throws IOException, InterruptedException {
-        if (!namespace.matches("day41-[a-z0-9-]{1,60}") || !node.matches("[a-zA-Z0-9-]{1,40}")) {
-            throw new IllegalArgumentException("use a day41-* lab namespace and a simple node name");
+        validateNamespace(namespace);
+        if (!node.matches("[a-zA-Z0-9-]{1,40}")) {
+            throw new IllegalArgumentException("use a simple node name");
         }
         var kv = client.getKVClient();
         var leases = client.getLeaseClient();
@@ -93,12 +94,23 @@ public final class EtcdOrderJournal implements OrderJournal {
         throw new UnsupportedOperationException("Day 41 elect with an atomic lease-backed claim");
     }
 
+    /** Reads and replays a committed prefix without entering the election. */
+    public static List<DurableOrderFlow.Receipt> committedReceipts(Client client, String namespace)
+            throws IOException {
+        validateNamespace(namespace);
+        return DurableOrderFlow.replayedReceipts(readRecords(client.getKVClient(), recordPrefix(namespace)));
+    }
+
     @Override
     public List<Entry> read() throws IOException {
+        return readRecords(kv, records);
+    }
+
+    private static List<Entry> readRecords(KV kv, String records) throws IOException {
         var entries = new ArrayList<Entry>();
         for (var record : await(kv.get(bytes(records), RECORDS)).getKvs()) {
             var entry = OrderCommitLog.decode(ByteBuffer.wrap(record.getValue().getBytes()));
-            if (!record.getKey().equals(recordKey(entry.receipt().sequence()))) {
+            if (!record.getKey().equals(recordKey(records, entry.receipt().sequence()))) {
                 throw new IOException("etcd journal key disagrees with frame");
             }
             entries.add(entry);
@@ -111,7 +123,17 @@ public final class EtcdOrderJournal implements OrderJournal {
         throw new UnsupportedOperationException("Day 41 fence the append in the same etcd transaction");
     }
 
-    private ByteSequence recordKey(long sequence) {
+    private static void validateNamespace(String namespace) {
+        if (!namespace.matches("day41-[a-z0-9-]{1,60}")) {
+            throw new IllegalArgumentException("use a day41-* lab namespace");
+        }
+    }
+
+    private static String recordPrefix(String namespace) {
+        return "/" + namespace + "/orders/";
+    }
+
+    private static ByteSequence recordKey(String records, long sequence) {
         return bytes(records + String.format(Locale.ROOT, "%020d", sequence));
     }
 

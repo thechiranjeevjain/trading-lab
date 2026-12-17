@@ -313,7 +313,7 @@ Phases cover venue and bank (01–10), Java and latency (11–17), storage and i
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
 | H1 | 06:30–07:30 | Wire risk, matching and the durable receipt, then implement the etcd election | 00–10 reading · 10–20 invariants · 20–35 order flow · 35–50 lease and election · 50–55 capture · 55–60 break | Committed command and balances, plus the lease-to-epoch trace |
-| H2 | 20:45–21:45 | Fence stale writers, test crash and retry, then complete the take-home-style handoff | 00–10 fenced append · 10–25 kill, retry and stale-writer test · 25–50 reviewable handoff round or full-stack variant · 50–55 next action and commit · 55–60 break | Lost response, higher epoch, one fill and settlement, and a rejected stale append |
+| H2 | 20:45–21:45 | Fence stale writers, trace the etcd-to-Kafka crash replay, then complete the handoff | 00–10 fenced append · 10–15 wire the publisher · 15–25 run the crash and replay trace · 25–50 reviewable handoff round or full-stack variant · 50–55 next action and commit · 55–60 break | Higher epoch, fenced old writer, identical receipt, and one Day 24 effect across two Kafka offsets |
 
 ## [Day 42 — Tue 26 Jan 2027 — Timed system coding (2h)](day-42/README.md)
 

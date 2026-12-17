@@ -37,6 +37,8 @@ The optional [Day 41 failover lab](../runbooks/STORAGE.md#primarystandby-failove
 
 The durable append compares the expected epoch and absence of the next sequence in the same etcd transaction that writes the frame. The former primary may temporarily still have a socket, private book and ledger. Its failed transaction exposes no new receipt and the gateway exits after returning `FENCED`. As in local mode, an uncertain outcome stops service so a later owner can replay it. `STATE` is a diagnostic of that JVM's recovered book. Explain how clients would discover the new listener and recover ambiguous responses in a multi-host design. [etcd transactions and leases](https://etcd.io/docs/v3.6/learning/api/)
 
+The [clustered Kafka replay](../runbooks/INTEGRATIONS.md#day-41-etcd-primary-crash-and-kafka-replay) runs in a separate publisher JVM. A read-only etcd range query takes a snapshot of the committed prefix, and the exporter validates it with the order flow's replay rules before sending any record. The gateway keeps handling orders during export. Event identity follows the journal's stable source ID and original command ID across both leadership epochs and producer processes. The Day 26 inbox applies the event durably once before dispatching the Day 24 handler.
+
 ## Failure handling
 
 - Full queue rejects with an explicit backpressure result. An ambiguous timeout requires receipt lookup.
