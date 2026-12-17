@@ -4,7 +4,7 @@
 
 ## Objectives and prerequisite recap
 
-Use a stable committed-event identifier and one topic/partition for baseline.
+Bring the Day 24 producer and consumer boundary. Start with one Kafka topic, one partition, and a stable committed-event ID. Use the Day 24 wire fixture until your Day 41 gateway can produce a journal.
 
 By the end, implement or demonstrate the contract below, reproduce its negative case, and defend the design using the stated constraints.
 
@@ -19,9 +19,9 @@ At-least-once consumers replay records. Partition offsets describe position and 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
 | H1 | 07:30–08:30 | Run a single broker and prepare the disposable SQL lab | 00–10 reading and prerequisites · 10–37 broker/topic/event contract · 37–52 prepare SQL lab · 52–60 record availability and break | Topic/partition design, event envelope and local PostgreSQL availability |
-| H2 | 08:30–09:30 | Publish committed events, consume with dedup and offsets | 00–23 one-broker projection · 23–53 ordered-window DSA · 53–60 evidence and break | Four offsets, deduplicated position and DSA trace |
+| H2 | 08:30–09:30 | Implement the durable Kafka order inbox and exercise replay | 00–23 order inbox and dedup test · 23–53 ordered-window DSA · 53–60 evidence and break | One durable order effect, a rejected ID conflict, and a DSA trace |
 | H3 | 09:30–10:30 | PostgreSQL, transaction and messaging round | 00–05 open SQL lab · 05–55 SQL query/plan/dedup/crash round · 55–60 score and save evidence | Query and plans, duplicate transaction outcome, and commit/offset timeline |
-| H4 | 10:30–11:30 | Pause/restart the consumer, inspect retries and defend the outbox boundary | 00–05 reset · 05–27 pause/restart and observe lag · 27–45 projection tests and crash replay · 45–55 viva and commit · 55–60 break | Restart lag, projection result, and a reasoned at-least-once/outbox answer |
+| H4 | 10:30–11:30 | Crash and restart the Kafka consumer and defend the outbox boundary | 00–05 reset · 05–27 replay the Day 24 event on a broker · 27–45 crash, reopen and compare evidence · 45–55 viva and commit · 55–60 break | Broker offsets, duplicate count, durable effect and a reasoned outbox answer |
 
 ## Senior interview rounds
 
@@ -35,12 +35,18 @@ Start with [the lab notes](../../docs/runbooks/INTEGRATIONS.md). Spend five minu
 
 ## Assignment and acceptance
 
-1. Read [Day26ExerciseTest](../../curriculum/src/test/java/org/tradinglab/connectivity/Day26ExerciseTest.java) before editing [TradeProjection.java](../../connectivity/messaging/src/main/java/org/tradinglab/connectivity/TradeProjection.java) (`org.tradinglab.connectivity.TradeProjection`).
-2. **Contract.** Implement TradeProjection.apply, position and nextOffset. Verify duplicate IDs and offsets, reject gaps and conflicting payload, and advance offsets on valid duplicate business events.
-3. **Example.** Event e1 at offset 0 applies once. Event e1 at offset 1 updates offset only.
-4. **Hint ladder.** Define offset and publication ordering in a single transaction before adding PostgreSQL.
-5. **Common trap.** Committing the offset before applying the effect can lose it on crash.
-6. **Stretch.** Add a unique event key and read model update in the same database transaction.
+The [TradeProjection.java](../../connectivity/messaging/src/main/java/org/tradinglab/connectivity/TradeProjection.java) exercise is the in-memory alternative for these same blocks.
+
+1. Read [OrderInboxTest](../../connectivity/messaging/maven-lab/kafka-bridge/src/test/java/org/tradinglab/mavenlab/kafka/OrderInboxTest.java) before editing [OrderInbox.java](../../connectivity/messaging/maven-lab/kafka-bridge/src/main/java/org/tradinglab/mavenlab/kafka/OrderInbox.java). Implement `apply`. Use the named reactor profile in the [order replay lab](../../docs/runbooks/INTEGRATIONS.md#kafka-order-replay-lab).
+2. **Contract.** Atomically save each newly accepted event before exposing its effect. On restart, reconstruct the projection and dedup index from the saved entries. A duplicate with the identical ID and units leaves the stored effect unchanged. Reject a conflicting payload for an existing ID.
+3. **Example.** Kafka delivers `day41-7` for 5 units at offsets 0 and 1. A fresh read model shows one order and five units. If the process dies immediately after the first durable apply, replay from offset 0 sees two duplicates against the recovered read model.
+4. **Hint ladder.** Identify the stable business key. Decide when a newly applied event becomes observable. Then reason about an exception before the durable file replacement.
+5. **Common trap.** Using the Kafka offset as a business identity treats two sends of one order as two effects.
+6. **Stretch.** Use a durable cursor with the read model in one transaction. The SQL round in H3 exercises the corresponding transaction boundary.
+
+Run the learner inbox and broker checks in the [order replay lab](../../docs/runbooks/INTEGRATIONS.md#kafka-order-replay-lab). The Day 26 broker check uses a synthetic Day 24 event. On Day 41, turn on the second test to publish an actual committed gateway-engine receipt using the same wire contract.
+
+**In-memory alternative.** Read [Day26ExerciseTest](../../curriculum/src/test/java/org/tradinglab/connectivity/Day26ExerciseTest.java) and focus on offset gaps and duplicate IDs.
 
 ```bash
 ./mvnw -q -Pexercises -Dtest=Day26ExerciseTest test
@@ -50,7 +56,7 @@ Start with [the lab notes](../../docs/runbooks/INTEGRATIONS.md). Spend five minu
 .\mvnw.cmd -q -Pexercises -Dtest=Day26ExerciseTest test
 ```
 
-The exercise starts red. Read the assertion or exception, capture a failing case, and run it again after your implementation. Run the one-broker local recipe, use offsets and event IDs independently, then compare lag before and after restarting a consumer.
+Both learner exercises start red. Capture the failure for your chosen path and rerun after your implementation.
 
 ## DSA and viva
 

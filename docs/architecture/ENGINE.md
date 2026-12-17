@@ -23,11 +23,13 @@ sequenceDiagram
   W-->>D: Publish committed events
 ```
 
-This diagram describes the target including downstream publication. The bank RFQ and hedge demo uses balance-delta frames and verifies replay of its inventory projection.
+This diagram describes the running exchange design. The bank RFQ and hedge demo uses balance-delta frames and verifies replay of its inventory projection.
 
 The [Day 41 venue lab](../../curriculum/day-41/README.md) commits the command and its receipt together in a CRC32C frame. It starts from a fixed book and two seeded accounts and accepts full-fill buys against one maker. The owner mutates private book and ledger state, forces the frame, then publishes the receipt to the waiting gateway. A write failure disables the owner and requires recovery before another request can observe its state. Replay deterministically reconstructs the book, balances, and receipt map before the gateway listens. The failpoint test verifies recovery across child-process death using local storage. Power loss, directory-entry durability, and loss of the local disk require separate tests and guarantees.
 
 Keep transport message IDs, command IDs, trade IDs and domain sequence separate. At-least-once delivery plus a durable dedup transaction prevents duplicate business effects within its scope. Each hot partition owns its state. Cross-symbol risk needs a single reservation owner or a proven shared mechanism. A consumer may lag and use snapshots; it does not run on the matching thread.
+
+The [Kafka order replay lab](../runbooks/INTEGRATIONS.md#kafka-order-replay-lab) publishes the stopped Day 41 engine's recovered receipts outside the matching JVM. Each receipt becomes a Day 24 order event using its stable source and command ID. The consumer durably applies an event once, then calls the Day 24 handler for observation. Replaying the retained partition rebuilds the read model without applying an existing order twice.
 
 ## Failure handling
 

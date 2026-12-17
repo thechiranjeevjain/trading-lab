@@ -651,7 +651,7 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270110T083000
 DTEND;TZID=Asia/Kolkata:20270110T093000
 SUMMARY:TradingLab Day 26 H2 — Kafka and read model (4h)
-DESCRIPTION:Publish committed events\, consume with dedup and offsets
+DESCRIPTION:Implement the durable Kafka order inbox and exercise replay
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -669,8 +669,8 @@ DTSTAMP:20261216T000000Z
 DTSTART;TZID=Asia/Kolkata:20270110T103000
 DTEND;TZID=Asia/Kolkata:20270110T113000
 SUMMARY:TradingLab Day 26 H4 — Kafka and read model (4h)
-DESCRIPTION:Pause/restart the consumer\, inspect retries and defend the out
- box boundary
+DESCRIPTION:Crash and restart the Kafka consumer and defend the outbox
+  boundary
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

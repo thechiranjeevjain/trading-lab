@@ -52,6 +52,8 @@ Run the order-flow track from the repository root.
 
 The crash test creates its own directory and loopback listener. It waits for the post-commit marker, forcibly stops its child JVM before the reply, restarts the gateway, and retries. Capture the receipt, fill count, both balances, and whether the journal bytes changed. Record the actual failure if any check fails.
 
+During H2 evidence capture, reuse the [Day 26 Kafka lab](../../docs/runbooks/INTEGRATIONS.md#kafka-order-replay-lab) with `-DorderKafkaDay41=true` if you completed the durable inbox track. It republishes the Day 41 receipt twice and replays both offsets through the Day 24 consumer with one durable effect.
+
 **Bank FX variant for the same blocks.** Implement [Capstone.java](../../bank/execution-engine/src/main/java/org/tradinglab/application/Capstone.java) to demonstrate RFQ → booking → hedge → byte-identical restore. Run the `restoresHedgedNetInventoryFromAByteIdenticalJournal` method if this is your chosen track. Run both tracks together with the day suite after both implementations are ready.
 
 ```bash

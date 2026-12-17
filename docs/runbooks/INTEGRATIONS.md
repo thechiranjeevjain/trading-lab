@@ -64,6 +64,37 @@ docker compose -f infrastructure/docker/compose.yaml --profile kafka down
 
 Expected after the first publish in a clean topic: four records, two business duplicate records, zero net base units. A stop/restart preserves broker records on the named volume. In the optional `db` profile start only PostgreSQL and call `SELECT apply_inventory_event('e1','EUR/USD',10);` twice using `psql` in the container. The function returns true then false, projection remains 10. A changed body must conflict. [Apache Kafka Docker](https://kafka.apache.org/41/getting-started/docker/)
 
+## Kafka order replay lab
+
+The optional Maven module connects a [Day 41 committed receipt](../../curriculum/day-41/README.md) to the [Day 24 event consumer](../../connectivity/messaging/maven-lab/README.md). The publisher opens the stopped gateway's journal, takes committed receipts in sequence, and sends version 1 order events to one Kafka partition. It uses the supplied source ID plus the original command ID as the Kafka key. Keep that source ID stable for the life of the journal.
+
+### Day 26 learner commands
+
+From the repository root, start with the [inbox exercise](../../connectivity/messaging/maven-lab/kafka-bridge/src/main/java/org/tradinglab/mavenlab/kafka/OrderInbox.java) and [its test](../../connectivity/messaging/maven-lab/kafka-bridge/src/test/java/org/tradinglab/mavenlab/kafka/OrderInboxTest.java).
+
+```powershell
+.\mvnw.cmd -B -f connectivity/messaging/maven-lab/pom.xml -Porder-kafka -pl kafka-bridge -am test
+docker compose -f infrastructure/docker/compose.yaml --profile kafka up -d kafka
+.\mvnw.cmd -B -f connectivity/messaging/maven-lab/pom.xml -Porder-kafka -pl kafka-bridge -am verify '-DorderKafkaBroker=127.0.0.1:9092'
+```
+
+Use `./mvnw` in Bash. The integration test creates a fresh topic on the disposable loopback broker and sends the same Day 24 event twice. It stops the consumer process immediately after its first durable save, then replays both offsets. Record `nextOffset=2 duplicates=2 effects=1 units=5` on restart. A fresh inbox rebuilds the same bytes and shows one duplicate. The test can run on Day 26 with a wire fixture and your own inbox implementation.
+
+### Day 41 committed order test
+
+Add `'-DorderKafkaDay41=true'` to the learner `verify` command after completing both exercises. The additional test submits a synthetic order to the Day 41 engine, retries it, and publishes that journal in two separate processes. It checks both offsets, the same receipt ID in the Day 24 handler, the unchanged source journal, and the recovered destination bytes. After your attempt, run the same command with `-f reference/maven-lab/pom.xml` to use the separate solutions.
+
+For a manual trace, create a fresh one-partition topic named `tradinglab-orders-demo` with the Kafka CLI. Stop the gateway before opening its lab directory for publication. Use an existing empty directory as the inbox. Run the publisher twice with the same source ID, then run the consumer.
+
+```powershell
+$jar = 'connectivity/messaging/maven-lab/kafka-bridge/target/order-kafka-bridge.jar'
+java -jar $jar publish 127.0.0.1:9092 tradinglab-orders-demo $exchangeDir day41
+java -jar $jar publish 127.0.0.1:9092 tradinglab-orders-demo $exchangeDir day41
+java -jar $jar consume 127.0.0.1:9092 tradinglab-orders-demo $inboxDir normal
+```
+
+This lab uses a single local journal owner and a non-compacted topic retained from offset zero. Give each topic its own inbox directory and one consumer owner. Each run replays from the beginning and atomically persists applied events. A post-save crash can lose console output while preserving the durable effect. Broker checkpoints, multiple consumer instances, and replicated recovery are separate design concerns. [Kafka consumer positioning](https://kafka.apache.org/41/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
+
 ## Spring AI and local Ollama
 
 Use the local Ollama HTTP API. Start with the deterministic `/triage`. If a local instance on 127.0.0.1:11434 already has `qwen2.5:0.5b`, opt into one synthetic comparison:

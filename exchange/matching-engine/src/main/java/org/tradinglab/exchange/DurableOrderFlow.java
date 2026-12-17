@@ -8,6 +8,8 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Comparator;
+import java.util.List;
 import java.util.concurrent.Future;
 
 import static org.tradinglab.common.Market.quoteTickUnits;
@@ -96,6 +98,15 @@ public final class DurableOrderFlow implements AutoCloseable {
         return owner.submit(ignored -> {
             requireHealthy();
             return state.balances();
+        });
+    }
+
+    /** Snapshot of durable outcomes in commit order, including receipts the client may have missed. */
+    public Future<List<Receipt>> committedReceipts() {
+        return owner.submit(ignored -> {
+            requireHealthy();
+            return state.receipts.values().stream().map(OrderCommitLog.Entry::receipt)
+                    .sorted(Comparator.comparingLong(Receipt::sequence)).toList();
         });
     }
 

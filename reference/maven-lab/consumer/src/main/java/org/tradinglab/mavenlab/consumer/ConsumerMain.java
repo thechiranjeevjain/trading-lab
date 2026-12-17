@@ -24,9 +24,14 @@ public final class ConsumerMain {
                     throw new IllegalArgumentException("incomplete or oversized event");
                 }
                 var line = new String(bytes, 0, bytes.length - 1, StandardCharsets.US_ASCII);
-                var order = OrderAccepted.decode(line).order();
-                System.out.printf("CONSUME id=%s units=%d pid=%d%n", order.id(), order.units(), pid);
+                consume(OrderAccepted.decode(line));
             }
         }
+    }
+
+    public static void consume(OrderAccepted event) {
+        var order = event.order();
+        System.out.printf("CONSUME id=%s units=%d pid=%d%n", order.id(), order.units(),
+                ProcessHandle.current().pid());
     }
 }

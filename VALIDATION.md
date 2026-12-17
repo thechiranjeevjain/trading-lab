@@ -46,3 +46,7 @@ On 17 December 2026 IST, the Windows reference build and the Linux reference ima
 ## Day 24 Maven lab
 
 On 17 December 2026 IST, the [Maven lab](connectivity/messaging/maven-lab/README.md) reference reactor passed both packaged-JAR Failsafe tests on Windows and containerized Linux. The approval trace matched the order ID across the synchronous risk call, publisher thread, and a consumer in a different JVM. The rejection trace opened no connection to the async peer. The untouched learner reactor packaged both JARs and reached the expected missing-provider failures. In a disposable learner copy, the POM edits exposed the runtime TODO, and incremental verification passed both tests after the method was implemented. The course checker validated all 114 scheduled blocks.
+
+## Kafka order replay
+
+On 17 December 2026 IST, the [Kafka bridge](docs/runbooks/INTEGRATIONS.md#kafka-order-replay-lab) passed the inbox unit test and both process integration tests on a disposable, single Kafka 4.1.2 broker. The clean reference reactor also passed all 72 core tests and both Day 24 process tests. Separate publisher invocations sent one real Day 41 receipt at offsets 0 and 1 and left the source journal bytes unchanged. After a consumer exit immediately following the durable write, replay reported two duplicate records, one effect and five units. Rebuilding an empty inbox produced identical bytes and one Day 24 consumption trace. The untouched learner build reached the intended inbox TODO.
