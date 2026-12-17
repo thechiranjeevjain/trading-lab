@@ -25,13 +25,18 @@ public final class DurableOrderGateway {
         if (args.length < 1 || args.length > 2 || (args.length == 2 && !HOLD_AFTER_COMMIT.equals(args[1]))) {
             throw new IllegalArgumentException("usage: DurableOrderGateway <lab directory> [--hold-after-commit]");
         }
-        try (var flow = DurableOrderFlow.open(Path.of(args[0]));
-             var listener = new ServerSocket(0, 16, InetAddress.getByName("127.0.0.1"))) {
+        try (var flow = DurableOrderFlow.open(Path.of(args[0]))) {
+            run(flow, args.length == 2);
+        }
+    }
+
+    static void run(DurableOrderFlow flow, boolean hold) throws IOException, InterruptedException {
+        try (var listener = new ServerSocket(0, 16, InetAddress.getByName("127.0.0.1"))) {
             System.out.println("READY " + listener.getLocalPort());
             while (true) {
                 var client = listener.accept();
                 try (client) {
-                    serve(flow, client, args.length == 2);
+                    if (!serve(flow, client, hold)) return;
                 } catch (SocketTimeoutException | SocketException disconnected) {
                     // Each new connection gets its own request and response.
                 }
@@ -39,7 +44,7 @@ public final class DurableOrderGateway {
         }
     }
 
-    private static void serve(DurableOrderFlow flow, Socket client, boolean hold)
+    private static boolean serve(DurableOrderFlow flow, Socket client, boolean hold)
             throws IOException, InterruptedException {
         client.setSoTimeout(5_000);
         String reply;
@@ -67,12 +72,14 @@ public final class DurableOrderGateway {
         } catch (IllegalArgumentException | ArithmeticException invalid) {
             reply = "REJECT invalid command";
         } catch (ExecutionException failure) {
-            if (!(failure.getCause() instanceof IllegalArgumentException rejected)) {
-                throw new IOException("order owner stopped; restart and replay", failure.getCause());
+            switch (failure.getCause()) {
+                case DurableOrderFlow.Fenced fenced -> reply = "FENCED";
+                case IllegalArgumentException rejected -> reply = "REJECT " + rejected.getMessage();
+                default -> throw new IOException("order owner stopped; restart and replay", failure.getCause());
             }
-            reply = "REJECT " + rejected.getMessage();
         }
         client.getOutputStream().write((reply + "\n").getBytes(StandardCharsets.US_ASCII));
+        return !"FENCED".equals(reply);
     }
 
     private static String readCommand(InputStream input) throws IOException {

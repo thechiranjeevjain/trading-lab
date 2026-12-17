@@ -18,8 +18,8 @@ In this venue lab, one writer owns both the order book and the reservation ledge
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 06:30–07:30 | Wire the order gateway through risk, matching, and the durable receipt | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Command ID, fill price, buyer and seller balances, and committed sequence |
-| H2 | 20:45–21:45 | Prove crash and retry, then complete the take-home-style handoff | 00–10 crash and replay · 10–25 retry, verify balances and capture evidence · 25–50 reviewable handoff round or full-stack variant · 50–55 next action and commit · 55–60 break | Lost response, identical receipt, one fill and settlement, and reproducible handoff |
+| H1 | 06:30–07:30 | Wire risk, matching and the durable receipt, then implement the etcd election | 00–10 reading · 10–20 invariants · 20–35 order flow · 35–50 lease and election · 50–55 capture · 55–60 break | Committed command and balances, plus the lease-to-epoch trace |
+| H2 | 20:45–21:45 | Fence stale writers, test crash and retry, then complete the take-home-style handoff | 00–10 fenced append · 10–25 kill, retry and stale-writer test · 25–50 reviewable handoff round or full-stack variant · 50–55 next action and commit · 55–60 break | Lost response, higher epoch, one fill and settlement, and a rejected stale append |
 
 ## Senior interview rounds
 
@@ -52,7 +52,7 @@ Run the order-flow track from the repository root.
 
 The crash test creates its own directory and loopback listener. It waits for the post-commit marker, forcibly stops its child JVM before the reply, restarts the gateway, and retries. Capture the receipt, fill count, both balances, and whether the journal bytes changed. Record the actual failure if any check fails.
 
-During H2 evidence capture, reuse the [Day 26 Kafka lab](../../docs/runbooks/INTEGRATIONS.md#kafka-order-replay-lab) with `-DorderKafkaDay41=true` if you completed the durable inbox track. It republishes the Day 41 receipt twice and replays both offsets through the Day 24 consumer with one durable effect.
+As an alternative H2 evidence track, reuse the [Day 26 Kafka lab](../../docs/runbooks/INTEGRATIONS.md#kafka-order-replay-lab) with `-DorderKafkaDay41=true` if you completed the durable inbox track. It republishes the Day 41 receipt twice and replays both offsets through the Day 24 consumer with one durable effect.
 
 **Bank FX variant for the same blocks.** Implement [Capstone.java](../../bank/execution-engine/src/main/java/org/tradinglab/application/Capstone.java) to demonstrate RFQ → booking → hedge → byte-identical restore. Run the `restoresHedgedNetInventoryFromAByteIdenticalJournal` method if this is your chosen track. Run both tracks together with the day suite after both implementations are ready.
 
@@ -66,6 +66,17 @@ During H2 evidence capture, reuse the [Day 26 Kafka lab](../../docs/runbooks/INT
 
 The learner suite starts red. Use the focused command for your chosen track while you implement it.
 
+## Primary/standby with etcd
+
+Complete the local order-flow tests first. In clustered mode, a standby waits while the primary renews a five-second lease. If that primary dies, the standby wins a fresh epoch and replays the same committed commands before it opens its TCP port. A separate test revokes the lease of a **live** primary and sends a new order to its old port after takeover. The old process must return `FENCED` while the next sequence is still free.
+
+1. In H1, read the [failover tests](../src/etcd-test/java/org/tradinglab/exchange/Day41FailoverExerciseTest.java) and implement `tryElect` in the [learner journal](../../resilience/replication/src/etcd/java/org/tradinglab/exchange/EtcdOrderJournal.java). Competing candidates must claim the same leader key only when absent and attach the winning key to their lease. Derive the fencing epoch from that key creation, then run just `competingClaimsCannotReplaceTheCurrentEpoch`.
+2. In H2, implement `append`. Put the existing order frame under the next sequence in the **same** etcd transaction that checks the leader's epoch and the unused sequence. An unsuccessful transaction must fence the writer. Run the [failover commands](../../docs/runbooks/STORAGE.md#primarystandby-failover-with-etcd).
+3. Capture `TAKEOVER` with the receipt and settled balances, then `FENCED` with the old and new epochs. Explain how the test rules out an unrelated sequence collision. Use these traces in the existing 25-minute handoff round.
+4. If the earlier order flow uses the full practical block, use the existing H2 evidence slot to trace the failover tests and explain where the lease check must happen. Finish only what fits and record the next step. The Kafka and bank variants use the same blocks as alternatives.
+
+**Hint ladder.** Draw the lease key and the separate order keys. Ask what creation revision an old writer still holds after the key is recreated. Finally, show where a pause between a leadership read and an unconditional write would admit an old order.
+
 ## DSA and viva
 
 H2 uses the reviewable handoff round. The DSA drill below is an optional substitution in a review slot.
@@ -76,7 +87,7 @@ H2 uses the reviewable handoff round. The DSA drill below is an optional substit
 
 1. What is in the committed frame, and when can the gateway answer? Follow-up: force throws after a partial append.
 2. Where can retries double trade? Follow-up: the same ID arrives with a different limit price.
-3. What did recovery prove? Follow-up: distinguish child-process termination from loss of storage.
+3. What did recovery prove? Follow-up: explain why the storage write must compare the epoch in its own transaction, then explain what the single etcd member leaves untested.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
 

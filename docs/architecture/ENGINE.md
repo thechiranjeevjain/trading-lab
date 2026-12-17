@@ -31,6 +31,12 @@ Keep transport message IDs, command IDs, trade IDs and domain sequence separate.
 
 The [Kafka order replay lab](../runbooks/INTEGRATIONS.md#kafka-order-replay-lab) publishes the stopped Day 41 engine's recovered receipts outside the matching JVM. Each receipt becomes a Day 24 order event using its stable source and command ID. The consumer durably applies an event once, then calls the Day 24 handler for observation. Replaying the retained partition rebuilds the read model without applying an existing order twice.
 
+### Leased primary and fenced standby promotion
+
+The optional [Day 41 failover lab](../runbooks/STORAGE.md#primarystandby-failover-with-etcd) uses two exchange gateway JVMs and one authoritative etcd journal. A candidate claims a lease-backed leader key only when absent and takes its creation revision as the epoch. The standby claims a newer epoch after the key expires or is revoked, replays the ordered commit records into a fresh book and ledger, then listens for client retries. The commit record keys are independent of the leader's lease.
+
+The durable append compares the expected epoch and absence of the next sequence in the same etcd transaction that writes the frame. The former primary may temporarily still have a socket, private book and ledger. Its failed transaction exposes no new receipt and the gateway exits after returning `FENCED`. As in local mode, an uncertain outcome stops service so a later owner can replay it. `STATE` is a diagnostic of that JVM's recovered book. Explain how clients would discover the new listener and recover ambiguous responses in a multi-host design. [etcd transactions and leases](https://etcd.io/docs/v3.6/learning/api/)
+
 ## Failure handling
 
 - Full queue rejects with an explicit backpressure result. An ambiguous timeout requires receipt lookup.

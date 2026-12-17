@@ -14,12 +14,10 @@ import java.util.List;
 import java.util.zip.CRC32C;
 
 // One frame holds the input and the corresponding durable receipt.
-final class OrderCommitLog implements AutoCloseable {
+final class OrderCommitLog implements OrderJournal {
     private static final int VERSION = 0x4f524431; // ORD1
     private static final int FRAME = 2 * Integer.BYTES + 5 * Long.BYTES;
     private final FileChannel channel;
-
-    record Entry(Command command, Receipt receipt) {}
 
     private OrderCommitLog(FileChannel channel) {
         this.channel = channel;
@@ -49,7 +47,8 @@ final class OrderCommitLog implements AutoCloseable {
         }
     }
 
-    List<Entry> read() throws IOException {
+    @Override
+    public List<Entry> read() throws IOException {
         var entries = new ArrayList<Entry>();
         var frame = ByteBuffer.allocate(FRAME);
         channel.position(0);
@@ -69,8 +68,8 @@ final class OrderCommitLog implements AutoCloseable {
         }
     }
 
-    private static Entry decode(ByteBuffer frame) throws IOException {
-        if (frame.getInt(0) != VERSION || frame.getInt(FRAME - Integer.BYTES) != checksum(frame)) {
+    static Entry decode(ByteBuffer frame) throws IOException {
+        if (frame.remaining() != FRAME || frame.getInt(0) != VERSION || frame.getInt(FRAME - Integer.BYTES) != checksum(frame)) {
             throw new IOException("invalid order journal frame");
         }
         frame.getInt();
@@ -83,13 +82,18 @@ final class OrderCommitLog implements AutoCloseable {
         }
     }
 
-    void append(Entry entry) throws IOException {
+    static ByteBuffer encode(Entry entry) {
         var command = entry.command();
         var receipt = entry.receipt();
         var frame = ByteBuffer.allocate(FRAME);
         frame.putInt(VERSION).putLong(receipt.sequence()).putLong(command.id())
                 .putLong(command.limitTicks()).putLong(command.units()).putLong(receipt.fillTicks());
-        frame.putInt(checksum(frame)).flip();
+        return frame.putInt(checksum(frame)).flip();
+    }
+
+    @Override
+    public void append(Entry entry) throws IOException {
+        var frame = encode(entry);
         while (frame.hasRemaining()) {
             if (channel.write(frame) <= 0) throw new IOException("no progress writing the order journal");
         }

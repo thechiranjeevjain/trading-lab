@@ -49,6 +49,28 @@ services:
     volumes:
       - kafka-data:/var/lib/kafka/data
     mem_limit: 1024m
+  etcd:
+    profiles: [etcd]
+    image: gcr.io/etcd-development/etcd:v3.6.11@sha256:fbab3d2954652f592b2653cc1b9decdbe2a633de9320735e9f364b185b6b309a
+    command:
+      - /usr/local/bin/etcd
+      - --name=day41
+      - --data-dir=/var/lib/etcd/lab
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://127.0.0.1:2379
+      - --listen-peer-urls=http://127.0.0.1:2380
+      - --initial-advertise-peer-urls=http://127.0.0.1:2380
+      - --initial-cluster=day41=http://127.0.0.1:2380
+    ports:
+      - "127.0.0.1:2379:2379"
+    volumes:
+      - etcd-data:/var/lib/etcd/lab
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/etcdctl", "endpoint", "health"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    mem_limit: 256m
   db:
     profiles: [db]
     image: postgres:17.6-alpine@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94
@@ -100,4 +122,5 @@ volumes:
   boot-state:
   capstone-data:
   kafka-data:
+  etcd-data:
   postgres-data:

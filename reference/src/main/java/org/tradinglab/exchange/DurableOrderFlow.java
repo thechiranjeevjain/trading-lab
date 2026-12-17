@@ -37,12 +37,19 @@ public final class DurableOrderFlow implements AutoCloseable {
     public record Balances(long sequence, long fills, long buyerCash, long buyerUnits,
                            long sellerCash, long sellerUnits) {}
 
+    /** The authoritative journal rejected this writer's leadership epoch. */
+    public static final class Fenced extends IllegalStateException {
+        Fenced() {
+            super("journal rejected the writer epoch or sequence");
+        }
+    }
+
     private final SingleWriter.Engine owner = new SingleWriter.Engine(16);
-    private final OrderCommitLog log;
+    private final OrderJournal log;
     private final State state;
     private boolean failed;
 
-    private DurableOrderFlow(OrderCommitLog log, State state) {
+    private DurableOrderFlow(OrderJournal log, State state) {
         this.log = log;
         this.state = state;
     }
@@ -50,7 +57,7 @@ public final class DurableOrderFlow implements AutoCloseable {
     private static final class State {
         final PriceLevels.Book book = new PriceLevels.Book();
         final ReservationLedger.Ledger ledger = new ReservationLedger.Ledger();
-        final Map<Long, OrderCommitLog.Entry> receipts = new HashMap<>();
+        final Map<Long, OrderJournal.Entry> receipts = new HashMap<>();
 
         State() {
             var maker = new Order(MAKER, SYMBOL, Side.SELL, ASK, MAKER_UNITS);
@@ -93,7 +100,10 @@ public final class DurableOrderFlow implements AutoCloseable {
     }
 
     public static DurableOrderFlow open(Path directory) throws IOException {
-        var log = OrderCommitLog.open(directory.resolve(JOURNAL));
+        return open(OrderCommitLog.open(directory.resolve(JOURNAL)));
+    }
+
+    static DurableOrderFlow open(OrderJournal log) throws IOException {
         try {
             return new DurableOrderFlow(log, recover(log));
         } catch (IOException | RuntimeException | Error failure) {
@@ -106,7 +116,7 @@ public final class DurableOrderFlow implements AutoCloseable {
         }
     }
 
-    private static State recover(OrderCommitLog log) throws IOException {
+    private static State recover(OrderJournal log) throws IOException {
         var state = new State();
         for (var entry : log.read()) {
             var command = entry.command();
@@ -141,7 +151,7 @@ public final class DurableOrderFlow implements AutoCloseable {
         var order = state.reserve(command);
         try {
             var receipt = state.matchAndSettle(order, sequence, command.id());
-            var entry = new OrderCommitLog.Entry(command, receipt);
+            var entry = new OrderJournal.Entry(command, receipt);
             log.append(entry);
             state.receipts.put(command.id(), entry);
             return receipt;
@@ -165,7 +175,7 @@ public final class DurableOrderFlow implements AutoCloseable {
     public Future<List<Receipt>> committedReceipts() {
         return owner.submit(ignored -> {
             requireHealthy();
-            return state.receipts.values().stream().map(OrderCommitLog.Entry::receipt)
+            return state.receipts.values().stream().map(OrderJournal.Entry::receipt)
                     .sorted(Comparator.comparingLong(Receipt::sequence)).toList();
         });
     }

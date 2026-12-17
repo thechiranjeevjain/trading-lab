@@ -32,6 +32,30 @@ After your attempt, run the corresponding reference scenarios.
 
 The test workspace, journal, and child processes belong to the test harness. The recovery guarantee here is for a process restart with its local journal still available.
 
+## Primary/standby failover with etcd
+
+Start a disposable single-member etcd on loopback from the repository root. Use the same Compose project name for start and stop.
+
+```bash
+docker compose -p tradinglab-day41 -f infrastructure/docker/compose.yaml --profile etcd up -d --wait etcd
+./mvnw -B -Pexercises,etcd -Dtest=Day41FailoverExerciseTest test
+docker compose -p tradinglab-day41 -f infrastructure/docker/compose.yaml --profile etcd stop etcd
+```
+
+```powershell
+docker compose -p tradinglab-day41 -f infrastructure/docker/compose.yaml --profile etcd up -d --wait etcd
+.\mvnw.cmd -B '-Pexercises,etcd' '-Dtest=Day41FailoverExerciseTest' test
+docker compose -p tradinglab-day41 -f infrastructure/docker/compose.yaml --profile etcd stop etcd
+```
+
+During H1, narrow the Maven test selector to `-Dtest=Day41FailoverExerciseTest#competingClaimsCannotReplaceTheCurrentEpoch` to test election by itself. Run the full class in H2 once the local order flow and fenced append are ready.
+
+The learner command starts red until the [Day 41 order flow and fencing methods](../../curriculum/day-41/README.md#primarystandby-with-etcd) are complete. After the attempt, add `-f reference/pom.xml` to the Maven command to run with the separate solution. A healthy native etcd instance on a different local port can also be used with `-Dday41Etcd=http://127.0.0.1:<port>`.
+
+The harness starts separate primary and standby JVMs, owns the child processes and uses a fresh `day41-*` key prefix per test. It kills one primary after etcd commits and before TCP acknowledgment, waits for lease expiry, and retries on the promoted standby. The expected receipt is `RECEIPT 1 7 110004 5` and the expected state is `STATE 1 1 1449980 5 550020 15`. The second test revokes the live writer's lease, waits for promotion, then delivers order 8 to the former primary's TCP port while sequence 2 is still unused. It expects `FENCED`, unchanged committed records and balances, and then order 9 committed at sequence 2 by the new primary.
+
+The clustered mode keeps the existing order frames under etcd keys and uses only that journal for recovery. The local WAL and Kafka export exercise still use the file-backed mode. The five-second lease is a lab setting. Takeover latency also includes detection, election and replay. One etcd member demonstrates gateway-process failover. To study storage quorum loss, use a multi-member etcd environment and add partition and recovery tests. Each clustered commit incurs an etcd round trip on the order owner's critical path. [etcd API guarantees](https://etcd.io/docs/v3.6/learning/api_guarantees/)
+
 ## Disposable failure cases
 
 Use the printed path as `run` in Bash. The script writes a uniquely suffixed copy beside the fixture and refuses an existing copy. Record byte comparison and replay result.

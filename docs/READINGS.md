@@ -166,6 +166,8 @@ Read transport and tool configuration differences. [Spring AI MCP starter](https
 
 Check what the demo's force and file compare actually verify. [FileChannel API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/FileChannel.html)
 
+For the failover track, read the key creation revision, lease expiry and transaction compare guarantees. [etcd API](https://etcd.io/docs/v3.6/learning/api/)
+
 ## Day 42
 
 Review after the timed attempt. Check interrupt and positional I/O APIs. [Java 21 API](https://docs.oracle.com/en/java/javase/21/docs/api/)
