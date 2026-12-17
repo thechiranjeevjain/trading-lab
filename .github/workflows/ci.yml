@@ -82,7 +82,7 @@ jobs:
           exit 1
       - name: Verify fixture, file journal and etcd crash replay
         run: |
-          ./mvnw -B -f reference/maven-lab/pom.xml -Porder-kafka,etcd -pl kafka-bridge -am verify \
+          ./mvnw -B -s .github/maven-central-mirror.xml -f reference/maven-lab/pom.xml -Porder-kafka,etcd -pl kafka-bridge -am verify \
             -DorderKafkaBroker=127.0.0.1:9092 -DorderKafkaDay41=true -DorderKafkaEtcd=true
       - name: Show service logs after failure
         if: failure()
