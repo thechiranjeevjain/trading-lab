@@ -7,7 +7,7 @@ The 45-day plan assigns one exercise to each existing block. The local fixture s
 | [Day 17 H1 and H2](../../curriculum/day-17/README.md) | Direct ITCH field reads and the comparison with the copying baseline | Matched JMH JSON and one interpretation of p99 and allocations |
 | [Day 25 H3](../../curriculum/day-25/README.md) | OUCH entry and full cancel through a loopback gateway | Accept, retry, changed body, cancel and reservation balance |
 | [Day 27 H1](../../curriculum/day-27/README.md) | Bounded Aeron IPC offer policy | Backpressure, receiver drain and contiguous IDs |
-| [Day 28 H1 and first 10 minutes of H2](../../curriculum/day-28/README.md) | Ordered ITCH apply, gap detection and snapshot installation | Sequence, stale flag and resting size on both recovery paths |
+| [Day 28 H1 and first 10 minutes of H2](../../curriculum/day-28/README.md) | ITCH recovery and an Aeron IPC bridge to OUCH order entry | Sequence recovery, one unpublished reply and one reservation after retry |
 
 ## ITCH feed recovery
 
@@ -44,6 +44,42 @@ A publication offers bytes and a subscription polls fragments. The exercise runs
 
 Use a finite attempt budget and retry only `NOT_CONNECTED`, `BACK_PRESSURED` and `ADMIN_ACTION`. Check interruption before each offer. The supplied test verifies receipt order after backpressure. Think through the difference between retrying a rejected offer and resending after a successful offer with an unknown consumer outcome. The latter needs a separate acknowledgement and deduplication protocol when the application requires that guarantee.
 
+## Aeron feed to order flow
+
+The local harness runs two Aeron clients and one embedded driver in the test JVM. The source publishes both fixture types on request stream 51 so one poll loop establishes the order in which the book and order gate see them. Status replies travel on stream 52. The fixture turns market-data freshness into an admission input for OUCH. The order reservation and the ITCH book have independent state. Both are in memory.
+
+| Direction | Synthetic application frame in one Aeron fragment |
+| --- | --- |
+| ITCH request | Byte `F`, 8-byte wire correlation, 8-byte feed sequence, ITCH payload |
+| OUCH request | Byte `O`, 8-byte wire correlation, OUCH Enter or full Cancel payload |
+| Reply | 8-byte wire correlation followed by the ASCII outcome |
+
+All integers in the envelope use big-endian byte order. The request correlation matches one reply, the ITCH sequence tracks the applied feed prefix, and the OUCH UserRefNum identifies business intent across requests. A reconnected subscriber can see earlier replies still in the publication log. The fixture client waits for the correlation it sent.
+
+```mermaid
+sequenceDiagram
+    participant C as Synthetic client
+    participant A as Aeron IPC
+    participant V as ITCH book and OUCH gate
+    C->>A: ITCH 1 and 3
+    A->>V: Apply 1, detect gap at 3
+    C->>A: Enter ref 7
+    A->>V: New order while stale
+    V-->>C: BOOK_UNAVAILABLE via reply stream
+    C->>A: Replay ITCH 2 then 3
+    A->>V: Apply through 3
+    Note over C,A: Close and detach the reply subscription
+    C->>A: Enter ref 7 again
+    A->>V: Reserve 400 once
+    Note over A,V: Reply publication has no subscriber
+    Note over C,A: Reconnect the reply subscription
+    C->>A: Retry ref 7 with a new wire correlation
+    A->>V: Resolve prior OUCH receipt
+    V-->>C: ACCEPTED via reply stream
+```
+
+Before the first feed event and during a gap, a new Enter gets the transient `BOOK_UNAVAILABLE` result. It leaves the business reference reusable. Replay restores the book before the first acceptance. When the reply subscriber has detached, the venue still accepts the request and counts the failed reply publication. On reconnect, a second gap makes the book stale again. A known Enter can still return its original receipt, a changed body returns `CONFLICT`, and a full cancel can release the risk while the feed is stale. The test proves one reservation across the retry in this running process. The earlier Day 41 labs cover recovery across process death.
+
 ## Run the learner tests
 
 From the TradingLab root with JDK 21. Each targeted exercise starts with an intentional TODO. Implement and rerun one command at a time.
@@ -53,6 +89,7 @@ From the TradingLab root with JDK 21. Each targeted exercise starts with an inte
 .\mvnw.cmd -q -Pexercises -Dtest=OuchOrderEntryExerciseTest test
 .\mvnw.cmd -q '-Paeron-ipc,exercises' -Dtest=AeronIpcExerciseTest test
 .\mvnw.cmd -q -Pexercises -Dtest=ItchRecoveryExerciseTest test
+.\mvnw.cmd -q '-Paeron-ipc,exercises' -Dtest=AeronVenueFlowExerciseTest test
 ```
 
 For Bash, replace `.\mvnw.cmd` with `./mvnw`. First-time Aeron and benchmark builds may download their Maven dependencies. The lab traffic stays on the local machine.
@@ -73,10 +110,10 @@ java -jar $jar 'ItchDecodeBenchmark' -bm thrpt -tu s -t 1 -wi 2 -i 3 -w 1s -r 1s
 
 Save the first JSON outside `target` before rebuilding with `clean`. In Bash, use `jar=target/trading-lab-1.0.0-SNAPSHOT-itch-bench.jar` and `java -jar "$jar" …`. From sample mode, extract p50 and p99 in ns/op. From throughput mode, extract ops/s and `gc.alloc.rate.norm` in B/op. Compare methods from the same run so settings and machine conditions are as close as possible. Record the OS, JDK, forks and any workload or CPU power changes. Scheduling jitter and consumer queues can dominate different workloads. This fixture measures decode in one thread with warm data on your machine. [OpenJDK JMH](https://github.com/openjdk/jmh)
 
-After your attempt, the separate [reference project](../../reference/pom.xml) can run all four labs together.
+After your attempt, the separate [reference project](../../reference/pom.xml) can run the individual lab tests and the integrated flow together.
 
 ```powershell
-.\mvnw.cmd -q -f reference/pom.xml '-Paeron-ipc,exercises' '-Dtest=ItchDecodeExerciseTest,OuchOrderEntryExerciseTest,AeronIpcExerciseTest,ItchRecoveryExerciseTest' test
+.\mvnw.cmd -q -f reference/pom.xml '-Paeron-ipc,exercises' '-Dtest=ItchDecodeExerciseTest,OuchOrderEntryExerciseTest,AeronIpcExerciseTest,ItchRecoveryExerciseTest,AeronVenueFlowExerciseTest' test
 ```
 
-Keep the actual command, a failing observation, the change you made and a passed assertion or matched measurements in your private study evidence. [Local validation results](../../VALIDATION.md#itch-ouch-aeron-and-decoder-benchmark)
+Keep the actual command, a failing observation, the change you made and a passed assertion or matched measurements in your private study evidence. [Local validation results](../../VALIDATION.md#day-28-aeron-feed-and-order-retry)

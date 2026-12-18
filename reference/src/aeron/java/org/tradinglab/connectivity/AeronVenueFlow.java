@@ -1,0 +1,90 @@
+package org.tradinglab.connectivity;
+
+import io.aeron.Publication;
+import io.aeron.logbuffer.FragmentHandler;
+import io.aeron.logbuffer.Header;
+import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
+import java.util.Objects;
+import org.agrona.DirectBuffer;
+import org.agrona.concurrent.UnsafeBuffer;
+
+/** Single-writer adapter for the Day 28 synthetic Aeron request and reply streams. */
+public final class AeronVenueFlow implements FragmentHandler {
+    private static final int REQUEST_HEADER = Byte.BYTES + Long.BYTES;
+    private static final int REPLY_ATTEMPTS = 8;
+
+    private final ItchRecovery feed;
+    private final OuchOrderEntry orders;
+    private final Publication replies;
+    private long unpublishedReplies;
+
+    public AeronVenueFlow(ItchRecovery feed, OuchOrderEntry orders, Publication replies) {
+        this.feed = Objects.requireNonNull(feed);
+        this.orders = Objects.requireNonNull(orders);
+        this.replies = Objects.requireNonNull(replies);
+    }
+
+    @Override
+    public void onFragment(DirectBuffer buffer, int offset, int length, Header header) {
+        if (length < REQUEST_HEADER) {
+            return;
+        }
+        long correlation = buffer.getLong(offset + Byte.BYTES, ByteOrder.BIG_ENDIAN);
+        int bodyOffset = offset + REQUEST_HEADER;
+        int bodyLength = length - REQUEST_HEADER;
+        String status = switch (buffer.getByte(offset)) {
+            case 'F' -> feedStatus(buffer, bodyOffset, bodyLength);
+            case 'O' -> bodyLength <= 47 ? orderStatus(copy(buffer, bodyOffset, bodyLength)).name() : "MALFORMED";
+            default -> "MALFORMED";
+        };
+        reply(correlation, status);
+    }
+
+    public long unpublishedReplies() {
+        return unpublishedReplies;
+    }
+
+    private String feedStatus(DirectBuffer buffer, int offset, int length) {
+        if (length < Long.BYTES) {
+            return "MALFORMED";
+        }
+        long sequence = buffer.getLong(offset, ByteOrder.BIG_ENDIAN);
+        if (sequence < 1) {
+            return "MALFORMED";
+        }
+        int size = length - Long.BYTES;
+        // Preserve the sequence on an oversized payload so recovery can mark the feed stale.
+        byte[] message = size <= ItchAddFields.LENGTH ? copy(buffer, offset + Long.BYTES, size) : new byte[0];
+        return feed.accept(sequence, message).name();
+    }
+
+    private OuchOrderEntry.Status orderStatus(byte[] message) {
+        boolean bookAvailable = feed.lastAppliedSequence() > 0 && !feed.isStale();
+        return orders.accept(message, bookAvailable);
+    }
+
+    private void reply(long correlation, String status) {
+        byte[] payload = status.getBytes(StandardCharsets.US_ASCII);
+        var buffer = new UnsafeBuffer(new byte[Long.BYTES + payload.length]);
+        buffer.putLong(0, correlation, ByteOrder.BIG_ENDIAN);
+        buffer.putBytes(Long.BYTES, payload);
+        try {
+            long position = AeronOffer.send(() -> replies.offer(buffer, 0, buffer.capacity()),
+                    Thread::onSpinWait, REPLY_ATTEMPTS);
+            if (position > 0) {
+                return;
+            }
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+        }
+        // Request processing already happened. The caller may retry with the same business reference.
+        unpublishedReplies++;
+    }
+
+    private static byte[] copy(DirectBuffer buffer, int offset, int length) {
+        byte[] bytes = new byte[length];
+        buffer.getBytes(offset, bytes);
+        return bytes;
+    }
+}

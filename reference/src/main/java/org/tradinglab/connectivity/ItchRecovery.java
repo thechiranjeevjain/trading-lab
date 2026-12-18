@@ -72,6 +72,10 @@ public final class ItchRecovery {
         return lastApplied < highestSeen;
     }
 
+    public long lastAppliedSequence() {
+        return lastApplied;
+    }
+
     public Snapshot view() {
         return new Snapshot(lastApplied, book);
     }

@@ -18,8 +18,8 @@ Use a bounded replay window. If the cursor is too old, send a complete snapshot 
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 06:30–07:30 | Recover an ITCH book after a synthetic feed gap using replay or a watermarked snapshot | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Book sequence and order quantities before the gap and after recovery |
-| H2 | 20:45–21:45 | Verify ITCH recovery invariants and practise Java/Spring service fluency | 00–10 gap and snapshot tests · 10–35 Java and Spring failure-boundary round · 35–55 cache DSA and evidence · 55–60 break | ITCH recovery evidence, bounded retry/deadline and transaction decision, cache trace |
+| H1 | 06:30–07:30 | Recover an ITCH book and use its freshness to gate OUCH entry over Aeron IPC | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Book watermark, retry receipt and reservation before and after recovery |
+| H2 | 20:45–21:45 | Verify the Aeron gap-and-retry flow and practise Java/Spring service fluency | 00–10 gap and retry tests · 10–35 Java and Spring failure-boundary round · 35–55 cache DSA and evidence · 55–60 break | ITCH replay and one OUCH reservation, transaction decision, cache trace |
 
 ## Senior interview rounds
 
@@ -33,7 +33,7 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 
 ## Assignment and acceptance
 
-The scheduled practical uses [ITCH feed recovery](#scheduled-itch-feed-recovery). The client-stream exercise below is an alternate use of the same block.
+The scheduled practical starts with [ITCH feed recovery](#scheduled-itch-feed-recovery) and finishes with the [Aeron order retry](#scheduled-aeron-gap-and-order-retry). The bounded client-stream exercise is an alternate use of H1.
 
 1. Read [Day28ExerciseTest](../../curriculum/src/test/java/org/tradinglab/connectivity/Day28ExerciseTest.java) before editing [MarketStream.java](../../bank/market-data/src/main/java/org/tradinglab/connectivity/MarketStream.java) (`org.tradinglab.connectivity.MarketStream`).
 2. **Contract.** Implement MarketStream publish/poll for ordered contiguous updates, bounded memory and snapshot fallback. Treat Update.quote as the whole quote snapshot for this lab.
@@ -54,7 +54,7 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 
 ## Scheduled ITCH feed recovery
 
-Use H1 for inbound feed recovery and the first 10 minutes of H2 for verification. The bounded client-stream exercise above is an alternate H1 practical. The timed Java/Spring round starts at minute 10 of H2.
+Start the H1 practical with inbound feed recovery. Use the end of that practical for the Aeron connection below. The timed Java/Spring round starts at minute 10 of H2.
 
 1. Read [the tests](../src/test/java/org/tradinglab/connectivity/ItchRecoveryExerciseTest.java) and [the recovery trace](../../docs/runbooks/NATIVE_CONNECTIVITY.md#itch-feed-recovery).
 2. Implement sequence gating and snapshot installation in [ItchRecovery.java](../../connectivity/messaging/src/main/java/org/tradinglab/connectivity/ItchRecovery.java). Write out `lastApplied`, highest seen, and whether the book is stale for arrivals `1, 3, 2, 3, 3`. The decoder and order mutations are supplied, so this lab can run independently of the benchmark TODO.
@@ -63,6 +63,20 @@ Use H1 for inbound feed recovery and the first 10 minutes of H2 for verification
 ```powershell
 .\mvnw.cmd -q -Pexercises -Dtest=ItchRecoveryExerciseTest test
 ```
+
+## Scheduled Aeron gap and order retry
+
+Use the last 10 minutes of the H1 practical to wire the gate and the first 10 minutes of H2 to run the failure trace. The [Day 25 OUCH exercise](../day-25/README.md#scheduled-ouch-order-entry), [Day 27 Aeron offer exercise](../day-27/README.md#scheduled-aeron-ipc), and ITCH recovery above are prerequisites.
+
+1. Read [the end-to-end test](../src/aeron-test/java/org/tradinglab/connectivity/AeronVenueFlowExerciseTest.java) and mark the two identities in the trace. A new request uses a new wire correlation. A retry carries the original OUCH UserRefNum.
+2. Implement the order gate in [AeronVenueFlow.java](../../connectivity/messaging/src/aeron/java/org/tradinglab/connectivity/AeronVenueFlow.java). Check both initialization and freshness, then pass the decision to the OUCH entry point. In [OuchOrderEntry.java](../../connectivity/fix-gateway/src/main/java/org/tradinglab/connectivity/OuchOrderEntry.java), resolve any historical receipt and reference order before rejecting a new Enter for an unavailable book. That transient rejection must leave the reference reusable. Cancels remain available.
+3. Run the test. Log the feed watermark at the gap and after replay, the count of unpublished replies, and the reservation after the retry. Explain how closing the reply subscription creates an ambiguous order outcome for the sender.
+
+```powershell
+.\mvnw.cmd -q '-Paeron-ipc,exercises' -Dtest=AeronVenueFlowExerciseTest test
+```
+
+See the [wire and failure trace](../../docs/runbooks/NATIVE_CONNECTIVITY.md#aeron-feed-to-order-flow).
 
 ## DSA and viva
 

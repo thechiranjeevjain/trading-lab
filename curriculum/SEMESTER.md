@@ -213,8 +213,8 @@ Phases cover venue and bank (01–10), Java and latency (11–17), storage and i
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 06:30–07:30 | Recover an ITCH book after a synthetic feed gap using replay or a watermarked snapshot | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Book sequence and order quantities before the gap and after recovery |
-| H2 | 20:45–21:45 | Verify ITCH recovery invariants and practise Java/Spring service fluency | 00–10 gap and snapshot tests · 10–35 Java and Spring failure-boundary round · 35–55 cache DSA and evidence · 55–60 break | ITCH recovery evidence, bounded retry/deadline and transaction decision, cache trace |
+| H1 | 06:30–07:30 | Recover an ITCH book and use its freshness to gate OUCH entry over Aeron IPC | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Book watermark, retry receipt and reservation before and after recovery |
+| H2 | 20:45–21:45 | Verify the Aeron gap-and-retry flow and practise Java/Spring service fluency | 00–10 gap and retry tests · 10–35 Java and Spring failure-boundary round · 35–55 cache DSA and evidence · 55–60 break | ITCH replay and one OUCH reservation, transaction decision, cache trace |
 
 ## [Day 29 — Wed 13 Jan 2027 — Replication (2h)](day-29/README.md)
 

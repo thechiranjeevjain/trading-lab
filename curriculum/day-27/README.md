@@ -52,6 +52,8 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 
 Use H1 for Aeron IPC and H2 for the existing comparison and design write-up. The Disruptor experiment is an alternate H1 practical. Keep the H2 DSA timebox.
 
+Keep your bounded offer implementation for the [Day 28 request and reply streams](../day-28/README.md#scheduled-aeron-gap-and-order-retry).
+
 1. Read [the tests](../src/aeron-test/java/org/tradinglab/connectivity/AeronIpcExerciseTest.java) and [the IPC notes](../../docs/runbooks/NATIVE_CONNECTIVITY.md#aeron-ipc). Use a temporary driver directory and a finite attempt budget.
 2. Complete the offer policy in [AeronOffer.java](../../connectivity/messaging/src/aeron/java/org/tradinglab/connectivity/AeronOffer.java). A successful append ends the retry loop. Decide what to do for recoverable status, terminal status and interruption.
 3. Verify that the slow receiver forces `BACK_PRESSURED`. Let it poll and verify that all accepted fragment IDs, including the retried fragment, arrive once in order. Explain what an offer result tells the sender about receiver-side work.

@@ -77,3 +77,11 @@ Both JMH packages built, and the learner JAR ran the copying baseline with its d
 Throughput varied across the six measured iterations. JMH reported 99.9% score errors of ±7.9 and ±64.6 million ops/s for copying and direct respectively. Latency samples were coarse on this host. Allocation dropped by 56 B/op in throughput mode, while both methods still returned a result record. This is a hot synthetic decode comparison. See the [reproduction commands](docs/runbooks/NATIVE_CONNECTIVITY.md#measure-before-and-after).
 
 Course validation and a read-only Edge run checked the four updated lesson routes, 45 days, 114 hours and 21 timed rounds. Edge rendered the recovery diagram, and the progress file retained its previous hash.
+
+## Day 28 Aeron feed and order retry
+
+On 18 December 2026 IST, the embedded Aeron IPC test sent both the ITCH feed and OUCH requests through the same inbound stream. ITCH sequence 3 arrived after sequence 1. The book held 100 shares and new order admission returned `BOOK_UNAVAILABLE`. Replaying 2 and 3 restored the watermark to 3 and the resting order to 70 shares. Repeating sequence 3 left that quantity at 70.
+
+The reply subscription was removed before submitting the eligible Enter. The venue processed it, reserved 400 units for one open order (4 shares at 100 price ticks each), and reported one unpublished reply. The test reconnected the subscription, forced another feed gap and retried the same OUCH reference with a new wire correlation. The reply returned `ACCEPTED` with the reservation still at 400. A changed payload returned `CONFLICT`. An unseen reference stayed blocked and a full cancel released the reservation once across two requests.
+
+All 84 reference tests passed under `aeron-ipc,exercises`, and the 3 learner baseline tests passed. In a disposable learner checkout with the earlier prerequisites supplied, the test reached the intended Day 28 bridge TODO and then passed with the bridge implementation supplied there. The fresh dashboard API served the new Day 28 tasks inside 45 days, 114 hours and 21 rounds. Edge rendered the integration sequence diagram, and the progress-file hash matched its value before this change.

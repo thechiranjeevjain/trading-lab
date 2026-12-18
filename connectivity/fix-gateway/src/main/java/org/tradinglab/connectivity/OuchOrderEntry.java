@@ -14,7 +14,7 @@ import java.util.Set;
 
 /** One synthetic account and a toy loopback session carrying selected OUCH 5.0 payloads. */
 public final class OuchOrderEntry {
-    public enum Status { ACCEPTED, CANCELLED, LIMIT, CONFLICT, OUT_OF_ORDER, UNKNOWN_ORDER, MALFORMED }
+    public enum Status { ACCEPTED, CANCELLED, LIMIT, CONFLICT, OUT_OF_ORDER, UNKNOWN_ORDER, MALFORMED, BOOK_UNAVAILABLE }
 
     private record Enter(long reference, byte side, long quantity, long priceTicks, String clientOrderId) {}
     private record Receipt(Enter order, Status status) {}
@@ -42,6 +42,11 @@ public final class OuchOrderEntry {
     }
 
     public Status accept(byte[] bytes) {
+        return accept(bytes, true);
+    }
+
+    /** Apply the feed gate only to an unfamiliar valid Enter. Cancels and history remain available. */
+    public Status accept(byte[] bytes, boolean bookAvailable) {
         if (bytes == null || bytes.length == 0) {
             return Status.MALFORMED;
         }
@@ -49,7 +54,7 @@ public final class OuchOrderEntry {
         return switch (payload.get(0)) {
             case 'O' -> {
                 Enter order = decodeEnter(payload);
-                yield order == null ? Status.MALFORMED : enter(order);
+                yield order == null ? Status.MALFORMED : enter(order, bookAvailable);
             }
             case 'X' -> {
                 if (bytes.length != 9 || payload.getInt(5) != 0 || payload.getInt(1) == 0) {
@@ -80,8 +85,9 @@ public final class OuchOrderEntry {
         return new Enter(reference, side, quantity, price, clientId);
     }
 
-    private Status enter(Enter order) {
+    private Status enter(Enter order, boolean bookAvailable) {
         // TODO Day 25: handle retries, reference ordering and the reservation limit before mutating state.
+        // Day 28: after resolving history and ordering, an unavailable book must leave the reference reusable.
         throw new UnsupportedOperationException("Day 25 OUCH enter");
     }
 

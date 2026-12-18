@@ -44,10 +44,10 @@ jobs:
           cache: maven
       - name: Bootstrap the pinned Maven distribution
         run: bash scripts/bootstrap-ci-maven.sh
-      - name: Test ITCH recovery, OUCH loopback and Aeron backpressure
+      - name: Test ITCH, OUCH and Aeron backpressure and gap replay
         run: |
           ./mvnw -B -s .github/maven-central-mirror.xml -f reference/pom.xml -Paeron-ipc,exercises \
-            -Dtest=ItchDecodeExerciseTest,ItchRecoveryExerciseTest,OuchOrderEntryExerciseTest,AeronIpcExerciseTest test
+            -Dtest=ItchDecodeExerciseTest,ItchRecoveryExerciseTest,OuchOrderEntryExerciseTest,AeronIpcExerciseTest,AeronVenueFlowExerciseTest test
       - name: Build the ITCH benchmark JAR
         run: |
           ./mvnw -B -s .github/maven-central-mirror.xml -f reference/pom.xml -Pitch-bench -DskipTests clean package

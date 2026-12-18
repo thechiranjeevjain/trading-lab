@@ -56,6 +56,8 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 
 Use H3 for this loopback socket exercise. H1 and H2 cover FIX, and H4 contains the timed recovery round. Compare how FIX session sequencing and the synthetic OUCH account reference identify different things.
 
+This lab's loopback path admits orders independently of a feed. Day 28 uses the same order state machine with the [ITCH freshness gate](../day-28/README.md#scheduled-aeron-gap-and-order-retry).
+
 1. Read [the tests](../src/test/java/org/tradinglab/connectivity/OuchOrderEntryExerciseTest.java) and [the protocol scope](../../docs/runbooks/NATIVE_CONNECTIVITY.md#ouch-order-entry).
 2. Complete `enter` and `cancel` in [OuchOrderEntry.java](../../connectivity/fix-gateway/src/main/java/org/tradinglab/connectivity/OuchOrderEntry.java). Work through the stored decision, allowed reference order, limit check and state mutation in that order. A $400 reservation against a $1,000 fixture limit leaves $600 capacity. Prices in code use integer ticks.
 3. Run the loopback test. For the log, capture the accepted retry, conflict and full cancellation, and show that the retry after cancel leaves the open count at zero.
