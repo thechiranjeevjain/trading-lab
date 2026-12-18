@@ -68,7 +68,7 @@ jobs:
       - name: Bootstrap the pinned Maven distribution
         run: bash scripts/bootstrap-ci-maven.sh
       - name: Package the tested JAR on the runner
-        run: ./mvnw -B clean package
+        run: ./mvnw -B -s .github/maven-central-mirror.xml clean package
       - name: Build the runtime image from the runner's JAR
         run: |
           docker build --network none --target prebuilt --build-context app-artifact=target \
