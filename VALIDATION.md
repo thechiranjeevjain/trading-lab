@@ -95,3 +95,13 @@ The test closed and reopened the Day 41 order owner in the same JVM. After a sec
 All 85 reference tests passed with `-Paeron-ipc,exercises`. The connectivity CI selection also passed all 13 cases locally, and the learner baseline passed 3 tests. A disposable learner checkout reached the expected adapter TODO and passed with the adapter implementation supplied after its prerequisites. Course validation and the fresh dashboard API confirmed 45 days, 114 hours and 21 rounds. The new Mermaid diagram rendered in Edge.
 
 The gate-order negative control moved the freshness check ahead of receipt lookup in the disposable checkout. The retry then returned `BOOK_UNAVAILABLE` where the test required the committed receipt.
+
+## Day 41 Aeron to etcd failover and Kafka replay
+
+On 18 December 2026 IST, the reference reactor passed 88 core tests and all four live Kafka integration cases with zero skips. The combined lab used an embedded Aeron 1.49.2 IPC driver, separate primary and standby JVMs, loopback etcd 3.6.11 and loopback Kafka 4.1.2. The learner baseline passed 3 tests. See the [combined lab command](docs/runbooks/INTEGRATIONS.md#day-41-aeron-etcd-and-kafka-replay).
+
+- ITCH sequence 3 arrived before 2. The venue blocked OUCH Enter with zero committed frames and reopened admission only after applying 2 and 3. The test then received the primary's receipt marker and killed its JVM before an Aeron reply was published.
+- The standby took epoch 20 after epoch 17 and replayed one fill for 5 units at 110004 ticks. The buyer and seller settled 550,020 cash tick units once. The original OUCH reference returned `RECEIPT 1 7 110004 5` during another ITCH gap. A changed command conflicted and a fresh order was blocked. The etcd frame bytes and revision remained identical after retry.
+- The publisher sent the receipt before the client retry at offset 0 and sent it again at offset 1. The first Day 24 consumer applied one effect. A new consumer replayed both offsets and reported `nextOffset=2 duplicates=2 effects=1 units=5`. The inbox bytes matched before and after replay.
+
+A disposable checkout with the earlier learner prerequisites supplied reached the intended gateway wiring TODO, then passed the same live test with the implementation supplied there. Course validation and the fresh dashboard API confirmed 45 days, 114 hours and 21 senior rounds. Actionlint accepted the local workflow update and Edge rendered the new sequence diagram.

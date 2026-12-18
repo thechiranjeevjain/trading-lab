@@ -6,9 +6,11 @@ import io.aeron.logbuffer.Header;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.util.Objects;
+import java.util.function.Consumer;
 import org.agrona.DirectBuffer;
 import org.agrona.concurrent.UnsafeBuffer;
 import org.tradinglab.exchange.DurableOrderFlow;
+import org.tradinglab.exchange.DurableOrderFlow.Receipt;
 
 /** Single-writer adapter for the synthetic Aeron request and reply streams. */
 public final class AeronVenueFlow implements FragmentHandler {
@@ -26,7 +28,13 @@ public final class AeronVenueFlow implements FragmentHandler {
     }
 
     public static AeronVenueFlow forDurableOrders(ItchRecovery feed, DurableOrderFlow flow, Publication replies) {
-        return new AeronVenueFlow(feed, new AeronDurableOrderEntry(flow)::accept, replies);
+        return forDurableOrders(feed, flow, replies, receipt -> {});
+    }
+
+    /** The observer runs after the durable result is available and before the Aeron reply is offered. */
+    static AeronVenueFlow forDurableOrders(ItchRecovery feed, DurableOrderFlow flow, Publication replies,
+                                           Consumer<Receipt> beforeReply) {
+        return new AeronVenueFlow(feed, new AeronDurableOrderEntry(flow, beforeReply)::accept, replies);
     }
 
     private AeronVenueFlow(ItchRecovery feed, OrderIngress orders, Publication replies) {

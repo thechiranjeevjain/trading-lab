@@ -6,6 +6,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.function.Consumer;
 import org.tradinglab.exchange.DurableOrderFlow;
 import org.tradinglab.exchange.DurableOrderFlow.Receipt;
 
@@ -13,9 +14,11 @@ import org.tradinglab.exchange.DurableOrderFlow.Receipt;
 final class AeronDurableOrderEntry {
     private static final String CLIENT_ORDER_ID = "LABORDER      ";
     private final DurableOrderFlow flow;
+    private final Consumer<Receipt> beforeReply;
 
-    AeronDurableOrderEntry(DurableOrderFlow flow) {
+    AeronDurableOrderEntry(DurableOrderFlow flow, Consumer<Receipt> beforeReply) {
         this.flow = Objects.requireNonNull(flow);
+        this.beforeReply = Objects.requireNonNull(beforeReply);
     }
 
     String accept(byte[] message, boolean bookAvailable) {
@@ -29,8 +32,9 @@ final class AeronDurableOrderEntry {
         if (order.side() != 'B' || !CLIENT_ORDER_ID.equals(order.clientOrderId())) {
             return "UNSUPPORTED_ORDER";
         }
+        Receipt receipt;
         try {
-            return DurableOrderGateway.receiptLine(submit(order, bookAvailable));
+            receipt = submit(order, bookAvailable);
         } catch (IllegalArgumentException | ArithmeticException invalid) {
             return "REJECT invalid command";
         } catch (RejectedExecutionException busy) {
@@ -48,6 +52,8 @@ final class AeronDurableOrderEntry {
                 default -> "OUTCOME_UNKNOWN";
             };
         }
+        beforeReply.accept(receipt);
+        return DurableOrderGateway.receiptLine(receipt);
     }
 
     private Receipt submit(OuchOrderEntry.Enter order, boolean bookAvailable)

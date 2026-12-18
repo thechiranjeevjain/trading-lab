@@ -18,8 +18,8 @@ In this venue lab, one writer owns both the order book and the reservation ledge
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 06:30–07:30 | Wire risk, matching and the durable receipt, then choose the etcd election or Aeron order adapter | 00–10 reading · 10–20 invariants · 20–35 order flow · 35–50 election or Aeron adapter · 50–55 capture · 55–60 break | Committed command and balances, plus the lease-to-epoch trace or OUCH-to-command mapping |
-| H2 | 20:45–21:45 | Run the etcd-to-Kafka crash replay or the local Aeron gap-and-retry trace, then complete the handoff | 00–10 fenced append or feed gap · 10–15 publisher or reply reconnect · 15–25 run the replay trace · 25–50 reviewable handoff round or full-stack variant · 50–55 next action and commit · 55–60 break | One Day 24 effect across two Kafka offsets, or one durable fill and settlement after the Aeron retry |
+| H1 | 06:30–07:30 | Wire risk, matching and the durable receipt, then attach the elected order owner to Aeron | 00–10 reading · 10–20 invariants · 20–35 order flow · 35–50 election and Aeron wiring · 50–55 capture · 55–60 break | Durable order identity, feed readiness and the lease-to-epoch trace |
+| H2 | 20:45–21:45 | Trace ITCH recovery, primary crash, OUCH retry and Kafka replay, then complete the handoff | 00–10 feed gap and takeover · 10–15 OUCH retry · 15–25 Kafka replay · 25–50 reviewable handoff round or full-stack variant · 50–55 next action and commit · 55–60 break | Higher epoch, original receipt, one fill and settlement, and one Day 24 effect across two Kafka offsets |
 
 ## Senior interview rounds
 
@@ -52,7 +52,7 @@ Run the order-flow track from the repository root.
 
 The crash test creates its own directory and loopback listener. It waits for the post-commit marker, forcibly stops its child JVM before the reply, restarts the gateway, and retries. Capture the receipt, fill count, both balances, and whether the journal bytes changed. Record the actual failure if any check fails.
 
-Choose the [local Aeron track](#local-aeron-itch-gap-and-ouch-retry) or the [etcd and Kafka track](#primarystandby-with-etcd) for the optional integration blocks. You can also reuse the [Day 26 Kafka lab](../../docs/runbooks/INTEGRATIONS.md#kafka-order-replay-lab) with `-DorderKafkaDay41=true` if you completed the durable inbox track.
+Choose the [combined Aeron, etcd and Kafka track](#aeron-and-kafka-after-primary-failure) after its prerequisites. The [file-backed Aeron track](#local-aeron-itch-gap-and-ouch-retry) and the [etcd and Kafka track](#primarystandby-with-etcd) are alternatives within the same blocks.
 
 **Bank FX variant for the same blocks.** Implement [Capstone.java](../../bank/execution-engine/src/main/java/org/tradinglab/application/Capstone.java) to demonstrate RFQ → booking → hedge → byte-identical restore. Run the `restoresHedgedNetInventoryFromAByteIdenticalJournal` method if this is your chosen track. Run both tracks together with the day suite after both implementations are ready.
 
@@ -100,6 +100,14 @@ Use the H2 crash and replay block for this track after the Day 26 durable inbox 
 3. Record `ETCD_KAFKA_TAKEOVER`, the two `PUBLISHED` offsets for the same ID, the single Day 24 `CONSUME` line and the final `effects=1 units=5`. Use the trace to explain why losing the order acknowledgement and restarting the publisher are distinct cases.
 
 **Hint ladder.** Ask which data survives the missing acknowledgement. Identify the stable fields shared by both publisher invocations. Locate the durable operation in the Day 24 consumer path that makes a replay harmless.
+
+## Aeron and Kafka after primary failure
+
+Use minutes 35–50 of H1 to wire the gateway and minutes 00–25 of H2 to run and explain the trace. This track reuses the earlier [Aeron bridge](../day-28/README.md#scheduled-aeron-gap-and-order-retry), the [Day 41 durable Aeron order flow](#local-aeron-itch-gap-and-ouch-retry), the etcd election and the Day 24 Kafka inbox. The handoff round still starts at H2 minute 25.
+
+1. Read [the acceptance test](../../connectivity/messaging/maven-lab/kafka-bridge/src/aeron-etcd-test/java/org/tradinglab/mavenlab/kafka/AeronEtcdKafkaReplayIT.java). Sketch the ITCH sequence, wire correlation, OUCH business reference, etcd epoch and Kafka event ID. Each identifies a different thing.
+2. Complete `wire` in [FencedAeronOrderGateway.java](../../connectivity/messaging/maven-lab/kafka-bridge/src/aeron-etcd/java/org/tradinglab/connectivity/FencedAeronOrderGateway.java). Use the elected order owner after journal replay, give the node its own ITCH book and carry the receipt observer to the Aeron reply boundary.
+3. Run the [combined acceptance command](../../docs/runbooks/INTEGRATIONS.md#day-41-aeron-etcd-and-kafka-replay). Capture the blocked Enter before feed recovery, the crash before reply, the higher standby epoch, the original OUCH receipt and the two Kafka offsets. Show one venue settlement and one durable Day 24 consumer effect.
 
 ## DSA and viva
 

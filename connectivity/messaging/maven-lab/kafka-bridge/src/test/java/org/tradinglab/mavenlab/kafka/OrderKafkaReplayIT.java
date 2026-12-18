@@ -1,8 +1,5 @@
 package org.tradinglab.mavenlab.kafka;
 
-import org.apache.kafka.clients.admin.Admin;
-import org.apache.kafka.clients.admin.AdminClientConfig;
-import org.apache.kafka.clients.admin.NewTopic;
 import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import org.apache.kafka.common.serialization.StringSerializer;
@@ -24,11 +21,13 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.tradinglab.mavenlab.kafka.KafkaReplayFixture.createTopic;
+import static org.tradinglab.mavenlab.kafka.KafkaReplayFixture.publishEtcd;
+import static org.tradinglab.mavenlab.kafka.KafkaReplayFixture.run;
 
 @EnabledIfSystemProperty(named = "orderKafkaBroker", matches = "127\\.0\\.0\\.1:[0-9]+")
 @Timeout(90)
@@ -37,7 +36,7 @@ class OrderKafkaReplayIT {
 
     @Test
     void replaysTheDay24WireEventAfterTheConsumerDies(@TempDir Path directory) throws Exception {
-        String topic = createTopic();
+        String topic = createTopic(broker);
         var event = new OrderAccepted(new Order("day41-7", 5));
         try (var producer = new KafkaProducer<>(OrderKafkaBridge.producerConfig(broker),
                 new StringSerializer(), new StringSerializer())) {
@@ -52,7 +51,7 @@ class OrderKafkaReplayIT {
     @Test
     @EnabledIfSystemProperty(named = "orderKafkaDay41", matches = "true")
     void replaysACommittedDay41FillThroughTheDay24Consumer(@TempDir Path directory) throws Exception {
-        String topic = createTopic();
+        String topic = createTopic(broker);
         Path exchange = Files.createDirectory(directory.resolve("exchange"));
         var command = new DurableOrderFlow.Command(7, 110_010, 5);
         try (var flow = DurableOrderFlow.open(exchange)) {
@@ -79,7 +78,7 @@ class OrderKafkaReplayIT {
     void replaysEtcdAfterPrimaryDeathIntoOneDay24Effect(@TempDir Path directory) throws Exception {
         String endpoint = System.getProperty("day41Etcd", "http://127.0.0.1:2379");
         String namespace = "day41-" + UUID.randomUUID();
-        String topic = createTopic();
+        String topic = createTopic(broker);
         String order = "ORDER 7 110010 5";
         String receipt = "RECEIPT 1 7 110004 5";
         String state = "STATE 1 1 1449980 5 550020 15";
@@ -106,7 +105,7 @@ class OrderKafkaReplayIT {
 
                 Path inbox = Files.createDirectory(directory.resolve("etcd-inbox"));
                 Path effects = inbox.resolve("applied-orders.log");
-                publishEtcd(directory, topic, endpoint, namespace, 0);
+                publishEtcd(broker, directory, topic, endpoint, namespace, 0);
                 var first = run(directory.resolve("first-consume.log"), 0,
                         "consume", broker, topic, inbox.toString(), "normal");
                 assertEquals(1, first.lines().filter(line -> line.startsWith("CONSUME id=")).count(), first);
@@ -119,7 +118,7 @@ class OrderKafkaReplayIT {
                 String retried = standby.request(order);
                 assertEquals(receipt, retried);
                 System.out.println("CLIENT_RETRY " + retried);
-                publishEtcd(directory, topic, endpoint, namespace, 1);
+                publishEtcd(broker, directory, topic, endpoint, namespace, 1);
                 var replay = run(directory.resolve("etcd-replay.log"), 0,
                         "consume", broker, topic, inbox.toString(), "normal");
                 assertTrue(replay.contains("REPLAY nextOffset=2 duplicates=2 effects=1 units=5"), replay);
@@ -129,28 +128,6 @@ class OrderKafkaReplayIT {
                 System.out.print(replay);
             }
         }
-    }
-
-    private void publishEtcd(Path directory, String topic, String endpoint, String namespace, int offset)
-            throws Exception {
-        Path log = directory.resolve("etcd-publisher-" + offset + ".log");
-        var args = List.of("-cp", System.getProperty("bridgeJar"), "org.tradinglab.mavenlab.kafka.EtcdOrderPublisher",
-                broker, topic, endpoint, namespace, "day41-etcd");
-        String output = awaitExit(start(log, args), log, 0);
-        var published = output.lines().filter(line -> line.startsWith("PUBLISHED ")).toList();
-        assertEquals(List.of("PUBLISHED id=day41-etcd-7 seq=1 offset=" + offset), published, output);
-        System.out.println(published.getFirst());
-    }
-
-    private String createTopic() throws Exception {
-        String topic = "tradinglab-orders-" + UUID.randomUUID();
-        try (var admin = Admin.create(Map.of(AdminClientConfig.BOOTSTRAP_SERVERS_CONFIG, broker,
-                AdminClientConfig.REQUEST_TIMEOUT_MS_CONFIG, 5_000,
-                AdminClientConfig.DEFAULT_API_TIMEOUT_MS_CONFIG, 8_000))) {
-            admin.createTopics(List.of(new NewTopic(topic, 1, (short) 1))).all()
-                    .get(10, TimeUnit.SECONDS);
-        }
-        return topic;
     }
 
     private void verifyReplay(String topic, Path directory) throws Exception {
@@ -173,39 +150,12 @@ class OrderKafkaReplayIT {
         System.out.print(rebuilt);
     }
 
-    private static String run(Path log, int expectedExit, String... arguments) throws Exception {
-        var args = new ArrayList<>(List.of("-jar", System.getProperty("bridgeJar")));
-        args.addAll(List.of(arguments));
-        return awaitExit(start(log, args), log, expectedExit);
-    }
-
-    private static Process start(Path log, List<String> args) throws IOException {
-        var java = Path.of(System.getProperty("java.home"), "bin", "java");
-        var command = new ArrayList<>(List.of(java.toString(), "-Dorg.slf4j.simpleLogger.defaultLogLevel=warn"));
-        command.addAll(args);
-        return new ProcessBuilder(command).redirectErrorStream(true).redirectOutput(log.toFile()).start();
-    }
-
-    private static String awaitExit(Process process, Path log, int expectedExit) throws Exception {
-        try {
-            assertTrue(process.waitFor(25, TimeUnit.SECONDS), "Kafka bridge subprocess timed out");
-            String output = Files.readString(log);
-            assertEquals(expectedExit, process.exitValue(), output);
-            return output;
-        } finally {
-            if (process.isAlive()) {
-                process.destroyForcibly();
-                assertTrue(process.waitFor(5, TimeUnit.SECONDS), "Kafka bridge subprocess did not stop");
-            }
-        }
-    }
-
     private record Gateway(Process process, Path output) implements AutoCloseable {
         static Gateway start(Path log, String endpoint, String namespace, String node, boolean hold) throws IOException {
             var args = new ArrayList<>(List.of("-cp", System.getProperty("bridgeJar"),
                     "org.tradinglab.connectivity.FencedOrderGateway", endpoint, namespace, node));
             if (hold) args.add("--hold-after-commit");
-            return new Gateway(OrderKafkaReplayIT.start(log, args), log);
+            return new Gateway(KafkaReplayFixture.start(log, args), log);
         }
 
         long epoch() throws Exception {
@@ -234,20 +184,11 @@ class OrderKafkaReplayIT {
         }
 
         String awaitLine(String prefix) throws Exception {
-            long started = System.nanoTime();
-            do {
-                for (var line : Files.readAllLines(output)) {
-                    if (line.startsWith(prefix)) return line;
-                }
-                if (!process.isAlive()) break;
-                Thread.sleep(25);
-            } while (System.nanoTime() - started < TimeUnit.SECONDS.toNanos(20));
-            throw new AssertionError("Gateway did not report " + prefix + " in " + Files.readString(output));
+            return KafkaReplayFixture.awaitLine(process, output, prefix);
         }
 
         void kill() throws InterruptedException {
-            process.destroyForcibly();
-            assertTrue(process.waitFor(5, TimeUnit.SECONDS), "gateway subprocess did not stop");
+            KafkaReplayFixture.kill(process);
         }
 
         @Override

@@ -121,6 +121,46 @@ The publisher reads a linearizable snapshot of the committed order prefix and re
 
 The first consumer run logs one `CONSUME id=day41-etcd-7 units=5` and persists one row. After the second publish, restarting the consumer replays offsets 0 and 1 and reports `REPLAY nextOffset=2 duplicates=2 effects=1 units=5`. The inbox bytes remain identical and the replay invokes the Day 24 handler zero times. This is a bounded prefix export with consumer-side deduplication. An ongoing relay would need a durable export position and a retry policy for partially published batches.
 
+## Day 41 Aeron etcd and Kafka replay
+
+The [Day 41 capstone](../../curriculum/day-41/README.md#aeron-and-kafka-after-primary-failure) runs two candidate JVMs and a shared local Aeron media driver. Each candidate uses its own stream pair and its own ITCH view. A candidate subscribes to order traffic after election and etcd journal replay. The Aeron wire correlation identifies one request. The OUCH reference identifies the command across nodes. The etcd epoch fences writes, and the publisher uses a stable business event ID across Kafka offsets.
+
+```mermaid
+sequenceDiagram
+    participant C as Local client over Aeron IPC
+    participant P as Primary JVM
+    participant E as Fenced etcd journal
+    participant S as Standby JVM
+    participant J as Journal publisher
+    participant K as Kafka and Day 24 inbox
+    C->>P: ITCH 1 then 3 and OUCH Enter 7
+    P-->>C: BOOK_UNAVAILABLE
+    C->>P: Replay ITCH 2 and 3 then retry Enter 7
+    P->>E: Commit one fill and settlement at the primary epoch
+    Note over P: Kill the JVM after commit and before the Aeron reply
+    S->>E: Win higher epoch and rebuild balances
+    J->>E: Read the committed receipt
+    J->>K: Publish at offset 0
+    C->>S: Reproduce ITCH gap and retry OUCH Enter 7
+    S-->>C: Return original receipt while blocking fresh orders
+    J->>E: Read the same receipt
+    J->>K: Republish the business event at offset 1
+    Note over K: Replay sees two records and one durable effect
+```
+
+The ITCH gap is a missing application sequence in the fixture. The test recovers the primary's view with explicit replay. The standby starts its own feed view and can return a committed receipt during a second gap. The Kafka publisher reads the journal and can deliver the effect before the buyer receives a receipt.
+
+From the repository root, start the pinned synthetic brokers and run the learner acceptance test.
+
+```powershell
+docker compose -f infrastructure/docker/compose.yaml --profile kafka --profile etcd up -d --wait kafka etcd
+.\mvnw.cmd -B -f connectivity/messaging/maven-lab/pom.xml '-Porder-kafka,etcd,aeron-ipc,aeron-etcd' -pl kafka-bridge -am verify '-DorderKafkaBroker=127.0.0.1:9092' '-DorderKafkaAeronEtcd=true' '-Dit.test=AeronEtcdKafkaReplayIT'
+```
+
+Use `./mvnw` in Bash. After your attempt, use `-f reference/maven-lab/pom.xml` for the separate reference build. To use a different local authority, supply `-Dday41Etcd=http://127.0.0.1:<port>`. The test creates its own Aeron driver directory, etcd namespace, Kafka topic and inbox. It stops only the gateway and publisher or consumer JVMs it starts.
+
+Capture `AERON_PRIMARY_KILLED`, the higher `AERON_ETCD_TAKEOVER` epoch and `AERON_OUCH_RETRY RECEIPT 1 7 110004 5`. After retry, the etcd record bytes and revision match the committed frame. Both venue balances reflect one settlement, and the Day 24 inbox reports `nextOffset=2 duplicates=2 effects=1 units=5`.
+
 ## Spring AI and local Ollama
 
 Use the local Ollama HTTP API. Start with the deterministic `/triage`. If a local instance on 127.0.0.1:11434 already has `qwen2.5:0.5b`, opt into one synthetic comparison:
