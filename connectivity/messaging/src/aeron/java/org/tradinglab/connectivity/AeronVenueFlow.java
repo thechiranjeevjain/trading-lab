@@ -8,18 +8,28 @@ import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import org.agrona.DirectBuffer;
 import org.agrona.concurrent.UnsafeBuffer;
+import org.tradinglab.exchange.DurableOrderFlow;
 
-/** Single-writer adapter for the Day 28 synthetic Aeron request and reply streams. */
+/** Single-writer adapter for the synthetic Aeron request and reply streams. */
 public final class AeronVenueFlow implements FragmentHandler {
     private static final int REQUEST_HEADER = Byte.BYTES + Long.BYTES;
     private static final int REPLY_ATTEMPTS = 8;
 
     private final ItchRecovery feed;
-    private final OuchOrderEntry orders;
+    private final OrderIngress orders;
     private final Publication replies;
     private long unpublishedReplies;
 
     public AeronVenueFlow(ItchRecovery feed, OuchOrderEntry orders, Publication replies) {
+        this(feed, (message, bookAvailable) -> orders.accept(message, bookAvailable).name(), replies);
+        Objects.requireNonNull(orders);
+    }
+
+    public static AeronVenueFlow forDurableOrders(ItchRecovery feed, DurableOrderFlow flow, Publication replies) {
+        return new AeronVenueFlow(feed, new AeronDurableOrderEntry(flow)::accept, replies);
+    }
+
+    private AeronVenueFlow(ItchRecovery feed, OrderIngress orders, Publication replies) {
         this.feed = Objects.requireNonNull(feed);
         this.orders = Objects.requireNonNull(orders);
         this.replies = Objects.requireNonNull(replies);
@@ -35,7 +45,7 @@ public final class AeronVenueFlow implements FragmentHandler {
         int bodyLength = length - REQUEST_HEADER;
         String status = switch (buffer.getByte(offset)) {
             case 'F' -> feedStatus(buffer, bodyOffset, bodyLength);
-            case 'O' -> bodyLength <= 47 ? orderStatus(copy(buffer, bodyOffset, bodyLength)).name() : "MALFORMED";
+            case 'O' -> bodyLength <= 47 ? orderStatus(copy(buffer, bodyOffset, bodyLength)) : "MALFORMED";
             default -> "MALFORMED";
         };
         reply(correlation, status);
@@ -59,7 +69,7 @@ public final class AeronVenueFlow implements FragmentHandler {
         return feed.accept(sequence, message).name();
     }
 
-    private OuchOrderEntry.Status orderStatus(byte[] message) {
+    private String orderStatus(byte[] message) {
         // TODO Day 28: require an initialized, current feed for a new Enter.
         // Pass the decision to OUCH so it can resolve prior receipts and cancels.
         throw new UnsupportedOperationException("Day 28 Aeron venue order admission");
@@ -81,6 +91,11 @@ public final class AeronVenueFlow implements FragmentHandler {
         }
         // Request processing already happened. The caller may retry with the same business reference.
         unpublishedReplies++;
+    }
+
+    @FunctionalInterface
+    private interface OrderIngress {
+        String accept(byte[] message, boolean bookAvailable);
     }
 
     private static byte[] copy(DirectBuffer buffer, int offset, int length) {

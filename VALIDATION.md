@@ -85,3 +85,13 @@ On 18 December 2026 IST, the embedded Aeron IPC test sent both the ITCH feed and
 The reply subscription was removed before submitting the eligible Enter. The venue processed it, reserved 400 units for one open order (4 shares at 100 price ticks each), and reported one unpublished reply. The test reconnected the subscription, forced another feed gap and retried the same OUCH reference with a new wire correlation. The reply returned `ACCEPTED` with the reservation still at 400. A changed payload returned `CONFLICT`. An unseen reference stayed blocked and a full cancel released the reservation once across two requests.
 
 All 84 reference tests passed under `aeron-ipc,exercises`, and the 3 learner baseline tests passed. In a disposable learner checkout with the earlier prerequisites supplied, the test reached the intended Day 28 bridge TODO and then passed with the bridge implementation supplied there. The fresh dashboard API served the new Day 28 tasks inside 45 days, 114 hours and 21 rounds. Edge rendered the integration sequence diagram, and the progress-file hash matched its value before this change.
+
+## Day 41 ITCH-to-OUCH durable replay over Aeron
+
+On 18 December 2026 IST, `AeronDurableOrderFlowExerciseTest` passed against the real local Aeron IPC driver and a temporary Day 41 file journal. An ITCH gap blocked OUCH reference 7 with zero fills and unchanged balances. Replay restored sequence 3 and the expected market-data quantity of 70. With the reply subscription detached, the retried order committed once and the bridge counted one unpublished reply.
+
+The test closed and reopened the Day 41 order owner in the same JVM. After a second feed gap, retrying OUCH reference 7 on a fresh wire correlation returned `RECEIPT 1 7 110004 5`. A changed body was rejected and an unfamiliar reference stayed blocked. Exactly one fill settled 5 units and moved 550,020 cash tick units from buyer to seller. The WAL bytes matched before and after the retry.
+
+All 85 reference tests passed with `-Paeron-ipc,exercises`. The connectivity CI selection also passed all 13 cases locally, and the learner baseline passed 3 tests. A disposable learner checkout reached the expected adapter TODO and passed with the adapter implementation supplied after its prerequisites. Course validation and the fresh dashboard API confirmed 45 days, 114 hours and 21 rounds. The new Mermaid diagram rendered in Edge.
+
+The gate-order negative control moved the freshness check ahead of receipt lookup in the disposable checkout. The retry then returned `BOOK_UNAVAILABLE` where the test required the committed receipt.

@@ -37,6 +37,13 @@ public final class DurableOrderFlow implements AutoCloseable {
     public record Balances(long sequence, long fills, long buyerCash, long buyerUnits,
                            long sellerCash, long sellerUnits) {}
 
+    /** The ingress cannot admit a new order until its market data is current. */
+    public static final class BookUnavailable extends IllegalStateException {
+        BookUnavailable() {
+            super("market data unavailable for new orders");
+        }
+    }
+
     /** The authoritative journal rejected this writer's leadership epoch. */
     public static final class Fenced extends IllegalStateException {
         Fenced() {
@@ -145,17 +152,23 @@ public final class DurableOrderFlow implements AutoCloseable {
     }
 
     public Future<Receipt> submit(Command command) {
-        Objects.requireNonNull(command, "command");
-        return owner.submit(ignored -> commit(command));
+        return submit(command, true);
     }
 
-    private Receipt commit(Command command) {
+    /** Resolve durable retries before applying the ingress gate to an unfamiliar command. */
+    public Future<Receipt> submit(Command command, boolean allowNewOrder) {
+        Objects.requireNonNull(command, "command");
+        return owner.submit(ignored -> commit(command, allowNewOrder));
+    }
+
+    private Receipt commit(Command command, boolean allowNewOrder) {
         requireHealthy();
         var prior = state.receipts.get(command.id());
         if (prior != null) {
             if (!prior.command().equals(command)) throw new IllegalArgumentException("command ID conflict");
             return prior.receipt();
         }
+        if (!allowNewOrder) throw new BookUnavailable();
         long sequence = state.receipts.size() + 1L;
         var order = state.reserve(command);
         try {

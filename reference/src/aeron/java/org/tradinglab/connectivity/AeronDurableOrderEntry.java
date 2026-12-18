@@ -1,0 +1,58 @@
+package org.tradinglab.connectivity;
+
+import java.nio.ByteBuffer;
+import java.util.Objects;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import org.tradinglab.exchange.DurableOrderFlow;
+import org.tradinglab.exchange.DurableOrderFlow.Receipt;
+
+/** Maps a single synthetic OUCH buy account to the existing Day 41 durable order owner. */
+final class AeronDurableOrderEntry {
+    private static final String CLIENT_ORDER_ID = "LABORDER      ";
+    private final DurableOrderFlow flow;
+
+    AeronDurableOrderEntry(DurableOrderFlow flow) {
+        this.flow = Objects.requireNonNull(flow);
+    }
+
+    String accept(byte[] message, boolean bookAvailable) {
+        if (message.length > 0 && message[0] == 'X') {
+            return "UNSUPPORTED_ORDER";
+        }
+        var order = OuchOrderEntry.decodeEnter(ByteBuffer.wrap(message));
+        if (order == null) {
+            return "MALFORMED";
+        }
+        if (order.side() != 'B' || !CLIENT_ORDER_ID.equals(order.clientOrderId())) {
+            return "UNSUPPORTED_ORDER";
+        }
+        try {
+            return DurableOrderGateway.receiptLine(submit(order, bookAvailable));
+        } catch (IllegalArgumentException | ArithmeticException invalid) {
+            return "REJECT invalid command";
+        } catch (RejectedExecutionException busy) {
+            return "RETRY_LATER";
+        } catch (TimeoutException timeout) {
+            return "OUTCOME_UNKNOWN";
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            return "OUTCOME_UNKNOWN";
+        } catch (ExecutionException failure) {
+            return switch (failure.getCause()) {
+                case DurableOrderFlow.BookUnavailable unavailable -> "BOOK_UNAVAILABLE";
+                case DurableOrderFlow.Fenced fenced -> "FENCED";
+                case IllegalArgumentException rejected -> "REJECT " + rejected.getMessage();
+                default -> "OUTCOME_UNKNOWN";
+            };
+        }
+    }
+
+    private Receipt submit(OuchOrderEntry.Enter order, boolean bookAvailable)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        var command = new DurableOrderFlow.Command(order.reference(), order.priceTicks(), order.quantity());
+        return flow.submit(command, bookAvailable).get(5, TimeUnit.SECONDS);
+    }
+}

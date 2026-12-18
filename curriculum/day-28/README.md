@@ -76,7 +76,7 @@ Use the last 10 minutes of the H1 practical to wire the gate and the first 10 mi
 .\mvnw.cmd -q '-Paeron-ipc,exercises' -Dtest=AeronVenueFlowExerciseTest test
 ```
 
-See the [wire and failure trace](../../docs/runbooks/NATIVE_CONNECTIVITY.md#aeron-feed-to-order-flow).
+See the [wire and failure trace](../../docs/runbooks/NATIVE_CONNECTIVITY.md#aeron-feed-to-order-flow). [Day 41](../day-41/README.md#local-aeron-itch-gap-and-ouch-retry) reuses this bridge with matching, risk settlement and a durable receipt.
 
 ## DSA and viva
 

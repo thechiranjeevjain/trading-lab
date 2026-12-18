@@ -16,7 +16,7 @@ import java.util.Set;
 public final class OuchOrderEntry {
     public enum Status { ACCEPTED, CANCELLED, LIMIT, CONFLICT, OUT_OF_ORDER, UNKNOWN_ORDER, MALFORMED, BOOK_UNAVAILABLE }
 
-    private record Enter(long reference, byte side, long quantity, long priceTicks, String clientOrderId) {}
+    record Enter(long reference, byte side, long quantity, long priceTicks, String clientOrderId) {}
     private record Receipt(Enter order, Status status) {}
 
     private final long limit;
@@ -66,8 +66,8 @@ public final class OuchOrderEntry {
         };
     }
 
-    private static Enter decodeEnter(ByteBuffer frame) {
-        if (frame.remaining() != 47 || frame.getShort(45) != 0
+    static Enter decodeEnter(ByteBuffer frame) {
+        if (frame.remaining() != 47 || frame.get(0) != 'O' || frame.getShort(45) != 0
                 || frame.get(26) != '0' || frame.get(27) != 'Y' || frame.get(28) != 'P'
                 || frame.get(29) != 'N' || frame.get(30) != 'N') {
             return null;

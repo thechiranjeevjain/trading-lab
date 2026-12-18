@@ -8,6 +8,7 @@ The 45-day plan assigns one exercise to each existing block. The local fixture s
 | [Day 25 H3](../../curriculum/day-25/README.md) | OUCH entry and full cancel through a loopback gateway | Accept, retry, changed body, cancel and reservation balance |
 | [Day 27 H1](../../curriculum/day-27/README.md) | Bounded Aeron IPC offer policy | Backpressure, receiver drain and contiguous IDs |
 | [Day 28 H1 and first 10 minutes of H2](../../curriculum/day-28/README.md) | ITCH recovery and an Aeron IPC bridge to OUCH order entry | Sequence recovery, one unpublished reply and one reservation after retry |
+| [Day 41 alternate integration track](../../curriculum/day-41/README.md#local-aeron-itch-gap-and-ouch-retry) | The Aeron bridge connected to file-backed matching and risk settlement | Zero fills at the gap, one durable fill after retry, and identical journal bytes |
 
 ## ITCH feed recovery
 
@@ -80,6 +81,40 @@ sequenceDiagram
 
 Before the first feed event and during a gap, a new Enter gets the transient `BOOK_UNAVAILABLE` result. It leaves the business reference reusable. Replay restores the book before the first acceptance. When the reply subscriber has detached, the venue still accepts the request and counts the failed reply publication. On reconnect, a second gap makes the book stale again. A known Enter can still return its original receipt, a changed body returns `CONFLICT`, and a full cancel can release the risk while the feed is stale. The test proves one reservation across the retry in this running process. The earlier Day 41 labs cover recovery across process death.
 
+## Day 41 durable order flow over Aeron
+
+The [Day 41 capstone](../../curriculum/day-41/README.md#local-aeron-itch-gap-and-ouch-retry) keeps the Day 28 request and reply frames. The OUCH adapter maps the fixed `LAB` buy fixture and client identifier to Day 41’s seeded EUR/USD book. It hands the original UserRefNum, integer limit price and units to the durable owner. The ITCH book supplies a freshness decision. Day 41’s own resting ask supplies the fill price and liquidity.
+
+```mermaid
+sequenceDiagram
+    participant C as Synthetic client
+    participant A as Aeron request and reply streams
+    participant B as ITCH book and OUCH adapter
+    participant D as Day 41 durable order owner
+    C->>A: Send ITCH sequences 1 and 3
+    A->>B: Hold book at 1 and mark it stale
+    C->>A: Enter ref 7
+    B->>D: Submit ref 7 with new entries blocked
+    D-->>C: BOOK_UNAVAILABLE via Aeron
+    C->>A: Replay sequences 2 and 3
+    A->>B: Restore freshness
+    Note over C,A: Detach the reply subscription
+    C->>A: Enter ref 7 again
+    B->>D: Submit ref 7 with new entries allowed
+    D->>D: Match, settle and force one journal frame
+    Note over A,D: Reply cannot be published
+    D->>D: Close and reopen the order owner from the journal
+    Note over C,A: Reconnect replies and send ITCH sequence 5
+    A->>B: Mark the book stale again
+    C->>A: Retry ref 7 with a new wire correlation
+    B->>D: Ask the durable owner to resolve ref 7
+    D-->>C: Return the committed receipt via Aeron
+```
+
+The owner checks durable history on its writer thread before applying the freshness gate to an unfamiliar command. A stale-book rejection leaves the ID reusable. A retry with a changed supported command field returns a conflict. A retry with the same fields returns the receipt even when new orders are blocked. The durable track accepts full-fill buys. The earlier OUCH lab covers cancels.
+
+The adapter waits within an acknowledgement budget. An expired wait reports an unknown outcome and leaves the caller to retry the same reference. The acceptance test uses two local Aeron clients and one embedded driver in the test JVM. It closes and reopens the Day 41 order owner against the same temporary file journal. After retry, the journal has one receipt with sequence 1, one fill of 5 units at 110004 ticks, and a single settlement of 550,020 cash tick units from buyer to seller. The file bytes before and after retry match.
+
 ## Run the learner tests
 
 From the TradingLab root with JDK 21. Each targeted exercise starts with an intentional TODO. Implement and rerun one command at a time.
@@ -90,6 +125,7 @@ From the TradingLab root with JDK 21. Each targeted exercise starts with an inte
 .\mvnw.cmd -q '-Paeron-ipc,exercises' -Dtest=AeronIpcExerciseTest test
 .\mvnw.cmd -q -Pexercises -Dtest=ItchRecoveryExerciseTest test
 .\mvnw.cmd -q '-Paeron-ipc,exercises' -Dtest=AeronVenueFlowExerciseTest test
+.\mvnw.cmd -q '-Paeron-ipc,exercises' -Dtest=AeronDurableOrderFlowExerciseTest test
 ```
 
 For Bash, replace `.\mvnw.cmd` with `./mvnw`. First-time Aeron and benchmark builds may download their Maven dependencies. The lab traffic stays on the local machine.
@@ -113,7 +149,7 @@ Save the first JSON outside `target` before rebuilding with `clean`. In Bash, us
 After your attempt, the separate [reference project](../../reference/pom.xml) can run the individual lab tests and the integrated flow together.
 
 ```powershell
-.\mvnw.cmd -q -f reference/pom.xml '-Paeron-ipc,exercises' '-Dtest=ItchDecodeExerciseTest,OuchOrderEntryExerciseTest,AeronIpcExerciseTest,ItchRecoveryExerciseTest,AeronVenueFlowExerciseTest' test
+.\mvnw.cmd -q -f reference/pom.xml '-Paeron-ipc,exercises' '-Dtest=ItchDecodeExerciseTest,OuchOrderEntryExerciseTest,AeronIpcExerciseTest,ItchRecoveryExerciseTest,AeronVenueFlowExerciseTest,AeronDurableOrderFlowExerciseTest' test
 ```
 
-Keep the actual command, a failing observation, the change you made and a passed assertion or matched measurements in your private study evidence. [Local validation results](../../VALIDATION.md#day-28-aeron-feed-and-order-retry)
+Keep the actual command, a failing observation, the change you made and a passed assertion or matched measurements in your private study evidence. [Local validation results](../../VALIDATION.md#day-41-itch-to-ouch-durable-replay-over-aeron)

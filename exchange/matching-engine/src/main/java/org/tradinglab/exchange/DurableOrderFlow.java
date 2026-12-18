@@ -10,6 +10,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.Future;
 
 import static org.tradinglab.common.Market.quoteTickUnits;
@@ -34,6 +35,13 @@ public final class DurableOrderFlow implements AutoCloseable {
     public record Receipt(long sequence, long commandId, long fillTicks, long filledUnits) {}
     public record Balances(long sequence, long fills, long buyerCash, long buyerUnits,
                            long sellerCash, long sellerUnits) {}
+
+    /** The ingress cannot admit a new order until its market data is current. */
+    public static final class BookUnavailable extends IllegalStateException {
+        BookUnavailable() {
+            super("market data unavailable for new orders");
+        }
+    }
 
     /** The authoritative journal rejected this writer's leadership epoch. */
     public static final class Fenced extends IllegalStateException {
@@ -106,10 +114,18 @@ public final class DurableOrderFlow implements AutoCloseable {
     }
 
     public Future<Receipt> submit(Command command) {
-        return owner.submit(ignored -> commit(command));
+        return submit(command, true);
     }
 
-    private Receipt commit(Command command) {
+    /** Resolve durable retries before applying the ingress gate to an unfamiliar command. */
+    public Future<Receipt> submit(Command command, boolean allowNewOrder) {
+        Objects.requireNonNull(command, "command");
+        return owner.submit(ignored -> commit(command, allowNewOrder));
+    }
+
+    private Receipt commit(Command command, boolean allowNewOrder) {
+        // Resolve a committed receipt or conflict before checking allowNewOrder.
+        // A rejected new command when the feed is stale must leave its ID available for a later retry.
         throw new UnsupportedOperationException("Day 41 commit one risk-checked outcome before replying");
     }
 

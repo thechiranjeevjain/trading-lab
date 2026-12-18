@@ -18,8 +18,8 @@ In this venue lab, one writer owns both the order book and the reservation ledge
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 06:30–07:30 | Wire risk, matching and the durable receipt, then implement the etcd election | 00–10 reading · 10–20 invariants · 20–35 order flow · 35–50 lease and election · 50–55 capture · 55–60 break | Committed command and balances, plus the lease-to-epoch trace |
-| H2 | 20:45–21:45 | Fence stale writers, trace the etcd-to-Kafka crash replay, then complete the handoff | 00–10 fenced append · 10–15 wire the publisher · 15–25 run the crash and replay trace · 25–50 reviewable handoff round or full-stack variant · 50–55 next action and commit · 55–60 break | Higher epoch, fenced old writer, identical receipt, and one Day 24 effect across two Kafka offsets |
+| H1 | 06:30–07:30 | Wire risk, matching and the durable receipt, then choose the etcd election or Aeron order adapter | 00–10 reading · 10–20 invariants · 20–35 order flow · 35–50 election or Aeron adapter · 50–55 capture · 55–60 break | Committed command and balances, plus the lease-to-epoch trace or OUCH-to-command mapping |
+| H2 | 20:45–21:45 | Run the etcd-to-Kafka crash replay or the local Aeron gap-and-retry trace, then complete the handoff | 00–10 fenced append or feed gap · 10–15 publisher or reply reconnect · 15–25 run the replay trace · 25–50 reviewable handoff round or full-stack variant · 50–55 next action and commit · 55–60 break | One Day 24 effect across two Kafka offsets, or one durable fill and settlement after the Aeron retry |
 
 ## Senior interview rounds
 
@@ -52,7 +52,7 @@ Run the order-flow track from the repository root.
 
 The crash test creates its own directory and loopback listener. It waits for the post-commit marker, forcibly stops its child JVM before the reply, restarts the gateway, and retries. Capture the receipt, fill count, both balances, and whether the journal bytes changed. Record the actual failure if any check fails.
 
-As an alternative H2 evidence track, reuse the [Day 26 Kafka lab](../../docs/runbooks/INTEGRATIONS.md#kafka-order-replay-lab) with `-DorderKafkaDay41=true` if you completed the durable inbox track. It republishes the Day 41 receipt twice and replays both offsets through the Day 24 consumer with one durable effect.
+Choose the [local Aeron track](#local-aeron-itch-gap-and-ouch-retry) or the [etcd and Kafka track](#primarystandby-with-etcd) for the optional integration blocks. You can also reuse the [Day 26 Kafka lab](../../docs/runbooks/INTEGRATIONS.md#kafka-order-replay-lab) with `-DorderKafkaDay41=true` if you completed the durable inbox track.
 
 **Bank FX variant for the same blocks.** Implement [Capstone.java](../../bank/execution-engine/src/main/java/org/tradinglab/application/Capstone.java) to demonstrate RFQ → booking → hedge → byte-identical restore. Run the `restoresHedgedNetInventoryFromAByteIdenticalJournal` method if this is your chosen track. Run both tracks together with the day suite after both implementations are ready.
 
@@ -65,6 +65,20 @@ As an alternative H2 evidence track, reuse the [Day 26 Kafka lab](../../docs/run
 ```
 
 The learner suite starts red. Use the focused command for your chosen track while you implement it.
+
+## Local Aeron ITCH gap and OUCH retry
+
+Use the [Day 28 Aeron bridge](../day-28/README.md#scheduled-aeron-gap-and-order-retry) and the file-backed Day 41 order flow as prerequisites. Use minutes 35–50 of H1 to wire the adapter and minutes 00–25 of H2 to run the failure trace. These are the same blocks as the etcd and Kafka track. H2's handoff round still starts at minute 25.
+
+1. Read [the end-to-end test](../src/aeron-test/java/org/tradinglab/connectivity/AeronDurableOrderFlowExerciseTest.java). Trace the ITCH sequence, the wire correlation and the OUCH UserRefNum through separate roles.
+2. Implement the mapping in [AeronDurableOrderEntry.java](../../connectivity/messaging/src/aeron/java/org/tradinglab/connectivity/AeronDurableOrderEntry.java). Send the OUCH reference, price and quantity to the Day 41 order owner, with the feed's current admission decision. Wait within a finite acknowledgement budget. In [DurableOrderFlow.java](../../exchange/matching-engine/src/main/java/org/tradinglab/exchange/DurableOrderFlow.java), resolve committed receipts and conflicting retries first, then apply the feed gate before reserving risk for a new command.
+3. Run the test using real local Aeron IPC and a temporary journal. Record the zero-fill state at the first gap, the single receipt after reopening the journal, the buyer and seller balances after retry, and the byte-for-byte journal comparison.
+
+```powershell
+.\mvnw.cmd -q '-Paeron-ipc,exercises' -Dtest=AeronDurableOrderFlowExerciseTest test
+```
+
+In Bash, use `./mvnw` in place of `.\mvnw.cmd`. See the [wire and replay trace](../../docs/runbooks/NATIVE_CONNECTIVITY.md#day-41-durable-order-flow-over-aeron).
 
 ## Primary/standby with etcd
 

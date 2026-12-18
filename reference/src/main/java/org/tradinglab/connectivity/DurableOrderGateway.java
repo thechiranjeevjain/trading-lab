@@ -2,6 +2,7 @@ package org.tradinglab.connectivity;
 
 import org.tradinglab.exchange.DurableOrderFlow;
 import org.tradinglab.exchange.DurableOrderFlow.Command;
+import org.tradinglab.exchange.DurableOrderFlow.Receipt;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -62,8 +63,7 @@ public final class DurableOrderGateway {
                 var command = new Command(Long.parseLong(fields[1]), Long.parseLong(fields[2]),
                         Long.parseLong(fields[3]));
                 var receipt = flow.submit(command).get();
-                reply = "RECEIPT " + receipt.sequence() + " " + receipt.commandId() + " "
-                        + receipt.fillTicks() + " " + receipt.filledUnits();
+                reply = receiptLine(receipt);
                 if (hold) {
                     System.out.println("COMMITTED " + reply);
                     new CountDownLatch(1).await();
@@ -80,6 +80,11 @@ public final class DurableOrderGateway {
         }
         client.getOutputStream().write((reply + "\n").getBytes(StandardCharsets.US_ASCII));
         return !"FENCED".equals(reply);
+    }
+
+    static String receiptLine(Receipt receipt) {
+        return "RECEIPT " + receipt.sequence() + " " + receipt.commandId() + " "
+                + receipt.fillTicks() + " " + receipt.filledUnits();
     }
 
     private static String readCommand(InputStream input) throws IOException {
