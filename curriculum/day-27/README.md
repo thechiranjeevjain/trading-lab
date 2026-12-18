@@ -18,7 +18,7 @@ Compare queue and Disruptor under equal message contents, same staging and an ex
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 06:30–07:30 | Learn why Aeron/Disruptor differs from Kafka; run scoped transport or library experiment | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Pinned Disruptor experiment command and equal-work definition |
+| H1 | 06:30–07:30 | Run Aeron IPC with a stalled subscriber and implement a bounded offer retry | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | BACK_PRESSURED and ordered receipt after the subscriber drains |
 | H2 | 20:45–21:45 | Compare handoffs and write a design trade-off story | 00–12 JMH comparison · 12–30 DSA · 30–45 write trade-off story · 45–55 viva and commit · 55–60 break | Comparable result or blocker plus a private design decision and alternative |
 
 Use the [six-story checklist](../SENIOR_ROUNDS.md#story-preparation) for today's private career block.
@@ -28,6 +28,8 @@ Use the [six-story checklist](../SENIOR_ROUNDS.md#story-preparation) for today's
 Start with [the lab notes](../../docs/benchmarks/MEASURE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-27). Write down the failure or invariant the reading helped clarify.
 
 ## Assignment and acceptance
+
+The scheduled H1 practical uses [Aeron IPC](#scheduled-aeron-ipc). The handoff exercise below is an alternate H1 practical.
 
 1. Read [Day27ExerciseTest](../../curriculum/src/test/java/org/tradinglab/connectivity/Day27ExerciseTest.java) before editing [TransportSample.java](../../connectivity/messaging/src/main/java/org/tradinglab/connectivity/TransportSample.java) (`org.tradinglab.connectivity.TransportSample`).
 2. **Contract.** Implement TransportSample.latencies. Enforce unique event IDs and nonnegative elapsed durations using one monotonic clock.
@@ -45,6 +47,18 @@ Start with [the lab notes](../../docs/benchmarks/MEASURE.md). Spend five minutes
 ```
 
 The exercise starts red. Read the assertion or exception, capture a failing case, and run it again after your implementation. Run the Disruptor experiment with the supplied JMH recipe. Label the comparison as in-process handoff and leave cross-process throughput as a separate stretch.
+
+## Scheduled Aeron IPC
+
+Use H1 for Aeron IPC and H2 for the existing comparison and design write-up. The Disruptor experiment is an alternate H1 practical. Keep the H2 DSA timebox.
+
+1. Read [the tests](../src/aeron-test/java/org/tradinglab/connectivity/AeronIpcExerciseTest.java) and [the IPC notes](../../docs/runbooks/NATIVE_CONNECTIVITY.md#aeron-ipc). Use a temporary driver directory and a finite attempt budget.
+2. Complete the offer policy in [AeronOffer.java](../../connectivity/messaging/src/aeron/java/org/tradinglab/connectivity/AeronOffer.java). A successful append ends the retry loop. Decide what to do for recoverable status, terminal status and interruption.
+3. Verify that the slow receiver forces `BACK_PRESSURED`. Let it poll and verify that all accepted fragment IDs, including the retried fragment, arrive once in order. Explain what an offer result tells the sender about receiver-side work.
+
+```powershell
+.\mvnw.cmd -q '-Paeron-ipc,exercises' -Dtest=AeronIpcExerciseTest test
+```
 
 ## DSA and viva
 

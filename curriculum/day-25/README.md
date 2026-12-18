@@ -20,7 +20,7 @@ FIX session logon, heartbeat, sequencing and resend are distinct from business o
 |---|---|---|---|---|
 | H1 | 07:30–08:30 | Create local QuickFIX/J initiator/acceptor; learn session sequence, heartbeat, execution report | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | Loopback FIX session and Logon trace |
 | H2 | 08:30–09:30 | Send synthetic message and process response; test duplicate/expired client action | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | NewOrderSingle to ExecutionReport and duplicate ID outcome |
-| H3 | 09:30–10:30 | Add simple socket lab TCP vs UDP; observe local traffic with available Linux tools | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | Local TCP frame and UDP datagram observation |
+| H3 | 09:30–10:30 | Implement OUCH enter and cancel over local TCP; exercise order retries and the risk limit | 00–08 plan · 08–50 implement and test · 50–55 measure/verify · 55–60 break | Loopback OUCH repeat and conflict evidence plus reservation balance |
 | H4 | 10:30–11:30 | E-trading protocol round and checkpoint on transports | 00–05 open scenario · 05–30 FIX/late RFQ recovery round · 30–45 FIX vs Kafka vs TCP viva · 45–55 checkpoint grade and commit · 55–60 break | Session and trade reconciliation trace, venue risk escalation and checkpoint grade |
 
 ## Senior interview rounds
@@ -51,6 +51,18 @@ Start with [the lab notes](../../docs/runbooks/INTEGRATIONS.md). Spend five minu
 ```
 
 The exercise starts red. Read the assertion or exception, capture a failing case, and run it again after your implementation. Run the loopback QuickFIX/J recipe and capture Logon, NewOrderSingle and ExecutionReport. Repeat the same client action ID.
+
+## Scheduled OUCH order entry
+
+Use H3 for this loopback socket exercise. H1 and H2 cover FIX, and H4 contains the timed recovery round. Compare how FIX session sequencing and the synthetic OUCH account reference identify different things.
+
+1. Read [the tests](../src/test/java/org/tradinglab/connectivity/OuchOrderEntryExerciseTest.java) and [the protocol scope](../../docs/runbooks/NATIVE_CONNECTIVITY.md#ouch-order-entry).
+2. Complete `enter` and `cancel` in [OuchOrderEntry.java](../../connectivity/fix-gateway/src/main/java/org/tradinglab/connectivity/OuchOrderEntry.java). Work through the stored decision, allowed reference order, limit check and state mutation in that order. A $400 reservation against a $1,000 fixture limit leaves $600 capacity. Prices in code use integer ticks.
+3. Run the loopback test. For the log, capture the accepted retry, conflict and full cancellation, and show that the retry after cancel leaves the open count at zero.
+
+```powershell
+.\mvnw.cmd -q -Pexercises -Dtest=OuchOrderEntryExerciseTest test
+```
 
 ## DSA and viva
 

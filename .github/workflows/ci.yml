@@ -32,6 +32,29 @@ jobs:
           else
             python3 scripts/check_course.py --expected-red 01
           fi
+  native-connectivity:
+    name: Native connectivity and benchmark
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4.3.0
+      - uses: actions/setup-java@v4.8.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Bootstrap the pinned Maven distribution
+        run: bash scripts/bootstrap-ci-maven.sh
+      - name: Test ITCH recovery, OUCH loopback and Aeron backpressure
+        run: |
+          ./mvnw -B -s .github/maven-central-mirror.xml -f reference/pom.xml -Paeron-ipc,exercises \
+            -Dtest=ItchDecodeExerciseTest,ItchRecoveryExerciseTest,OuchOrderEntryExerciseTest,AeronIpcExerciseTest test
+      - name: Build the ITCH benchmark JAR
+        run: |
+          ./mvnw -B -s .github/maven-central-mirror.xml -f reference/pom.xml -Pitch-bench -DskipTests clean package
+      - name: Smoke-test both ITCH decoders with JMH
+        run: |
+          java -jar reference/target/trading-lab-reference-1.0.0-SNAPSHOT-itch-bench.jar ItchDecodeBenchmark \
+            -bm sample -tu ns -t 1 -wi 0 -i 1 -r 200ms -f 1 -foe true
   image:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04

@@ -18,8 +18,8 @@ Use a bounded replay window. If the cursor is too old, send a complete snapshot 
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 06:30–07:30 | Add minimal client stream endpoint or CLI events; query current book/trades | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Bounded quote-feed snapshot and cursor contract |
-| H2 | 20:45–21:45 | Verify stream bounds and practise Java/Spring service fluency | 00–10 slow-subscriber tests · 10–35 Java and Spring failure-boundary round · 35–55 cache DSA and evidence · 55–60 break | Stream results, bounded retry/deadline and transaction decision, cache trace |
+| H1 | 06:30–07:30 | Recover an ITCH book after a synthetic feed gap using replay or a watermarked snapshot | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Book sequence and order quantities before the gap and after recovery |
+| H2 | 20:45–21:45 | Verify ITCH recovery invariants and practise Java/Spring service fluency | 00–10 gap and snapshot tests · 10–35 Java and Spring failure-boundary round · 35–55 cache DSA and evidence · 55–60 break | ITCH recovery evidence, bounded retry/deadline and transaction decision, cache trace |
 
 ## Senior interview rounds
 
@@ -32,6 +32,8 @@ Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-28). Write down the failure or invariant the reading helped clarify.
 
 ## Assignment and acceptance
+
+The scheduled practical uses [ITCH feed recovery](#scheduled-itch-feed-recovery). The client-stream exercise below is an alternate use of the same block.
 
 1. Read [Day28ExerciseTest](../../curriculum/src/test/java/org/tradinglab/connectivity/Day28ExerciseTest.java) before editing [MarketStream.java](../../bank/market-data/src/main/java/org/tradinglab/connectivity/MarketStream.java) (`org.tradinglab.connectivity.MarketStream`).
 2. **Contract.** Implement MarketStream publish/poll for ordered contiguous updates, bounded memory and snapshot fallback. Treat Update.quote as the whole quote snapshot for this lab.
@@ -49,6 +51,18 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 ```
 
 The exercise starts red. Read the assertion or exception, capture a failing case, and run it again after your implementation. Save the exact command, its observed result and one issue or trade-off in your local evidence.
+
+## Scheduled ITCH feed recovery
+
+Use H1 for inbound feed recovery and the first 10 minutes of H2 for verification. The bounded client-stream exercise above is an alternate H1 practical. The timed Java/Spring round starts at minute 10 of H2.
+
+1. Read [the tests](../src/test/java/org/tradinglab/connectivity/ItchRecoveryExerciseTest.java) and [the recovery trace](../../docs/runbooks/NATIVE_CONNECTIVITY.md#itch-feed-recovery).
+2. Implement sequence gating and snapshot installation in [ItchRecovery.java](../../connectivity/messaging/src/main/java/org/tradinglab/connectivity/ItchRecovery.java). Write out `lastApplied`, highest seen, and whether the book is stale for arrivals `1, 3, 2, 3, 3`. The decoder and order mutations are supplied, so this lab can run independently of the benchmark TODO.
+3. Save a short trace showing the book held at sequence 1, caught up to 3 and stayed unchanged on a duplicate. Repeat with a snapshot below the observed gap and a snapshot that covers it.
+
+```powershell
+.\mvnw.cmd -q -Pexercises -Dtest=ItchRecoveryExerciseTest test
+```
 
 ## DSA and viva
 

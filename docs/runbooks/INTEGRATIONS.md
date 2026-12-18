@@ -34,6 +34,8 @@ Repeat identical input, then change units without changing the key. The expected
 
 ## FIX, TCP and UDP
 
+See the [native connectivity labs](NATIVE_CONNECTIVITY.md) for synthetic OUCH over loopback TCP, ITCH replay and Aeron IPC.
+
 ```bash
 ./mvnw -B -f reference/adapters/pom.xml -pl fix -am test
 ```

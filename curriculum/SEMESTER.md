@@ -128,8 +128,8 @@ Phases cover venue and bank (01–10), Java and latency (11–17), storage and i
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:00–08:00 | Add JMH comparison of synchronized, queue and ring baseline; warmup and forks | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | JMH configuration and warmup/fork choices |
-| H2 | 08:00–09:00 | Record throughput and latency percentiles with honest methodology; identify bottleneck; review concurrency | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | Sample JSON and one fair workload comparison or a documented tool blocker |
+| H1 | 07:00–08:00 | Benchmark ITCH decoding before and after removing the payload copy | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Copying baseline JSON, workload and JVM settings |
+| H2 | 08:00–09:00 | Compare ITCH p50, p99, throughput and bytes per operation | 00–10 tests · 10–30 DSA · 30–45 compare sample and allocation data · 45–55 viva/commit · 55–60 break | Matched JMH runs and one limit of the comparison |
 
 ## [Day 18 — Sat 02 Jan 2027 — WAL & durability (4h)](day-18/README.md)
 
@@ -190,7 +190,7 @@ Phases cover venue and bank (01–10), Java and latency (11–17), storage and i
 |---|---|---|---|---|
 | H1 | 07:30–08:30 | Create local QuickFIX/J initiator/acceptor; learn session sequence, heartbeat, execution report | 00–10 reading · 10–50 implement · 50–55 save evidence · 55–60 break | Loopback FIX session and Logon trace |
 | H2 | 08:30–09:30 | Send synthetic message and process response; test duplicate/expired client action | 00–18 contract/failure check · 18–48 DSA · 48–55 log · 55–60 break | NewOrderSingle to ExecutionReport and duplicate ID outcome |
-| H3 | 09:30–10:30 | Add simple socket lab TCP vs UDP; observe local traffic with available Linux tools | 00–08 plan · 08–50 lab · 50–55 measure/verify · 55–60 break | Local TCP frame and UDP datagram observation |
+| H3 | 09:30–10:30 | Implement OUCH enter and cancel over local TCP; exercise order retries and the risk limit | 00–08 plan · 08–50 implement and test · 50–55 measure/verify · 55–60 break | Loopback OUCH repeat and conflict evidence plus reservation balance |
 | H4 | 10:30–11:30 | E-trading protocol round and checkpoint on transports | 00–05 open scenario · 05–30 FIX/late RFQ recovery round · 30–45 FIX vs Kafka vs TCP viva · 45–55 checkpoint grade and commit · 55–60 break | Session and trade reconciliation trace, venue risk escalation and checkpoint grade |
 
 ## [Day 26 — Sun 10 Jan 2027 — Kafka and read model (4h)](day-26/README.md)
@@ -206,15 +206,15 @@ Phases cover venue and bank (01–10), Java and latency (11–17), storage and i
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 06:30–07:30 | Learn why Aeron/Disruptor differs from Kafka; run scoped transport or library experiment | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Pinned Disruptor experiment command and equal-work definition |
+| H1 | 06:30–07:30 | Run Aeron IPC with a stalled subscriber and implement a bounded offer retry | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | BACK_PRESSURED and ordered receipt after the subscriber drains |
 | H2 | 20:45–21:45 | Compare handoffs and write a design trade-off story | 00–12 JMH comparison · 12–30 DSA · 30–45 write trade-off story · 45–55 viva and commit · 55–60 break | Comparable result or blocker plus a private design decision and alternative |
 
 ## [Day 28 — Tue 12 Jan 2027 — Market data stream (2h)](day-28/README.md)
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 06:30–07:30 | Add minimal client stream endpoint or CLI events; query current book/trades | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Bounded quote-feed snapshot and cursor contract |
-| H2 | 20:45–21:45 | Verify stream bounds and practise Java/Spring service fluency | 00–10 slow-subscriber tests · 10–35 Java and Spring failure-boundary round · 35–55 cache DSA and evidence · 55–60 break | Stream results, bounded retry/deadline and transaction decision, cache trace |
+| H1 | 06:30–07:30 | Recover an ITCH book after a synthetic feed gap using replay or a watermarked snapshot | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Book sequence and order quantities before the gap and after recovery |
+| H2 | 20:45–21:45 | Verify ITCH recovery invariants and practise Java/Spring service fluency | 00–10 gap and snapshot tests · 10–35 Java and Spring failure-boundary round · 35–55 cache DSA and evidence · 55–60 break | ITCH recovery evidence, bounded retry/deadline and transaction decision, cache trace |
 
 ## [Day 29 — Wed 13 Jan 2027 — Replication (2h)](day-29/README.md)
 

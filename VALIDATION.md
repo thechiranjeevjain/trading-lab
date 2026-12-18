@@ -62,3 +62,18 @@ The learner baseline build and smoke passed, the original and etcd Day 41 learne
 On 17 December 2026 IST, the reference bridge passed all three live Kafka cases against Docker Compose Kafka 4.1.2 and etcd 3.6.11. The [combined Day 41 test](reference/maven-lab/kafka-bridge/src/test/java/org/tradinglab/mavenlab/kafka/OrderKafkaReplayIT.java) killed the primary JVM after its commit marker and before its TCP acknowledgement. The standby took a higher epoch and restored one fill. The first publisher read etcd and sent the receipt before the client retried. The retry returned the original receipt, and a second publisher sent the same key at offset 1. The Day 24 handler ran once across both consumer processes. The second consumer replay preserved identical inbox bytes and reported `nextOffset=2 duplicates=2 effects=1 units=5`.
 
 All 72 existing reference tests and the 3 standalone etcd failover tests also passed. The learner baseline and smoke passed. With earlier prerequisites completed in a disposable checkout, the learner integration hit the intended publisher TODO and then passed when the missing implementation was supplied in that checkout. Course validation and the live dashboard showed the updated two-hour Day 41 inside the same 45 days and 114 hourly blocks. The progress file retained its original hash. A clean Kafka-only package contained no etcd classes and passed both original live replay cases.
+
+## ITCH, OUCH, Aeron and decoder benchmark
+
+On 18 December 2026 IST, the reference build with `aeron-ipc,exercises,itch-bench` passed 83 tests. Eleven cases cover these labs. ITCH tests repaired the gap by ordered replay and by a watermarked snapshot. A stale snapshot, replayed duplicate and invalid expected message left the previously committed book intact. OUCH sent real binary frames over loopback TCP and verified one reserve/release across duplicate Enter and Cancel requests, plus conflict, cap and malformed-frame cases. Aeron observed a real `BACK_PRESSURED` result from a stalled IPC subscriber. Polling let one pending fragment succeed, and all accepted IDs arrived once in order. The learner baseline passed 3 tests, and the targeted learner suites reached 9 intended TODO errors while 2 scaffold checks passed.
+
+Both JMH packages built, and the learner JAR ran the copying baseline with its direct-decode TODO intact. The reference ran the two decoder methods in sample and throughput modes at one thread, two forks, two 1-second warmups and three 1-second measurements per fork. The table uses latency from sample mode and allocation from throughput mode. The host ran Windows 11 build 26300, Temurin 21.0.12+8 and an Intel Core Ultra 5 125H.
+
+| Decoder path | p50 (ns/op) | p99 (ns/op) | Throughput (million ops/s) | Allocation (B/op) |
+| --- | ---: | ---: | ---: | ---: |
+| Copying | 100 | 300 | 48.0 | 96 |
+| Direct | 100 | 100 | 165.2 | 40 |
+
+Throughput varied across the six measured iterations. JMH reported 99.9% score errors of ±7.9 and ±64.6 million ops/s for copying and direct respectively. Latency samples were coarse on this host. Allocation dropped by 56 B/op in throughput mode, while both methods still returned a result record. This is a hot synthetic decode comparison. See the [reproduction commands](docs/runbooks/NATIVE_CONNECTIVITY.md#measure-before-and-after).
+
+Course validation and a read-only Edge run checked the four updated lesson routes, 45 days, 114 hours and 21 timed rounds. Edge rendered the recovery diagram, and the progress file retained its previous hash.

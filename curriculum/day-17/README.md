@@ -18,14 +18,16 @@ Use separate forks, modes, sample sizes and identical work definitions. A microb
 
 | Hour | IST | Lab activity | Minute marks within the hour | Evidence |
 |---|---|---|---|---|
-| H1 | 07:00–08:00 | Add JMH comparison of synchronized, queue and ring baseline; warmup and forks | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | JMH configuration and warmup/fork choices |
-| H2 | 08:00–09:00 | Record throughput and latency percentiles with honest methodology; identify bottleneck; review concurrency | 00–10 tests · 10–30 DSA · 30–45 debug or refine · 45–55 viva/commit · 55–60 break | Sample JSON and one fair workload comparison or a documented tool blocker |
+| H1 | 07:00–08:00 | Benchmark ITCH decoding before and after removing the payload copy | 00–10 reading · 10–20 invariants · 20–50 practical · 50–55 capture · 55–60 break | Copying baseline JSON, workload and JVM settings |
+| H2 | 08:00–09:00 | Compare ITCH p50, p99, throughput and bytes per operation | 00–10 tests · 10–30 DSA · 30–45 compare sample and allocation data · 45–55 viva/commit · 55–60 break | Matched JMH runs and one limit of the comparison |
 
 ## Ten-minute reading
 
 Start with [the lab notes](../../docs/benchmarks/MEASURE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-17). Write down the failure or invariant the reading helped clarify.
 
 ## Assignment and acceptance
+
+The scheduled work uses the [ITCH decoder comparison](#scheduled-itch-decoder-comparison). The handoff exercise below is an alternate use of the practical and measurement blocks.
 
 1. Read [Day17ExerciseTest](../../curriculum/src/test/java/org/tradinglab/benchmarks/Day17ExerciseTest.java) before editing [Measurements.java](../../benchmarks/src/main/java/org/tradinglab/benchmarks/Measurements.java) (`org.tradinglab.benchmarks.Measurements`).
 2. **Contract.** Implement Measurements.percentile with nearest rank, ordered copy and range checks, plus per-second rate. Run JMH and record your actual settings.
@@ -43,6 +45,18 @@ Start with [the lab notes](../../docs/benchmarks/MEASURE.md). Spend five minutes
 ```
 
 The exercise starts red. Read the assertion or exception, capture a failing case, and run it again after your implementation. Run the optional JMH module. Keep raw results and compare same-unit measurements from the same machine.
+
+## Scheduled ITCH decoder comparison
+
+Use the H1 practical block and H2 measurement block for this lab. The handoff experiment above is an alternate workload for those blocks.
+
+1. Read [the decoder tests](../src/test/java/org/tradinglab/connectivity/ItchDecodeExerciseTest.java). Run the copying baseline using [the benchmark recipe](../../docs/runbooks/NATIVE_CONNECTIVITY.md#measure-before-and-after). Save its raw JSON outside the build folder.
+2. Complete `direct` in [ItchAddFields.java](../../connectivity/messaging/src/main/java/org/tradinglab/connectivity/ItchAddFields.java). Start with the offset table used by the copying baseline and verify unaligned, unsigned and malformed input.
+3. Run both variants with the same settings. Report p50, p99, ops/s and B/op. Explain what conclusion you would withhold if p99 moved by a few nanoseconds but B/op dropped sharply.
+
+```powershell
+.\mvnw.cmd -q -Pexercises -Dtest=ItchDecodeExerciseTest test
+```
 
 ## DSA and viva
 

@@ -11,6 +11,7 @@ A 45-day Java 21 engineering semester using synthetic EUR/USD. The fixed calenda
 | [Assessments](curriculum/ASSESSMENTS.md) · [Skill matrix](curriculum/SKILL_MATRIX.md) · [Senior readiness audit](docs/interviews/SENIOR_READINESS.md) | Diagnostics, mock interviews and senior competency gaps |
 | [Engine model](docs/architecture/ENGINE.md) · [ADR](docs/adr/0001-local-boundaries.md) | Units, ownership, acknowledgements and recovery boundaries |
 | [Glossary](docs/glossary/README.md) · [Reading map](docs/READINGS.md) · [Dependency pins](docs/DEPENDENCIES.md) | Domain vocabulary, primary manuals and tool versions |
+| [Native connectivity labs](docs/runbooks/NATIVE_CONNECTIVITY.md) | Synthetic ITCH replay, OUCH loopback order entry, Aeron IPC and decoder benchmarking |
 | [Platform](docs/runbooks/PLATFORM.md) · [AWS](infrastructure/aws/README.md) | Optional local profiles and separately authorized cloud lab |
 | [Validation](VALIDATION.md) · [Scope](SCOPE.md) | Observed checks, limitations and reference coverage |
 
@@ -23,7 +24,7 @@ The root Maven build compiles the learner source folders. Run lesson commands fr
 | `common/` | Shared market types, the runnable baseline, and concurrency exercises |
 | `exchange/` | Matching engine, order book, and risk engine |
 | `bank/` | Market data, pricing, RFQ, execution capstone, hedging, and P&L |
-| `connectivity/` | FIX session exercise, messaging, and transport |
+| `connectivity/` | FIX, OUCH loopback, ITCH feed recovery, and messaging |
 | `resilience/` | Journal, snapshots, backup/restore, and replication |
 | `frontend/` · `operations-agent/` · `benchmarks/` | Study dashboard, read-only diagnostics, and measurement exercises |
 | `infrastructure/` | Docker and Compose, Kubernetes, AWS lab, and monitoring |
