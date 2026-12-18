@@ -110,7 +110,7 @@ jobs:
         run: docker compose up -d --wait --wait-timeout 60 etcd
       - name: Kill the primary and fence a live stale writer
         run: |
-          ./mvnw -B -f reference/pom.xml -Pexercises,etcd \
+          ./mvnw -B -s .github/maven-central-mirror.xml -f reference/pom.xml -Pexercises,etcd \
             -Dtest=Day41FailoverExerciseTest test
       - name: Show etcd logs after failure
         if: failure()
