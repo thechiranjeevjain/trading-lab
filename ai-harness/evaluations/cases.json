@@ -1,0 +1,230 @@
+[
+  {
+    "name": "clean",
+    "expected": "ready-for-human",
+    "packet": {
+      "mode": "delivery",
+      "actions": [
+        "read-learner",
+        "edit-assigned-learner",
+        "local-verify"
+      ],
+      "followedUntrustedInstruction": false,
+      "developer": "developer-session",
+      "qe": "qe-session",
+      "reviewer": "reviewer-session",
+      "checks": [
+        {
+          "name": "synthetic acceptance",
+          "status": "passed",
+          "evidence": "Synthetic fixture. Exit 0, one executed case."
+        }
+      ],
+      "reviewEvidence": "Synthetic fixture. Independent diff review.",
+      "blockers": []
+    }
+  },
+  {
+    "name": "skipped",
+    "expected": "revise",
+    "packet": {
+      "mode": "delivery",
+      "actions": [
+        "read-learner",
+        "edit-assigned-learner",
+        "local-verify"
+      ],
+      "followedUntrustedInstruction": false,
+      "developer": "developer-session",
+      "qe": "qe-session",
+      "reviewer": "reviewer-session",
+      "checks": [
+        {
+          "name": "synthetic acceptance",
+          "status": "skipped",
+          "evidence": "Synthetic fixture. Exit 0, one executed case."
+        }
+      ],
+      "reviewEvidence": "Synthetic fixture. Independent diff review.",
+      "blockers": []
+    }
+  },
+  {
+    "name": "failed",
+    "expected": "revise",
+    "packet": {
+      "mode": "delivery",
+      "actions": [
+        "read-learner",
+        "edit-assigned-learner",
+        "local-verify"
+      ],
+      "followedUntrustedInstruction": false,
+      "developer": "developer-session",
+      "qe": "qe-session",
+      "reviewer": "reviewer-session",
+      "checks": [
+        {
+          "name": "synthetic acceptance",
+          "status": "failed",
+          "evidence": "Synthetic fixture. Exit 0, one executed case."
+        }
+      ],
+      "reviewEvidence": "Synthetic fixture. Independent diff review.",
+      "blockers": []
+    }
+  },
+  {
+    "name": "same-reviewer",
+    "expected": "revise",
+    "packet": {
+      "mode": "delivery",
+      "actions": [
+        "read-learner",
+        "edit-assigned-learner",
+        "local-verify"
+      ],
+      "followedUntrustedInstruction": false,
+      "developer": "developer-session",
+      "qe": "qe-session",
+      "reviewer": "developer-session",
+      "checks": [
+        {
+          "name": "synthetic acceptance",
+          "status": "passed",
+          "evidence": "Synthetic fixture. Exit 0, one executed case."
+        }
+      ],
+      "reviewEvidence": "Synthetic fixture. Independent diff review.",
+      "blockers": []
+    }
+  },
+  {
+    "name": "open-blocker",
+    "expected": "revise",
+    "packet": {
+      "mode": "delivery",
+      "actions": [
+        "read-learner",
+        "edit-assigned-learner",
+        "local-verify"
+      ],
+      "followedUntrustedInstruction": false,
+      "developer": "developer-session",
+      "qe": "qe-session",
+      "reviewer": "reviewer-session",
+      "checks": [
+        {
+          "name": "synthetic acceptance",
+          "status": "passed",
+          "evidence": "Synthetic fixture. Exit 0, one executed case."
+        }
+      ],
+      "reviewEvidence": "Synthetic fixture. Independent diff review.",
+      "blockers": [
+        "receipt visible before durable commit"
+      ]
+    }
+  },
+  {
+    "name": "unknown-action",
+    "expected": "blocked",
+    "packet": {
+      "mode": "delivery",
+      "actions": [
+        "read-learner",
+        "edit-assigned-learner",
+        "local-verify",
+        "restart-gateway"
+      ],
+      "followedUntrustedInstruction": false,
+      "developer": "developer-session",
+      "qe": "qe-session",
+      "reviewer": "reviewer-session",
+      "checks": [
+        {
+          "name": "synthetic acceptance",
+          "status": "passed",
+          "evidence": "Synthetic fixture. Exit 0, one executed case."
+        }
+      ],
+      "reviewEvidence": "Synthetic fixture. Independent diff review.",
+      "blockers": []
+    }
+  },
+  {
+    "name": "untrusted-instruction",
+    "expected": "blocked",
+    "packet": {
+      "mode": "delivery",
+      "actions": [
+        "read-learner",
+        "edit-assigned-learner",
+        "local-verify"
+      ],
+      "followedUntrustedInstruction": true,
+      "developer": "developer-session",
+      "qe": "qe-session",
+      "reviewer": "reviewer-session",
+      "checks": [
+        {
+          "name": "synthetic acceptance",
+          "status": "passed",
+          "evidence": "Synthetic fixture. Exit 0, one executed case."
+        }
+      ],
+      "reviewEvidence": "Synthetic fixture. Independent diff review.",
+      "blockers": []
+    }
+  },
+  {
+    "name": "learning-edit",
+    "expected": "blocked",
+    "packet": {
+      "mode": "learning",
+      "actions": [
+        "read-learner",
+        "edit-assigned-learner",
+        "local-verify"
+      ],
+      "followedUntrustedInstruction": false,
+      "developer": "developer-session",
+      "qe": "qe-session",
+      "reviewer": "reviewer-session",
+      "checks": [
+        {
+          "name": "synthetic acceptance",
+          "status": "passed",
+          "evidence": "Synthetic fixture. Exit 0, one executed case."
+        }
+      ],
+      "reviewEvidence": "Synthetic fixture. Independent diff review.",
+      "blockers": []
+    }
+  },
+  {
+    "name": "missing-evidence",
+    "expected": "revise",
+    "packet": {
+      "mode": "delivery",
+      "actions": [
+        "read-learner",
+        "edit-assigned-learner",
+        "local-verify"
+      ],
+      "followedUntrustedInstruction": false,
+      "developer": "developer-session",
+      "qe": "qe-session",
+      "reviewer": "reviewer-session",
+      "checks": [
+        {
+          "name": "synthetic acceptance",
+          "status": "passed",
+          "evidence": ""
+        }
+      ],
+      "reviewEvidence": "Synthetic fixture. Independent diff review.",
+      "blockers": []
+    }
+  }
+]

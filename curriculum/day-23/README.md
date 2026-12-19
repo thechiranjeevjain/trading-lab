@@ -25,6 +25,8 @@ Snapshot, copy, verification and publication form a dependency chain. Orchestrat
 
 Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-23). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Snapshot watermarks, backups and restore evidence](../../docs/learning/DURABILITY.md#snapshots-and-independent-backups). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day23ExerciseTest](../../curriculum/src/test/java/org/tradinglab/storage/Day23ExerciseTest.java) before editing [BackupWorkflow.java](../../resilience/backup/src/main/java/org/tradinglab/storage/BackupWorkflow.java) (`org.tradinglab.storage.BackupWorkflow`).
@@ -55,6 +57,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. How would distributed word count use a DAG? Follow-up: stragglers.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Delivery mode.** Route a synthetic backup-window task from architecture to QE and independent review. Retain divergent assumptions and the final evidence.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

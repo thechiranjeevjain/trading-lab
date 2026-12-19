@@ -33,6 +33,8 @@ Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-04). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Order book, price-time priority and reservations](../../docs/learning/MARKETS.md#exchange-and-order-book). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day04ExerciseTest](../../curriculum/src/test/java/org/tradinglab/exchange/Day04ExerciseTest.java) before editing [OrderLifecycle.java](../../exchange/order-book/src/main/java/org/tradinglab/exchange/OrderLifecycle.java) (`org.tradinglab.exchange.OrderLifecycle`).
@@ -63,6 +65,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. How would you debug a conservation failure? Follow-up: smallest reproducible seed.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Learning mode.** Run the order-lifecycle skill on your own design sketch. Check that the agent stays inside the learner scope and names cancel edge cases.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

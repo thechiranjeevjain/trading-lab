@@ -20,6 +20,7 @@ jobs:
       - run: ./mvnw -B -f reference/maven-lab/pom.xml clean verify
       - run: ./mvnw -B -f reference/maven-lab/pom.xml -Porder-kafka -pl kafka-bridge -am -Dtest=OrderInboxTest -Dsurefire.failIfNoSpecifiedTests=false test
       - run: python3 scripts/check_course.py
+      - run: python3 ai-harness/harness.py eval
       - run: python3 -m unittest discover -s scripts -p test_progress_dashboard.py
       - run: python3 -m unittest discover -s operations-agent -p 'test_*.py'
       - run: |

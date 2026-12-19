@@ -33,6 +33,8 @@ Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 Start with [the lab notes](../../docs/runbooks/INTEGRATIONS.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-25). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Framing, sequence, offsets and effects](../../docs/learning/MESSAGING.md#bytes-messages-and-effects). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day25ExerciseTest](../../curriculum/src/test/java/org/tradinglab/connectivity/Day25ExerciseTest.java) before editing [SessionGate.java](../../connectivity/fix-gateway/src/main/java/org/tradinglab/connectivity/SessionGate.java) (`org.tradinglab.connectivity.SessionGate`).
@@ -77,6 +79,12 @@ This lab's loopback path admits orders independently of a feed. Day 28 uses the 
 3. Does a heartbeat prove app readiness? Follow-up: stalled matching owner.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Learning mode.** Trace FIX sequencing unaided. Ask the reviewer for one resend or gap example and check it against the wire data.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

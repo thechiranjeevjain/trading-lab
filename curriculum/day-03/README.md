@@ -25,6 +25,8 @@ Resting limit sets the execution price. Each fill debits the same quantity from 
 
 Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-03). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Order book, price-time priority and reservations](../../docs/learning/MARKETS.md#exchange-and-order-book). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day03ExerciseTest](../../curriculum/src/test/java/org/tradinglab/exchange/Day03ExerciseTest.java) before editing [Matching.java](../../exchange/matching-engine/src/main/java/org/tradinglab/exchange/Matching.java) (`org.tradinglab.exchange.Matching`).
@@ -55,6 +57,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. How do you bound cost? Follow-up: a sweep of many levels.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Learning mode.** Create a two-file context for matching. Explain which book implementation detail the reviewer actually needs and test a partial-fill trace.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

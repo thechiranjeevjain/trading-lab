@@ -31,6 +31,8 @@ Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-28). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Framing, sequence, offsets and effects](../../docs/learning/MESSAGING.md#bytes-messages-and-effects). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 The scheduled practical starts with [ITCH feed recovery](#scheduled-itch-feed-recovery) and finishes with the [Aeron order retry](#scheduled-aeron-gap-and-order-retry). The bounded client-stream exercise is an alternate use of H1.
@@ -102,6 +104,12 @@ Use Exercise 67 as the thread-safety follow-up during the H2 cache drill. Keep t
 - [67 · Concurrent LFU reference](../../../TechStudyNotes/Codes/DSA10days/src/main/java/org/chijai/concurrency/Exercise67ConcurrentLfuCache.java)
 
 </details>
+
+## AI engineering practice
+
+**H1 · Delivery mode.** Have QE generate a small missing-update trace. Inspect the watermark and explain how a consumer detects a gap without trusting logs blindly.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

@@ -25,6 +25,8 @@ The secondary accepts a contiguous committed prefix and rejects divergence. The 
 
 Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-29). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Replication lag and quorum](../../docs/learning/FAILOVER.md#replication-and-quorum). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day29ExerciseTest](../../curriculum/src/test/java/org/tradinglab/resilience/Day29ExerciseTest.java) before editing [Replica.java](../../resilience/replication/src/main/java/org/tradinglab/resilience/Replica.java) (`org.tradinglab.resilience.Replica`).
@@ -55,6 +57,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. What happens when replica restarts? Follow-up: truncated tail.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Learning mode.** Draw the committed watermark and lag yourself. Compare the proposed diagnosis with one measured replication failure.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

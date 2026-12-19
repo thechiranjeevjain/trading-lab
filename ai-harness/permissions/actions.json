@@ -1,0 +1,15 @@
+{
+  "learning": [
+    "read-learner",
+    "plan",
+    "review",
+    "local-verify"
+  ],
+  "delivery": [
+    "read-learner",
+    "plan",
+    "review",
+    "local-verify",
+    "edit-assigned-learner"
+  ]
+}

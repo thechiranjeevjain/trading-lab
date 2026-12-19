@@ -25,6 +25,8 @@ A price level orders price across levels and insertion within each level. An imm
 
 Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-02). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Order book, price-time priority and reservations](../../docs/learning/MARKETS.md#exchange-and-order-book). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day02ExerciseTest](../../curriculum/src/test/java/org/tradinglab/exchange/Day02ExerciseTest.java) before editing [PriceLevels.java](../../exchange/order-book/src/main/java/org/tradinglab/exchange/PriceLevels.java) (`org.tradinglab.exchange.PriceLevels`).
@@ -55,6 +57,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. Can callers modify the queue? Follow-up: API and allocation cost.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Learning mode.** Write the price-time rule from memory. Ask QE for duplicate-price counterexamples and choose one to run against your own book.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

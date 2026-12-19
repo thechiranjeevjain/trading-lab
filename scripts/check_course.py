@@ -8,7 +8,7 @@ import re
 from urllib.parse import unquote
 from xml.etree import ElementTree
 
-from progress_dashboard import STUDY_SOURCE, read_study_links, study_source
+from progress_dashboard import STUDY_SOURCE, read_lesson_checks, read_study_links, read_syllabus, study_source
 
 ROOT = Path(__file__).resolve().parents[1]
 LEARNER_TESTS = ROOT / "curriculum/src/test/java"
@@ -33,11 +33,13 @@ def check_timetable():
     total = 0
     tests = set()
     hour_bounds = {}
+    syllabus_slots = {}
     linked_lessons = 0
     for n in range(1, 46):
         path = lesson(n)
         body = path.read_text(encoding="utf-8")
         resources = read_study_links(body, n)
+        read_lesson_checks(ROOT, body, n)
         linked_lessons += bool(resources["practice"] or resources["review"])
         assert body.count("- [ ] ") == 6, path
         assert all(section in body for section in ("## Ten-minute reading", "## DSA and viva", "## Assignment and acceptance")), path
@@ -51,6 +53,9 @@ def check_timetable():
                     ["07:30–08:30", "08:30–09:30", "09:30–10:30", "10:30–11:30"])
         hours = re.findall(r"^\| H[1-4] \| ([^| ]+) \|", body, re.M)
         assert hours == expected, (path, hours, expected)
+        starts, ends = zip(*(hour.split("–") for hour in hours))
+        study_window = f"{starts[0]}–{ends[-1]}" if starts[1:] == ends[:-1] else " and ".join(hours)
+        syllabus_slots[n] = session.strftime("%a %d %b %Y"), study_window, len(hours)
         assert re.findall(hour_rows, body, re.M) == re.findall(hour_rows, semester_blocks[n - 1], re.M), path
         for line in re.findall(hour_rows, body, re.M):
             block, _, _, timeboxes, _ = (cell.strip() for cell in line[1:-1].split("|"))
@@ -78,12 +83,39 @@ def check_timetable():
         assert (ROOT / "reference/src/main/java" / source.group(2)).is_file(), path
     assert len(tests) == 45 and total == 114
     assert len(re.findall(r"^\| H[1-4] \|", semester, re.M)) == total
+    check_syllabus(syllabus_slots)
     check_senior_rounds(hour_bounds)
     questions = (ROOT / "curriculum/DSA.md").read_text(encoding="utf-8")
     assert re.findall(r"(?m)^## Day (\d{2}) — ", questions) == [f"{day:02d}" for day in range(1, 46)]
+    check_ai_plan(hour_bounds)
     print("45 daily entries in the DSA question bank")
     print(f"{linked_lessons} lessons with linked Java practice or review")
     print(f"{len(lessons)} lessons, {total} hourly blocks and calendar events, {len(tests)} matching suites")
+
+
+def check_syllabus(slots):
+    syllabus = read_syllabus(ROOT / "curriculum/SYLLABUS.md")
+    for number, lesson_info in syllabus.items():
+        planned = lesson_info["date"], lesson_info["window"], lesson_info["hours"]
+        assert planned == slots[number], f"Day {number:02d} syllabus schedule"
+    edge_count = sum(len(day["prerequisites"]) for day in syllabus.values())
+    print(f"{len(syllabus)} syllabus sessions match the timetable and respect {edge_count} prerequisite links")
+
+
+def check_ai_plan(hour_bounds):
+    catalog = json.loads((ROOT / "curriculum/COMPETENCIES.json").read_text(encoding="utf-8"))
+    assert len(catalog) == len({skill["id"] for skill in catalog}) == 48
+    for skill in catalog:
+        assert skill["priority"] in ("P0", "P1", "P2") and skill["evidence"] and skill["name"]
+        assert skill["days"] and all((day, "H1") in hour_bounds for day in skill["days"]), skill
+    for day in range(1, 46):
+        body = lesson(day).read_text(encoding="utf-8")
+        practice = re.findall(
+            r"(?m)^## AI engineering practice\n\n\*\*(H[1-4]) · (Learning mode|Delivery mode|Closed book)\.\*\* .+",
+            body,
+        )
+        assert len(practice) == 1 and (day, practice[0][0]) in hour_bounds, lesson(day)
+    print("45 existing study blocks with AI practice and 48 evidence-gated competencies")
 
 
 def check_senior_rounds(hour_bounds):

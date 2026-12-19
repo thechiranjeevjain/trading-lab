@@ -25,6 +25,8 @@ An application frame sits above TCP. Bytes can arrive in chunks or not at all be
 
 Start with [the lab notes](../../docs/runbooks/INTEGRATIONS.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-31). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Ports, readiness and service boundaries](../../docs/learning/PLATFORM.md#from-laptop-to-ready-service). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day31ExerciseTest](../../curriculum/src/test/java/org/tradinglab/connectivity/Day31ExerciseTest.java) before editing [LineProtocol.java](../../connectivity/messaging/src/main/java/org/tradinglab/connectivity/LineProtocol.java) (`org.tradinglab.connectivity.LineProtocol`).
@@ -55,6 +57,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. TCP vs UDP? Follow-up: deadlines and framing.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Learning mode.** Take one socket or process observation yourself. Compare an agent hypothesis against exit status, endpoint ownership and timeout evidence.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

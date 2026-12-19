@@ -1,5 +1,7 @@
 # JVM, JMH and Disruptor lab
 
+[Java and latency diagrams](../learning/JVM.md).
+
 Day 17's [ITCH decoder benchmark](../runbooks/NATIVE_CONNECTIVITY.md#measure-before-and-after) compares copying and direct reads using the learner's own implementation. The handoff benchmark below covers a different workload and can use the same study block.
 
 Build opt-in adapters after finishing the corresponding exercise. JMH 1.37 and Disruptor 4.0.0 use the Java 21 wrapper build.

@@ -25,6 +25,8 @@ Use separate forks, modes, sample sizes and identical work definitions. A microb
 
 Start with [the lab notes](../../docs/benchmarks/MEASURE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-17). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Queueing, measurement boundaries and tail latency](../../docs/learning/JVM.md#queueing-and-latency). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 The scheduled work uses the [ITCH decoder comparison](#scheduled-itch-decoder-comparison). The handoff exercise below is an alternate use of the practical and measurement blocks.
@@ -69,6 +71,12 @@ Use the H1 practical block and H2 measurement block for this lab. The handoff ex
 3. Compare throughput and latency mode. Follow-up: queue transfer.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Delivery mode.** Freeze JMH inputs and ask the reviewer to spot warmup, allocation or p99 mistakes. Add one evaluation case that catches a bad claim.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

@@ -33,6 +33,8 @@ Use the [six-story checklist](../SENIOR_ROUNDS.md#story-preparation) for today's
 
 Start with [the lab notes](../../docs/interviews/HIRING_MANAGER.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-44). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Cold explanation, a counterexample and the limits of the proof](../../docs/learning/CAPSTONE.md#defend-the-result). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day44ExerciseTest](../../curriculum/src/test/java/org/tradinglab/assessment/Day44ExerciseTest.java) before editing [StoryChecklist.java](../../curriculum/src/main/java/org/tradinglab/assessment/StoryChecklist.java) (`org.tradinglab.assessment.StoryChecklist`).
@@ -63,6 +65,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. How did you respond to an incident? Follow-up: change and coaching.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Closed book.** Tell an ownership story without AI assistance. Use the debrief to separate your decisions, observed results and tool contributions.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

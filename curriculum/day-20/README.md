@@ -27,6 +27,8 @@ Use the [six-story checklist](../SENIOR_ROUNDS.md#story-preparation) for today's
 
 Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-20). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Snapshot watermarks, backups and restore evidence](../../docs/learning/DURABILITY.md#snapshots-and-independent-backups). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day20ExerciseTest](../../curriculum/src/test/java/org/tradinglab/storage/Day20ExerciseTest.java) before editing [PositionalCopy.java](../../resilience/backup/src/main/java/org/tradinglab/storage/PositionalCopy.java) (`org.tradinglab.storage.PositionalCopy`).
@@ -57,6 +59,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. How can a source change escape size validation? Follow-up: snapshot the input.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Delivery mode.** Retrieve the earlier bounded-queue decision with its source and verify whether it applies to file-copy cancellation. Record what changed.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

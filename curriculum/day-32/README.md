@@ -33,6 +33,8 @@ Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-32). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Quorum and the failure model](../../docs/learning/FAILOVER.md#replication-and-quorum). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day32ExerciseTest](../../curriculum/src/test/java/org/tradinglab/resilience/Day32ExerciseTest.java) before editing [RecoveryBudget.java](../../resilience/replication/src/main/java/org/tradinglab/resilience/RecoveryBudget.java) (`org.tradinglab.resilience.RecoveryBudget`).
@@ -63,6 +65,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. How do you size independent backup? Follow-up: copy window bandwidth.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Delivery mode.** Ask the architect to propose a quorum failure and QE to define a failing check. Diagnose the minimum reproducible local trace.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

@@ -34,6 +34,8 @@ Start with [the lab notes](../../curriculum/ASSESSMENTS.md). Spend five minutes 
 
 Use the sizing helper during the HLD and bring the diagnostic reasoning from Day 33. Capture its fixture during the evidence slot.
 
+**Concept companion.** [Cold explanation, a counterexample and the limits of the proof](../../docs/learning/CAPSTONE.md#defend-the-result). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day43ExerciseTest](../../curriculum/src/test/java/org/tradinglab/assessment/Day43ExerciseTest.java) before editing [DesignMath.java](../../curriculum/src/main/java/org/tradinglab/assessment/DesignMath.java) (`org.tradinglab.assessment.DesignMath`).
@@ -66,6 +68,12 @@ The full cold DSA rounds run on Days 12 and 22, and the incident mock runs on Da
 3. Which failure recovers within RTO? Follow-up: partition and primary loss.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Closed book.** Defend the HLD and its capacity estimates unaided. In the scheduled debrief, ask a reviewer for one changed constraint and check its effect.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

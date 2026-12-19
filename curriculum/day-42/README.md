@@ -32,6 +32,8 @@ Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 Start with [the lab notes](../../curriculum/ASSESSMENTS.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-42). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Cold explanation, a counterexample and the limits of the proof](../../docs/learning/CAPSTONE.md#defend-the-result). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day42ExerciseTest](../../curriculum/src/test/java/org/tradinglab/assessment/Day42ExerciseTest.java) before editing [TimedSystems.java](../../curriculum/src/main/java/org/tradinglab/assessment/TimedSystems.java) (`org.tradinglab.assessment.TimedSystems`).
@@ -62,6 +64,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. Where do you put timeout? Follow-up: cleanup guarantee.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Closed book.** Keep the timed system-coding attempt unaided. After the timebox, use QE to find one missed test and record the original result first.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

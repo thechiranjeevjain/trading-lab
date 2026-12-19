@@ -31,6 +31,8 @@ Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-41). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [The order trace from commit to one consumer effect](../../docs/learning/CAPSTONE.md#one-order-across-process-death-and-kafka-replay). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day41ExerciseTest](../src/test/java/org/tradinglab/application/Day41ExerciseTest.java). Implement `commit` and `recover` in [DurableOrderFlow.java](../../exchange/matching-engine/src/main/java/org/tradinglab/exchange/DurableOrderFlow.java). The [loopback gateway](../../connectivity/messaging/src/main/java/org/tradinglab/connectivity/DurableOrderGateway.java) and [frame I/O](../../exchange/matching-engine/src/main/java/org/tradinglab/exchange/OrderCommitLog.java) are provided.
@@ -122,6 +124,12 @@ H2 uses the reviewable handoff round. The DSA drill below is an optional substit
 3. What did recovery prove? Follow-up: explain why the storage write must compare the epoch in its own transaction, then explain which operation deduplicates an order published by two separate Kafka producers.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H2 · Delivery mode.** Use the crash and replay evidence for a four-role handoff. Ask an independent reviewer to explain one-fill settlement and apply the gate before approval.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

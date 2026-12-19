@@ -25,6 +25,8 @@ Liveness tests whether restart may help. Readiness gates traffic. Startup protec
 
 Start with [the lab notes](../../docs/runbooks/PLATFORM.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-36). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Packaging, process readiness and release evidence](../../docs/learning/PLATFORM.md#from-laptop-to-ready-service). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day36ExerciseTest](../../curriculum/src/test/java/org/tradinglab/platform/Day36ExerciseTest.java) before editing [Probes.java](../../infrastructure/kubernetes/src/main/java/org/tradinglab/platform/Probes.java) (`org.tradinglab.platform.Probes`).
@@ -55,6 +57,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. What are requests vs limits? Follow-up: CPU throttling.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Delivery mode.** Have the architect state Deployment/Service boundaries. Verify the agent's proposed probe and rollout only in the local lab.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

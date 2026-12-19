@@ -1,14 +1,18 @@
-# TradingLab
+# TradingLab 2.0
 
-A 45-day Java 21 engineering semester using synthetic EUR/USD. The fixed calendar runs 16 December 2026 through 29 January 2027 in Asia/Kolkata, with 114 planned hours. Each lesson pairs a small practice contract with an independent acceptance suite and a practical lab.
+**Open the [study index](INDEX.md) to start or resume a lesson.**
+
+A 45-day Java 21 engineering semester using synthetic EUR/USD. The fixed calendar runs 16 December 2026 through 29 January 2027 in Asia/Kolkata, with 114 planned hours. Each lesson pairs a practice contract and its acceptance suite with a scoped AI-assisted engineering activity.
 
 **Begin with [Day 1](curriculum/day-01/README.md), [setup](docs/runbooks/SETUP.md), and the [baseline diagnostic](curriculum/ASSESSMENTS.md#baseline-diagnostic).** Keep `reference/` closed until after an attempt. Open the root `pom.xml` in IntelliJ and edit the practice file linked from the day's lesson.
 
 | Path | Use |
 |---|---|
-| [Semester](curriculum/SEMESTER.md) · [Calendar file](curriculum/calendar.ics) · [Progress](curriculum/PROGRESS.md) | Fixed schedule, optional calendar import, evidence and scores |
+| [AI engineering harness](ai-harness/README.md) · [Competency catalog](curriculum/COMPETENCIES.json) | Four roles, two study modes, 48 evidence checks and a paired productivity scorecard |
+| [Syllabus](curriculum/SYLLABUS.md) · [Semester timetable](curriculum/SEMESTER.md) · [Calendar file](curriculum/calendar.ics) · [Progress](curriculum/PROGRESS.md) | Prerequisite order, daily and hourly schedule, optional calendar import, evidence and scores |
 | [Exact DSA questions](curriculum/DSA.md) | Recall questions, Java problem statements, examples and timed-round routing |
 | [Assessments](curriculum/ASSESSMENTS.md) · [Skill matrix](curriculum/SKILL_MATRIX.md) · [Senior readiness audit](docs/interviews/SENIOR_READINESS.md) | Diagnostics, mock interviews and senior competency gaps |
+| [Concept companions](docs/learning/README.md) · [Chronology](docs/learning/HISTORY.md) · [Engineering journal](docs/engineering-journal/README.md) | Mermaid diagrams, first principles, source-backed history and verified trial notes |
 | [Engine model](docs/architecture/ENGINE.md) · [ADR](docs/adr/0001-local-boundaries.md) | Units, ownership, acknowledgements and recovery boundaries |
 | [Glossary](docs/glossary/README.md) · [Reading map](docs/READINGS.md) · [Dependency pins](docs/DEPENDENCIES.md) | Domain vocabulary, primary manuals and tool versions |
 | [Native connectivity labs](docs/runbooks/NATIVE_CONNECTIVITY.md) | Synthetic ITCH replay, OUCH loopback order entry, Aeron IPC and decoder benchmarking |
@@ -21,6 +25,7 @@ The root Maven build compiles the learner source folders. Run lesson commands fr
 
 | Folder | Responsibilities |
 |---|---|
+| `ai-harness/` | Engineering prompts, skills, context, permissions, evaluation and workflow |
 | `common/` | Shared market types, the runnable baseline, and concurrency exercises |
 | `exchange/` | Matching engine, order book, and risk engine |
 | `bank/` | Market data, pricing, RFQ, execution capstone, hedging, and P&L |

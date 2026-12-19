@@ -27,6 +27,8 @@ The snapshot state and sequence must describe the same cut. Immutable views perm
 
 Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-19). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Snapshot watermarks, backups and restore evidence](../../docs/learning/DURABILITY.md#snapshots-and-independent-backups). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day19ExerciseTest](../../curriculum/src/test/java/org/tradinglab/storage/Day19ExerciseTest.java) before editing [Snapshots.java](../../resilience/snapshots/src/main/java/org/tradinglab/storage/Snapshots.java) (`org.tradinglab.storage.Snapshots`).
@@ -57,6 +59,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. Why retain snapshots? Follow-up: active readers.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Learning mode.** Trace snapshot watermark and replay unaided. Ask for a counterexample involving stale snapshot identity, then verify it locally.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

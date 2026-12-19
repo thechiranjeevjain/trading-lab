@@ -1,5 +1,7 @@
 # Skills and interview coverage
 
+Use the dashboard's [competency checklist](COMPETENCIES.json) for the 48 technical and AI evidence tasks. The matrix below maps those skills to the existing senior rounds.
+
 The named rounds are practice categories. Confirm actual interview formats with a recruiter. Each row names a kit of evidence for discussion.
 
 Use the [senior rounds](SENIOR_ROUNDS.md) for timed prompts and evidence. The [senior engineering readiness audit](../docs/interviews/SENIOR_READINESS.md) records the integration rationale and role calibration.

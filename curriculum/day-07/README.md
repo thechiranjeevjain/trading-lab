@@ -27,6 +27,8 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 
 Use the [FX maths sheet](../../docs/glossary/FX_MATH.md) to check the units of the spread and inventory skew.
 
+**Concept companion.** [Dealer pricing, inventory signs and hedging](../../docs/learning/MARKETS.md#bank-pricing-and-inventory). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day07ExerciseTest](../../curriculum/src/test/java/org/tradinglab/bank/Day07ExerciseTest.java) before editing [Pricing.java](../../bank/pricing-engine/src/main/java/org/tradinglab/bank/Pricing.java) (`org.tradinglab.bank.Pricing`).
@@ -57,6 +59,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. What is the sign of a short bank position? Follow-up: client buying.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Learning mode.** Compute a bid and ask yourself before giving the architect your pricing contract. Compare the proposed tests against spread and skew invariants.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

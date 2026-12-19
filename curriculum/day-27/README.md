@@ -27,6 +27,8 @@ Use the [six-story checklist](../SENIOR_ROUNDS.md#story-preparation) for today's
 
 Start with [the lab notes](../../docs/benchmarks/MEASURE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-27). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Framing, sequence, offsets and effects](../../docs/learning/MESSAGING.md#bytes-messages-and-effects). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 The scheduled H1 practical uses [Aeron IPC](#scheduled-aeron-ipc). The handoff exercise below is an alternate H1 practical.
@@ -84,6 +86,12 @@ Use the existing H2 DSA slot for running median and its review.
 - [Median from a data stream](../../../TechStudyNotes/Codes/DSA10days/src/main/java/org/chijai/day7/session1/heap/Median.java#L42)
 
 </details>
+
+## AI engineering practice
+
+**H1 · Learning mode.** Sketch framing and flow control before reviewing a proposed TCP/UDP failure trace. Reproduce the issue on loopback.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

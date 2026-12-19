@@ -21,6 +21,11 @@ RUBRIC = ("Explain the invariant", "Implement independently", "Verify tests",
           "Reproduce and debug a failure", "Reason about performance", "Defend the design in a viva")
 MARKER = ("### Session log", "## Daily status")
 ROUND_HEADING = "### Senior round attempts"
+SKILL_HEADING = "### Competency evidence"
+SKILL_COLUMNS = ("date", "skill", "implement", "debug", "explain")
+TRIAL_HEADING = "### AI productivity trials"
+TRIAL_COLUMNS = ("date", "pair", "mode", "rubric", "minutes", "units", "passed", "total",
+                 "interventions", "missed", "rework", "tokens", "cost", "explain", "evidence")
 ROUND_COLUMNS = ("Actual date (IST)", "Round ID", "Unlogged minutes", "Variant", "Six marks",
                  "Critical check", "Evidence", "Next action")
 PHASES = (
@@ -32,6 +37,23 @@ STUDY_SOURCE = re.compile(
     r"\.\./\.\./\.\./TechStudyNotes/(?P<repo>Concurrency|Codes/DSA10days)/"
     r"(?P<file>src/(?:main|test)/java/(?:[\w-]+/)*[\w-]+\.java)(?:#L(?P<line>[1-9]\d*))?"
 )
+
+
+
+SYLLABUS_ROW = re.compile(
+    r"^\| \[(\d{2})\]\(day-\1/README\.md\) \| ([^|\n]+) \| ([^|\n]+) \| (\d) h \| "
+    r"(—|\d{2}(?:, \d{2})*) \| [^|\n]+ \| ([^|\n]+) \|$",
+    re.M,
+)
+TRACK_SECTIONS = {
+    24: (("Maven and separate JVMs", "connectivity/messaging/maven-lab/README.md", "### Practice within H1"),),
+    26: (("Kafka replay and durable inbox", "docs/runbooks/INTEGRATIONS.md", "### Day 26 learner commands"),),
+    41: (
+        ("Primary/standby fencing", "docs/runbooks/STORAGE.md", "## Primary/standby failover with etcd"),
+        ("etcd crash and Kafka replay", "docs/runbooks/INTEGRATIONS.md", "### Day 41 etcd primary crash and Kafka replay"),
+        ("Aeron, etcd and Kafka", "docs/runbooks/INTEGRATIONS.md", "## Day 41 Aeron etcd and Kafka replay"),
+    ),
+}
 
 
 def study_source(root, target):
@@ -68,6 +90,50 @@ def read_study_links(doc, day):
                 raise ValueError(f"Missing study link on Day {day:02d}: {row}")
             groups[group].append(links)
     return groups
+
+
+
+def read_syllabus(path):
+    syllabus = {}
+    for day, planned, window, hours, dependencies, evidence in SYLLABUS_ROW.findall(path.read_text(encoding="utf-8")):
+        number = int(day)
+        prerequisites = [] if dependencies == EMPTY else [int(item) for item in dependencies.split(", ")]
+        if number in syllabus or len(prerequisites) != len(set(prerequisites)) or not set(prerequisites) <= syllabus.keys():
+            raise ValueError(f"Day {day} has a repeated, unknown or later prerequisite in the syllabus.")
+        syllabus[number] = {"date": planned, "window": window, "hours": int(hours),
+                            "prerequisites": prerequisites, "evidence": evidence}
+    if list(syllabus) != list(range(1, 46)):
+        raise ValueError("The syllabus must contain Days 01–45 in prerequisite order.")
+    return syllabus
+
+
+def markdown_section(doc, heading):
+    section = re.search(rf"(?ms)^{re.escape(heading)}\n(.*?)(?=^#{1,3} |\Z)", doc)
+    return section[1] if section else ""
+
+
+def check_commands(doc):
+    commands = []
+    for block in re.findall(r"(?ms)^ *```powershell\n(.*?)^ *``` *$", doc):
+        for line in block.splitlines():
+            cmd = line.strip()
+            if cmd.startswith(r".\mvnw.cmd ") and "reference/" not in cmd and re.search(r" (?:test|verify)(?: |$)", cmd):
+                commands.append(cmd)
+    return list(dict.fromkeys(commands))
+
+
+def read_lesson_checks(root, doc, number):
+    tests = [{"label": "Lesson suites", "commands": check_commands(doc)}]
+    for index, (label, path, heading) in enumerate(TRACK_SECTIONS.get(number, ()), 1):
+        source = (root / path).read_text(encoding="utf-8")
+        commands = check_commands(markdown_section(source, heading))
+        if not commands:
+            raise ValueError(f"Day {number:02d} is missing learner acceptance commands in {path}.")
+        tests.append({"label": label, "commands": commands, "guide": f"/track-guide/{number:02d}/{index}"})
+    quiz = re.findall(r"(?m)^\d\. (.+Follow-up: .+)$", markdown_section(doc, "## DSA and viva"))
+    if not tests[0]["commands"] or len(quiz) != 3:
+        raise ValueError(f"Day {number:02d} is missing its learner tests or viva questions.")
+    return {"tests": tests, "quiz": quiz}
 
 
 class Conflict(ValueError):
@@ -167,6 +233,72 @@ def assessment(data):
     return marks, critical, passed, evidence, followup
 
 
+
+def append_record(lines, heading, columns, entry):
+    if heading not in lines:
+        lines.extend(["", heading, "", row(columns), "|" + "---|" * len(columns)])
+    _, end, _ = table(lines, heading, len(columns))
+    lines.insert(end, row(entry[key] for key in columns))
+
+
+def recorded_rows(lines, heading, columns):
+    entries = table(lines, heading, len(columns))[2] if heading in lines else []
+    return [dict(zip(columns, entry, strict=True)) for entry in entries]
+
+
+def bounded_count(data, key, cap, minimum=0, optional=False):
+    count = data.get(key)
+    if count is None and optional:
+        return EMPTY
+    if type(count) is not int or not minimum <= count <= cap:
+        raise ValueError(f"Enter {key} between {minimum} and {cap}.")
+    return count
+
+
+def comparison_attempt(data):
+    pair = field(data, "pair", 48, required=True)
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", pair):
+        raise ValueError("Use a lowercase pair ID with letters, digits or hyphens.")
+    mode = data.get("mode")
+    if mode not in ("Baseline", "AI-assisted"):
+        raise ValueError("Select a comparison mode.")
+    minutes = bounded_count(data, "minutes", 1440, minimum=1)
+    total = bounded_count(data, "total", 10_000, minimum=1)
+    cost = field(data, "cost", 16)
+    if cost and not re.fullmatch(r"\d{1,5}(?:\.\d{1,6})?", cost):
+        raise ValueError("Enter a nonnegative USD amount or leave it blank.")
+    return dict(
+        pair=pair, mode=mode, rubric=field(data, "rubric", 180, required=True), minutes=minutes,
+        units=bounded_count(data, "units", 1000), passed=bounded_count(data, "passed", total),
+        total=total, interventions=bounded_count(data, "interventions", 999),
+        missed=bounded_count(data, "missed", 999), rework=bounded_count(data, "rework", minutes),
+        tokens=bounded_count(data, "tokens", 100_000_000, optional=True), cost=cost or EMPTY,
+        explain=bounded_count(data, "explain", 2),
+        evidence="Reported · " + field(data, "evidence", required=True),
+    )
+
+
+def comparison_pairs(attempts):
+    pairs = {}
+    for attempt in attempts:
+        baseline, assisted = pairs.setdefault(attempt["pair"], (None, None))
+        if attempt["mode"] == "Baseline":
+            pairs[attempt["pair"]] = (attempt, assisted)
+        else:
+            pairs[attempt["pair"]] = (baseline, attempt)
+    result = []
+    for pair, (baseline, assisted) in pairs.items():
+        ratio = None
+        if (baseline and assisted and baseline["rubric"] == assisted["rubric"]
+                and baseline["total"] == assisted["total"]
+                and baseline["passed"] == baseline["total"] and assisted["passed"] == assisted["total"]
+                and int(baseline["units"]) > 0):
+            ratio = round((int(assisted["units"]) * int(baseline["minutes"]))
+                          / (int(baseline["units"]) * int(assisted["minutes"])), 2)
+        result.append({"id": pair, "baseline": baseline, "assisted": assisted, "leverage": ratio})
+    return result
+
+
 def mark_activity(day, recorded):
     if day[2] == EMPTY or recorded > day[2]:
         day[2] = recorded
@@ -178,9 +310,12 @@ class Tracker:
     def __init__(self, path):
         self.path = path
         self.lock = Lock()
+        self.syllabus = read_syllabus(path.parent / "SYLLABUS.md")
         self.lessons = [self.read_lesson(path.parent, number) for number in range(1, 46)]
         round_plan = json.loads((path.parent / "SENIOR_ROUNDS.json").read_text(encoding="utf-8"))
         self.rounds = {round_["id"]: round_ for round_ in round_plan}
+        catalog = json.loads((path.parent / "COMPETENCIES.json").read_text(encoding="utf-8"))
+        self.skills = {skill["id"]: skill for skill in catalog}
 
     @staticmethod
     def read_lesson(curriculum, number):
@@ -188,9 +323,11 @@ class Tracker:
         doc = source.read_text(encoding="utf-8")
         title = doc.splitlines()[0].split(" — ")[-1]
         hours = re.findall(r"^\| (H\d) \| ([^|]+) \| ([^|]+) \|", doc, re.M)
-        return {"title": title, "hours": [{"block": block, "time": when.strip(), "task": task.strip()}
+        practice = re.search(r"(?m)^## AI engineering practice\n\n(.*)$", doc)
+        return {"title": title, "aiPractice": practice[1].replace("**", "") if practice else "", "hours": [{"block": block, "time": when.strip(), "task": task.strip()}
                                         for block, when, task in hours],
-                "studyLinks": read_study_links(doc, number)}
+                "studyLinks": read_study_links(doc, number),
+                "checks": read_lesson_checks(curriculum.parent, doc, number)}
 
     def read(self):
         data = self.path.read_bytes()
@@ -219,13 +356,23 @@ class Tracker:
                              "evidence": evidence, "next": followup})
         return attempts
 
+    def blockers(self, number, entries):
+        return [day for day in self.syllabus[number]["prerequisites"] if entries[day - 1][4] != "Passed"]
+
     def snapshot(self):
-        revision, _, logs, days, senior = self.read()
+        revision, lines, logs, days, senior = self.read()
         day_data = [
             {**lesson, "day": i, "planned": entry[1], "last": entry[2], "passed": entry[3],
              "status": entry[4], "score": entry[5], "evidence": entry[6], "next": entry[7]}
             for i, (lesson, entry) in enumerate(zip(self.lessons, days[2], strict=True), 1)
         ]
+        for day in day_data:
+            number = day["day"]
+            syllabus = self.syllabus[number]
+            blockers = self.blockers(number, days[2])
+            state = "Passed" if day["status"] == "Passed" else "Blocked" if blockers else "Ready"
+            day["readiness"] = {"state": state, "prerequisites": syllabus["prerequisites"], "blockers": blockers,
+                                "evidence": syllabus["evidence"]}
         sessions = [
             dict(zip(("date", "time", "minutes", "block", "activity", "evidence", "next"), entry, strict=True))
             for entry in logs[2]
@@ -246,9 +393,47 @@ class Tracker:
                            "time": f"{starts:%H:%M}–{ends:%H:%M}"})
         return {"revision": revision, "today": today_ist().isoformat(), "phases": PHASES,
                 "rubric": RUBRIC, "days": day_data, "sessions": sessions,
-                "rounds": rounds, "roundAttempts": attempts}
+                "rounds": rounds, "roundAttempts": attempts, "harness": self.harness_view(lines)}
+
+    def harness_view(self, lines):
+        attempts = recorded_rows(lines, SKILL_HEADING, SKILL_COLUMNS)
+        demos = {attempt["skill"]: attempt for attempt in attempts
+                 if all(attempt[key] != EMPTY for key in ("implement", "debug", "explain"))}
+        skills = [{**skill, "demonstrated": skill["id"] in demos} for skill in self.skills.values()]
+        trials = recorded_rows(lines, TRIAL_HEADING, TRIAL_COLUMNS)
+        return {"skills": skills, "attempts": attempts, "pairs": comparison_pairs(trials)}
+
+    def save_harness(self, action, data):
+        with self.lock:
+            revision, lines, _, _, _ = self.read()
+            if data.get("revision") != revision:
+                raise Conflict("Progress changed since this dashboard was loaded. Refresh and try again.")
+            recorded = actual_date(field(data, "date", 10, required=True)).isoformat()
+            if action == "competency":
+                skill = field(data, "skill", 40, required=True)
+                if skill not in self.skills:
+                    raise ValueError("Select a known competency.")
+                evidence = {key: field(data, key, 240) for key in ("implement", "debug", "explain")}
+                if not any(evidence.values()):
+                    raise ValueError("Enter at least one actual evidence item.")
+                append_record(lines, SKILL_HEADING, SKILL_COLUMNS,
+                              {"date": recorded, "skill": skill,
+                               **{key: "Reported · " + text if text else EMPTY for key, text in evidence.items()}})
+            else:
+                trial = comparison_attempt(data)
+                earlier = [attempt for attempt in recorded_rows(lines, TRIAL_HEADING, TRIAL_COLUMNS)
+                           if attempt["pair"] == trial["pair"]]
+                if any(attempt["mode"] == trial["mode"] for attempt in earlier):
+                    raise ValueError("This pair already has a trial in that mode. Use a new pair for a repeat.")
+                if any(attempt["rubric"] != trial["rubric"] or int(attempt["total"]) != trial["total"] for attempt in earlier):
+                    raise ValueError("Use the same acceptance rubric and check count for both trials.")
+                append_record(lines, TRIAL_HEADING, TRIAL_COLUMNS, {"date": recorded, **trial})
+            self.write(lines, revision)
+            return self.snapshot()
 
     def save(self, action, data):
+        if action in {"competency", "trial"}:
+            return self.save_harness(action, data)
         if action == "round":
             return self.save_round(data)
         with self.lock:
@@ -289,6 +474,9 @@ class Tracker:
                 if recorded < min(dates):
                     raise ValueError("The assessment date must be on or after the first study session.")
                 marks, critical, passed, evidence, followup = assessment(data)
+                if passed and (blockers := self.blockers(selected, days[2])):
+                    required = ", ".join(f"Day {number:02d}" for number in blockers)
+                    raise ValueError(f"Pass the prerequisite lessons before passing {prefix}: {required}.")
                 score = sum(marks)
                 previous_assessments = [item[0] for item in logs[2] if item[3] == f"{prefix} · Assessment"]
                 if previous_assessments and recorded < max(previous_assessments):
@@ -405,6 +593,20 @@ def create_server(root=ROOT, port=8765):
                 question = re.search(rf"^## Day {drill[1]} — .*?(?=^## Day \d{{2}} — |\Z)", questions, re.M | re.S)
                 if question:
                     return self.respond(HTTPStatus.OK, question[0].encode("utf-8"), "text/plain")
+            guide = re.fullmatch(r"/track-guide/(\d{2})/([1-9])", path)
+            if guide:
+                tracks = TRACK_SECTIONS.get(int(guide[1]), ())
+                index = int(guide[2]) - 1
+                if index < len(tracks):
+                    label, source, heading = tracks[index]
+                    content = markdown_section((root / source).read_text(encoding="utf-8"), heading)
+                    return self.respond(HTTPStatus.OK, f"{label}\n\n{content}".encode("utf-8"), "text/plain")
+            if path == "/syllabus":
+                content = (root / "curriculum" / "SYLLABUS.md").read_bytes()
+                return self.respond(HTTPStatus.OK, content, "text/plain")
+            if path == "/harness":
+                content = (root / "ai-harness" / "README.md").read_bytes()
+                return self.respond(HTTPStatus.OK, content, "text/plain")
             if path == "/senior-rounds":
                 content = (root / "curriculum" / "SENIOR_ROUNDS.md").read_bytes()
                 return self.respond(HTTPStatus.OK, content, "text/plain")
@@ -430,7 +632,7 @@ def create_server(root=ROOT, port=8765):
             if not self.same_host() or self.headers.get("Origin") != origin or self.headers.get("X-TradingLab-Client") != "dashboard":
                 return self.json_reply(HTTPStatus.FORBIDDEN, {"error": "Open the local dashboard to edit progress."})
             path = urlsplit(self.path).path
-            if path not in {"/api/session", "/api/assessment", "/api/round"}:
+            if path not in {"/api/session", "/api/assessment", "/api/round", "/api/competency", "/api/trial"}:
                 return self.json_reply(HTTPStatus.NOT_FOUND, {"error": "Action not found."})
             if self.headers.get_content_type() != "application/json":
                 return self.json_reply(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, {"error": "Send JSON."})

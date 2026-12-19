@@ -2,7 +2,13 @@
 
 16 December 2026 through 29 January 2027, Asia/Kolkata. There are 33 weekdays at 2 hours and 12 weekend days at 4 hours, totaling 114 hours. Dates are planned slots. Actual evidence determines progress. The [senior interview rounds](SENIOR_ROUNDS.md) use the timeboxes shown below.
 
+Use the [Day 1–45 AI engineering overlay](../ai-harness/README.md#course-plan) in each lesson's existing block. Complete cold work before asking for a review. Record competency evidence and matched productivity trials in the dashboard.
+
+Each lesson links to an optional [diagram and first-principles companion](../docs/learning/README.md) for its existing reading or viva block. Write material engineering results in the [journal](../docs/engineering-journal/README.md).
+
 Phases cover venue and bank (01–10), Java and latency (11–17), storage and integration (18–26), distributed behavior and observability (27–33), infrastructure and agents (34–40), and final exams (41–45).
+
+The [syllabus](SYLLABUS.md) shows which lessons each one builds on and why the scheduled order works.
 
 ## [Day 01 — Wed 16 Dec 2026 — Environment & baseline (2h)](day-01/README.md)
 

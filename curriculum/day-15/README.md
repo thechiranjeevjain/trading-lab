@@ -31,6 +31,8 @@ Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-15). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Queueing, measurement boundaries and tail latency](../../docs/learning/JVM.md#queueing-and-latency). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day15ExerciseTest](../../curriculum/src/test/java/org/tradinglab/concurrency/Day15ExerciseTest.java) before editing [Partitions.java](../../common/src/main/java/org/tradinglab/concurrency/Partitions.java) (`org.tradinglab.concurrency.Partitions`).
@@ -63,6 +65,12 @@ Use the two linked OA questions in H2. The earlier resource allocator prompt rem
 3. When do you release capacity? Follow-up: caller cancellation.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Delivery mode.** Delegate a load fixture around your own backpressure logic. Compare fail-fast and block behavior using a real saturation trace.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

@@ -27,6 +27,8 @@ Guard conditions under a lock and recheck after waking. Closing linearizes admis
 
 Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-11). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Ownership, safe publication and the Java Memory Model](../../docs/learning/JVM.md#ownership-and-visibility). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day11ExerciseTest](../../curriculum/src/test/java/org/tradinglab/concurrency/Day11ExerciseTest.java) before editing [WorkQueue.java](../../common/src/main/java/org/tradinglab/concurrency/WorkQueue.java) (`org.tradinglab.concurrency.WorkQueue`).
@@ -72,6 +74,12 @@ Use 09 in the H1 queue lab and 23 in the H3 worker-pool lab to compare contracts
 - [23 · Fixed Thread Pool reference](../../../TechStudyNotes/Codes/DSA10days/src/main/java/org/chijai/concurrency/Exercise23FixedThreadPool.java)
 
 </details>
+
+## AI engineering practice
+
+**H1 · Learning mode.** Solve the synchronization exercise unaided. Give the reviewer separate source and test evidence and defend the happens-before edge.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

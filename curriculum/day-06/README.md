@@ -27,6 +27,8 @@ Use the [six-story checklist](../SENIOR_ROUNDS.md#story-preparation) for today's
 
 Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-06). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Dealer pricing, inventory signs and hedging](../../docs/learning/MARKETS.md#bank-pricing-and-inventory). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day06ExerciseTest](../../curriculum/src/test/java/org/tradinglab/bank/Day06ExerciseTest.java) before editing [VenueFeed.java](../../bank/market-data/src/main/java/org/tradinglab/bank/VenueFeed.java) (`org.tradinglab.bank.VenueFeed`).
@@ -68,6 +70,12 @@ Use the existing H2 DSA block for the prompt and review.
 - [Sliding Window Maximum](../../../TechStudyNotes/Codes/DSA10days/src/main/java/org/chijai/day3/session1/SlidingWindowMaximum.java#L463)
 
 </details>
+
+## AI engineering practice
+
+**H1 · Learning mode.** Turn one FX tick input into typed requirements. Compare an unstructured prompt with one that names tick units and rejects bad snapshots.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

@@ -34,6 +34,8 @@ Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 Start with [the lab notes](../../docs/runbooks/AGENT.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-40). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Verification, review and independent judgment](../../docs/learning/AI.md#engineering-harness). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day40ExerciseTest](../../curriculum/src/test/java/org/tradinglab/operations/Day40ExerciseTest.java) before editing [Triage.java](../../operations-agent/src/main/java/org/tradinglab/operations/Triage.java) (`org.tradinglab.operations.Triage`).
@@ -75,6 +77,12 @@ Use the existing H2 DSA block for edit distance and its review.
 - [Edit distance](../../../TechStudyNotes/Codes/DSA10days/src/main/java/org/chijai/day9/dp/session2/EditDistance.java#L817)
 
 </details>
+
+## AI engineering practice
+
+**H4 · Delivery mode.** Use the existing AI judgement timebox to compare two diagnostic outputs, run the gate fixtures, and record false claims, time and tokens when shown.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

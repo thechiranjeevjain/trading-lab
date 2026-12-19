@@ -27,6 +27,8 @@ Use the [six-story checklist](../SENIOR_ROUNDS.md#story-preparation) for today's
 
 Start with [the lab notes](../../docs/runbooks/PLATFORM.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-34). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Packaging, process readiness and release evidence](../../docs/learning/PLATFORM.md#from-laptop-to-ready-service). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day34ExerciseTest](../../curriculum/src/test/java/org/tradinglab/platform/Day34ExerciseTest.java) before editing [Drain.java](../../infrastructure/docker/src/main/java/org/tradinglab/platform/Drain.java) (`org.tradinglab.platform.Drain`).
@@ -57,6 +59,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. Where is the heap cap enforced? Follow-up: native memory.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Delivery mode.** Delegate an image health-check review and compare the advice with the actual non-root run and JAR smoke result.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

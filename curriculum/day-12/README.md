@@ -33,6 +33,8 @@ Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-12). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Ownership, safe publication and the Java Memory Model](../../docs/learning/JVM.md#ownership-and-visibility). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day12ExerciseTest](../../curriculum/src/test/java/org/tradinglab/concurrency/Day12ExerciseTest.java) before editing [TaskGraph.java](../../common/src/main/java/org/tradinglab/concurrency/TaskGraph.java) (`org.tradinglab.concurrency.TaskGraph`).
@@ -65,6 +67,12 @@ For H4 use the linked Senior coding I prompt as the second coding sample. Keep t
 3. How would you test starvation? Follow-up: can a test prove absence?
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Learning mode.** Draw dependencies and write the scheduling rule before comparing a reviewer trace for starvation, rejection or interruption.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

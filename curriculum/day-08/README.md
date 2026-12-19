@@ -25,6 +25,8 @@ Firm RFQs bind the client, side, size and accepted price. A stream observation i
 
 Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-08). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Dealer pricing, inventory signs and hedging](../../docs/learning/MARKETS.md#bank-pricing-and-inventory). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day08ExerciseTest](../../curriculum/src/test/java/org/tradinglab/bank/Day08ExerciseTest.java) before editing [RfqBook.java](../../bank/rfq-engine/src/main/java/org/tradinglab/bank/RfqBook.java) (`org.tradinglab.bank.RfqBook`).
@@ -55,6 +57,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. Where do retries resolve? Follow-up: accepted but response lost.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Delivery mode.** After implementing the core expiry rule, give QE a quote timeline and review its generated boundary cases against the elapsed-time rule.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

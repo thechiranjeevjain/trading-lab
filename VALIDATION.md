@@ -63,6 +63,16 @@ On 17 December 2026 IST, the reference bridge passed all three live Kafka cases 
 
 All 72 existing reference tests and the 3 standalone etcd failover tests also passed. The learner baseline and smoke passed. With earlier prerequisites completed in a disposable checkout, the learner integration hit the intended publisher TODO and then passed when the missing implementation was supplied in that checkout. Course validation and the live dashboard showed the updated two-hour Day 41 inside the same 45 days and 114 hourly blocks. The progress file retained its original hash. A clean Kafka-only package contained no etcd classes and passed both original live replay cases.
 
+## TradingLab 2.0 harness and evidence dashboard
+
+On 18 December 2026 IST, course validation checked all 45 AI activities against their existing study blocks, all 48 competency tasks against real lesson days, and the 114 planned hours and 21 timed rounds. The learner baseline passed 3 tests and the executable smoke. Day 1 still reached its 3 intended learner TODO failures. The separate core reference passed all 72 tests and the existing MCP lab passed 3 tests.
+
+The harness passed 9 synthetic gate fixtures, both reusable skills passed their schema validator, and the study-dashboard suite passed 9 tests. A headless Edge run against an isolated copy exercised the Day 1 practice view, competency evidence persistence, a baseline/assisted pair that computed a synthetic 2.00×, reload, and mobile viewport width. The real progress file kept the same bytes. This is local software verification. The synthetic run does not count as learner study or measured personal productivity.
+
+## Concept companions and engineering journal
+
+On 18 December 2026 IST, a headless Edge run with Mermaid 11.12.2 parsed and rendered all 19 diagrams across the concept companions, the engine architecture and the AI harness. The repository validator checked 45 lessons, 114 scheduled hours, 21 senior rounds and the local Markdown links. The live progress endpoint still returned zero logged sessions, and the progress file retained its previous hash. The engineering journal includes the first diagram render error and the successful rerun. These were documentation and learning-workflow checks.
+
 ## ITCH, OUCH, Aeron and decoder benchmark
 
 On 18 December 2026 IST, the reference build with `aeron-ipc,exercises,itch-bench` passed 83 tests. Eleven cases cover these labs. ITCH tests repaired the gap by ordered replay and by a watermarked snapshot. A stale snapshot, replayed duplicate and invalid expected message left the previously committed book intact. OUCH sent real binary frames over loopback TCP and verified one reserve/release across duplicate Enter and Cancel requests, plus conflict, cap and malformed-frame cases. Aeron observed a real `BACK_PRESSURED` result from a stalled IPC subscriber. Polling let one pending fragment succeed, and all accepted IDs arrived once in order. The learner baseline passed 3 tests, and the targeted learner suites reached 9 intended TODO errors while 2 scaffold checks passed.
@@ -74,9 +84,9 @@ Both JMH packages built, and the learner JAR ran the copying baseline with its d
 | Copying | 100 | 300 | 48.0 | 96 |
 | Direct | 100 | 100 | 165.2 | 40 |
 
-Throughput varied across the six measured iterations. JMH reported 99.9% score errors of ±7.9 and ±64.6 million ops/s for copying and direct respectively. Latency samples were coarse on this host. Allocation dropped by 56 B/op in throughput mode, while both methods still returned a result record. This is a hot synthetic decode comparison. See the [reproduction commands](docs/runbooks/NATIVE_CONNECTIVITY.md#measure-before-and-after).
+Throughput varied across the six measured iterations. JMH reported 99.9% score errors of ±7.9 and ±64.6 million ops/s for copying and direct respectively. Latency samples were coarse on this host. Allocation dropped by 56 B/op in throughput mode, while both methods still returned a result record. This is a hot synthetic decode comparison. See the [reproduction commands](docs/runbooks/NATIVE_CONNECTIVITY.md#measure-before-and-after) and [trial notes](docs/engineering-journal/2026-12.md#2026-12-18--native-connectivity-and-decoder-trials).
 
-Course validation and a read-only Edge run checked the four updated lesson routes, 45 days, 114 hours and 21 timed rounds. Edge rendered the recovery diagram, and the progress file retained its previous hash.
+Course validation and a read-only Edge run checked the four updated lesson routes, 45 days, 114 hours and 21 timed rounds. All 9 dashboard tests passed. Edge rendered the recovery diagram, and the progress file retained its previous hash.
 
 ## Day 28 Aeron feed and order retry
 

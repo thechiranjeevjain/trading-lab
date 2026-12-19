@@ -27,6 +27,8 @@ Use the [six-story checklist](../SENIOR_ROUNDS.md#story-preparation) for today's
 
 Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-13). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Ownership, safe publication and the Java Memory Model](../../docs/learning/JVM.md#ownership-and-visibility). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day13ExerciseTest](../../curriculum/src/test/java/org/tradinglab/concurrency/Day13ExerciseTest.java) before editing [SingleWriter.java](../../common/src/main/java/org/tradinglab/concurrency/SingleWriter.java) (`org.tradinglab.concurrency.SingleWriter`).
@@ -57,6 +59,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. Why is one owner useful? Follow-up: partition capacity limits.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Learning mode.** Sketch who owns state and commits each sequence before asking QE to design a bounded-queue negative case.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

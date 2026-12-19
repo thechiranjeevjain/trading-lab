@@ -1,5 +1,7 @@
 # Engine model
 
+Use the [learning diagrams](../learning/README.md) for the exchange, dealer FX, process boundaries, fencing and the worked end-to-end trace.
+
 ## Units and separate actors
 
 EUR/USD tick is USD 0.00001 per EUR. Quantity is whole EUR. Use longs, positive price/qty, checked exact add/multiply for exposure. Convert at display boundaries with an explicit convention. Keep the quoting bank's point of view distinct from the client. If a client buys 10 EUR, the bank base delta is −10 and cash delta is +10 × price ticks. The reference marked value assumes zero initial cash and inventory. An actual realized P&L method would close lots per a documented FIFO or average-cost convention.
@@ -12,18 +14,20 @@ Venue accepts a limit order only after entry/risk checks. Match resting price an
 sequenceDiagram
   participant P as Producers
   participant W as Bounded single writer
-  participant J as Local WAL
-  participant D as Downstream observers
+  participant J as WAL or etcd commit store
+  participant X as Separate publisher
   P->>W: Validated command and stable request ID
-  W->>W: Check dedup, risk, sequence and next state
-  W->>J: Append command/events with sequence and checksum
-  J-->>W: Force completed
-  W->>W: Apply or reconstruct the committed state
+  W->>W: Check dedup and risk, compute private next state
+  W->>J: Commit command and receipt at sequence N
+  J-->>W: Commit confirmed
+  W->>W: Record committed receipt in the dedup map
   W-->>P: Durable receipt or prior result
-  W-->>D: Publish committed events
+  X->>J: Read committed receipts outside the owner loop
+  Note over J,X: File mode opens the stopped gateway journal
+  Note over J,X: etcd mode reads a committed prefix
 ```
 
-This diagram describes the running exchange design. The bank RFQ and hedge demo uses balance-delta frames and verifies replay of its inventory projection.
+The diagram follows a new accepted command. An equivalent retry returns the prior receipt without another commit. The bank RFQ and hedge demo uses balance-delta frames and verifies replay of its inventory projection.
 
 The [Day 41 venue lab](../../curriculum/day-41/README.md) commits the command and its receipt together in a CRC32C frame. It starts from a fixed book and two seeded accounts and accepts full-fill buys against one maker. The owner mutates private book and ledger state, forces the frame, then publishes the receipt to the waiting gateway. A write failure disables the owner and requires recovery before another request can observe its state. Replay deterministically reconstructs the book, balances, and receipt map before the gateway listens. The failpoint test verifies recovery across child-process death using local storage. Power loss, directory-entry durability, and loss of the local disk require separate tests and guarantees.
 

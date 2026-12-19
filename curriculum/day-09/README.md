@@ -29,6 +29,8 @@ Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minute
 
 Use the [FX maths sheet](../../docs/glossary/FX_MATH.md) to reconcile the two currencies and walk through the hedge example.
 
+**Concept companion.** [Dealer pricing, inventory signs and hedging](../../docs/learning/MARKETS.md#bank-pricing-and-inventory). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day09ExerciseTest](../../curriculum/src/test/java/org/tradinglab/bank/Day09ExerciseTest.java) before editing [PositionBook.java](../../bank/pnl-engine/src/main/java/org/tradinglab/bank/PositionBook.java) (`org.tradinglab.bank.PositionBook`).
@@ -59,6 +61,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. What happens at limit breach? Follow-up: acceptance and booking atomicity.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Learning mode.** Trace signed inventory, cash and P&L yourself. Ask the reviewer to challenge one sign convention with an exact counterexample.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

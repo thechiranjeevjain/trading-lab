@@ -31,6 +31,8 @@ Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-22). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Snapshot watermarks, backups and restore evidence](../../docs/learning/DURABILITY.md#snapshots-and-independent-backups). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day22ExerciseTest](../../curriculum/src/test/java/org/tradinglab/storage/Day22ExerciseTest.java) before editing [Restore.java](../../resilience/backup/src/main/java/org/tradinglab/storage/Restore.java) (`org.tradinglab.storage.Restore`).
@@ -63,6 +65,12 @@ Use the linked Senior coding II prompt in H2. The earlier DSA drill can be used 
 3. Who verifies backup ownership? Follow-up: restore trust.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Delivery mode.** Build context from the current manifest and one earlier decision. Drop stale claims and validate reuse and missing chunks independently.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

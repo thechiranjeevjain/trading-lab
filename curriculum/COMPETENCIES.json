@@ -1,0 +1,542 @@
+[
+  {
+    "id": "jmm",
+    "name": "Java Memory Model and happens-before",
+    "group": "Java and low latency",
+    "days": [
+      11
+    ],
+    "priority": "P0",
+    "evidence": "Show the publication edge and reproduce a missing-edge failure."
+  },
+  {
+    "id": "synchronizers",
+    "name": "Locks, CAS, atomics and semaphores",
+    "group": "Java and low latency",
+    "days": [
+      11
+    ],
+    "priority": "P0",
+    "evidence": "Implement a bounded primitive and explain cancellation and progress."
+  },
+  {
+    "id": "executors",
+    "name": "Thread pools, virtual threads and schedulers",
+    "group": "Java and low latency",
+    "days": [
+      12,
+      42
+    ],
+    "priority": "P0",
+    "evidence": "Compare bounded executor and virtual-thread behavior under blocking and cancellation."
+  },
+  {
+    "id": "rings",
+    "name": "Lock-free data structures and ring buffers",
+    "group": "Java and low latency",
+    "days": [
+      14
+    ],
+    "priority": "P0",
+    "evidence": "Prove SPSC ownership, wraparound and full-queue behavior with a failing trace."
+  },
+  {
+    "id": "gc",
+    "name": "Garbage collectors, allocation and object pooling",
+    "group": "Java and low latency",
+    "days": [
+      16,
+      17
+    ],
+    "priority": "P0",
+    "evidence": "Use allocation or GC evidence to justify keeping or rejecting a pool."
+  },
+  {
+    "id": "cache",
+    "name": "CPU caches, false sharing and memory locality",
+    "group": "Java and low latency",
+    "days": [
+      17
+    ],
+    "priority": "P0",
+    "evidence": "Compare baseline and padded variants under matched benchmark conditions."
+  },
+  {
+    "id": "profiling",
+    "name": "JMH, JFR, throughput and tail latency",
+    "group": "Java and low latency",
+    "days": [
+      16,
+      17,
+      43
+    ],
+    "priority": "P0",
+    "evidence": "Save same-work before/after JMH results for p50, p99, throughput and bytes per operation. Explain one limit of the measurement."
+  },
+  {
+    "id": "venue",
+    "name": "Exchange vs ECN vs OTC bank",
+    "group": "Trading and financial systems",
+    "days": [
+      1,
+      43
+    ],
+    "priority": "P0",
+    "evidence": "Trace the same client request through exchange and dealer models and explain inventory ownership."
+  },
+  {
+    "id": "matching",
+    "name": "Limit order book and matching engine",
+    "group": "Trading and financial systems",
+    "days": [
+      2,
+      3,
+      4
+    ],
+    "priority": "P0",
+    "evidence": "Implement and debug price-time priority, partial fill or cancel."
+  },
+  {
+    "id": "market-fix",
+    "name": "Market data and exchange protocols (FIX, OUCH, ITCH)",
+    "group": "Trading and financial systems",
+    "days": [
+      25,
+      28,
+      41
+    ],
+    "priority": "P1",
+    "evidence": "Trace a FIX session, then recover an ITCH gap over Aeron and prove that a retried OUCH Enter returns one durable fill and settlement."
+  },
+  {
+    "id": "fx-pricing",
+    "name": "FX pricing, spreads and inventory skew",
+    "group": "Trading and financial systems",
+    "days": [
+      6,
+      7
+    ],
+    "priority": "P0",
+    "evidence": "Compute a quote in ticks and reproduce a crossed or stale input rejection."
+  },
+  {
+    "id": "rfq",
+    "name": "RFQ and streaming quotes",
+    "group": "Trading and financial systems",
+    "days": [
+      8
+    ],
+    "priority": "P0",
+    "evidence": "Implement expiry and explain the distinction between one-shot and streaming quote state."
+  },
+  {
+    "id": "trade-risk",
+    "name": "Pre-trade risk and credit limits",
+    "group": "Trading and financial systems",
+    "days": [
+      5
+    ],
+    "priority": "P0",
+    "evidence": "Prove a breach leaves balances and journal unchanged."
+  },
+  {
+    "id": "execution-pnl",
+    "name": "Execution, hedging, inventory and P&L",
+    "group": "Trading and financial systems",
+    "days": [
+      9,
+      10,
+      41
+    ],
+    "priority": "P0",
+    "evidence": "Trace a hedge, settle both signs, and debug one inventory or P&L mismatch."
+  },
+  {
+    "id": "event-flow",
+    "name": "Event-driven architecture and messaging",
+    "group": "Distributed systems",
+    "days": [
+      24,
+      26
+    ],
+    "priority": "P0",
+    "evidence": "Trace synchronous admission and asynchronous delivery with one stable command ID."
+  },
+  {
+    "id": "kafka-groups",
+    "name": "Kafka partitions and consumer groups",
+    "group": "Distributed systems",
+    "days": [
+      26,
+      28
+    ],
+    "priority": "P1",
+    "evidence": "Show partition ordering and reason about a rebalance and committed positions."
+  },
+  {
+    "id": "dedup",
+    "name": "Idempotency, ordering and deduplication",
+    "group": "Distributed systems",
+    "days": [
+      26,
+      41
+    ],
+    "priority": "P0",
+    "evidence": "After an ITCH gap and primary crash, retry one OUCH reference, replay two Kafka offsets and prove one venue settlement and one Day 24 effect."
+  },
+  {
+    "id": "backpressure",
+    "name": "Backpressure and flow control",
+    "group": "Distributed systems",
+    "days": [
+      13,
+      15,
+      27
+    ],
+    "priority": "P0",
+    "evidence": "Stall an Aeron IPC subscriber, observe BACK_PRESSURED, then drain and verify one ordered receipt per accepted fragment."
+  },
+  {
+    "id": "wal",
+    "name": "WAL, snapshots and deterministic replay",
+    "group": "Distributed systems",
+    "days": [
+      18,
+      19,
+      41
+    ],
+    "priority": "P0",
+    "evidence": "Recover a committed prefix and reproduce short-tail or corruption behavior."
+  },
+  {
+    "id": "quorum",
+    "name": "Replication, quorum and Raft concepts",
+    "group": "Distributed systems",
+    "days": [
+      29,
+      32
+    ],
+    "priority": "P0",
+    "evidence": "Explain a majority-loss trace and identify what the local replication test proves."
+  },
+  {
+    "id": "fencing",
+    "name": "Failover, fencing and split-brain prevention",
+    "group": "Distributed systems",
+    "days": [
+      30,
+      41
+    ],
+    "priority": "P0",
+    "evidence": "Revoke a live writer, advance epoch and prove the old writer cannot append."
+  },
+  {
+    "id": "backup",
+    "name": "Distributed backup and recovery",
+    "group": "Distributed systems",
+    "days": [
+      21,
+      22,
+      23,
+      32
+    ],
+    "priority": "P0",
+    "evidence": "Restore to a fresh destination and verify checksum, recovery point and elapsed time."
+  },
+  {
+    "id": "llm-tools",
+    "name": "LLM APIs, structured outputs and tool calling",
+    "group": "AI and agent engineering",
+    "days": [
+      24,
+      39,
+      40
+    ],
+    "priority": "P1",
+    "evidence": "Run the deterministic typed-tool path and validate one malformed output. Use a local model for a separately measured comparison if available."
+  },
+  {
+    "id": "prompt",
+    "name": "Prompt engineering",
+    "group": "AI and agent engineering",
+    "days": [
+      2,
+      6
+    ],
+    "priority": "P0",
+    "evidence": "Compare two prompt versions against the same acceptance cases and explain one improvement."
+  },
+  {
+    "id": "context",
+    "name": "Context engineering",
+    "group": "AI and agent engineering",
+    "days": [
+      1,
+      3
+    ],
+    "priority": "P0",
+    "evidence": "Build a minimal day context and show why one omitted file was unnecessary."
+  },
+  {
+    "id": "harness",
+    "name": "Harness engineering",
+    "group": "AI and agent engineering",
+    "days": [
+      1,
+      41,
+      45
+    ],
+    "priority": "P0",
+    "evidence": "Run the role workflow, repair a failed evidence gate and record a human decision."
+  },
+  {
+    "id": "instructions",
+    "name": "AGENTS.md and reusable skills",
+    "group": "AI and agent engineering",
+    "days": [
+      1,
+      4
+    ],
+    "priority": "P0",
+    "evidence": "Apply a scoped skill and identify an instruction that does not grant new authority."
+  },
+  {
+    "id": "mcp",
+    "name": "MCP clients, servers and tools",
+    "group": "AI and agent engineering",
+    "days": [
+      39,
+      40
+    ],
+    "priority": "P1",
+    "evidence": "Initialize, list, call and reject an unknown tool with a reproducible transcript."
+  },
+  {
+    "id": "memory",
+    "name": "Memory and context retrieval",
+    "group": "AI and agent engineering",
+    "days": [
+      20,
+      22
+    ],
+    "priority": "P0",
+    "evidence": "Retrieve a known synthetic decision with provenance and detect a stale note."
+  },
+  {
+    "id": "delegation",
+    "name": "Agent delegation and orchestration",
+    "group": "AI and agent engineering",
+    "days": [
+      18,
+      23,
+      41
+    ],
+    "priority": "P0",
+    "evidence": "Hand off a scoped change and test it with a separately named reviewer session."
+  },
+  {
+    "id": "evals",
+    "name": "Agent evaluation and regression testing",
+    "group": "AI and agent engineering",
+    "days": [
+      17,
+      40
+    ],
+    "priority": "P0",
+    "evidence": "Add a negative fixture, run the harness evaluator and explain a missed defect."
+  },
+  {
+    "id": "ai-permissions",
+    "name": "Permissions, approval gates and prompt injection",
+    "group": "AI and agent engineering",
+    "days": [
+      37,
+      39,
+      40
+    ],
+    "priority": "P0",
+    "evidence": "Run the synthetic trust-boundary fixture and show a denied action never executes."
+  },
+  {
+    "id": "ai-cost",
+    "name": "Token cost, latency and model selection",
+    "group": "AI and agent engineering",
+    "days": [
+      16,
+      40,
+      45
+    ],
+    "priority": "P1",
+    "evidence": "Compare runs with measured latency, actual token counts if available, and identical acceptance."
+  },
+  {
+    "id": "linux",
+    "name": "Linux, processes and networking",
+    "group": "Cloud and infrastructure",
+    "days": [
+      27,
+      31
+    ],
+    "priority": "P1",
+    "evidence": "Trace a loopback connection and diagnose a timeout with process or socket evidence."
+  },
+  {
+    "id": "docker",
+    "name": "Docker and Docker Compose",
+    "group": "Cloud and infrastructure",
+    "days": [
+      34,
+      35
+    ],
+    "priority": "P1",
+    "evidence": "Build a local image, check startup, and explain a persistence or readiness failure."
+  },
+  {
+    "id": "kubernetes",
+    "name": "Kubernetes, services and deployments",
+    "group": "Cloud and infrastructure",
+    "days": [
+      36,
+      37
+    ],
+    "priority": "P1",
+    "evidence": "Apply a lab deployment and explain a readiness failure and bounded rollback."
+  },
+  {
+    "id": "aws",
+    "name": "AWS IAM, VPC, EC2, EKS and S3",
+    "group": "Cloud and infrastructure",
+    "days": [
+      38,
+      39
+    ],
+    "priority": "P1",
+    "evidence": "Trace the synthetic IAM/VPC/S3 exercise and defend EC2/EKS placement and authorization boundaries."
+  },
+  {
+    "id": "iac",
+    "name": "Terraform or OpenTofu",
+    "group": "Cloud and infrastructure",
+    "days": [
+      38
+    ],
+    "priority": "P2",
+    "evidence": "Review a sandbox plan and explain a change, its cost boundary and rollback."
+  },
+  {
+    "id": "cicd",
+    "name": "CI/CD and automated deployments",
+    "group": "Cloud and infrastructure",
+    "days": [
+      37
+    ],
+    "priority": "P2",
+    "evidence": "Read a real build report, distinguish executed and skipped jobs, and defend a release gate."
+  },
+  {
+    "id": "observability",
+    "name": "Prometheus, Grafana and OpenTelemetry",
+    "group": "Cloud and infrastructure",
+    "days": [
+      33,
+      35,
+      39
+    ],
+    "priority": "P1",
+    "evidence": "Correlate a lab metric and log with a synthetic trace ID and explain missing telemetry."
+  },
+  {
+    "id": "incidents",
+    "name": "Incident response and disaster recovery",
+    "group": "Cloud and infrastructure",
+    "days": [
+      32,
+      33,
+      40
+    ],
+    "priority": "P1",
+    "evidence": "Diagnose a synthetic failure and document the recovery evidence and escalation."
+  },
+  {
+    "id": "dsa",
+    "name": "Data structures and algorithms",
+    "group": "Senior engineering and interviews",
+    "days": [
+      1,
+      42,
+      43
+    ],
+    "priority": "P0",
+    "evidence": "Solve cold, run edge cases and defend complexity under a changed constraint."
+  },
+  {
+    "id": "design",
+    "name": "Low-level and high-level design",
+    "group": "Senior engineering and interviews",
+    "days": [
+      12,
+      32,
+      43
+    ],
+    "priority": "P0",
+    "evidence": "Defend object ownership, interfaces and capacity assumptions on a blank board."
+  },
+  {
+    "id": "adrs",
+    "name": "Architecture decision records",
+    "group": "Senior engineering and interviews",
+    "days": [
+      30,
+      33
+    ],
+    "priority": "P0",
+    "evidence": "Record a decision with an alternative, evidence and a revisit trigger."
+  },
+  {
+    "id": "capacity",
+    "name": "Capacity planning and trade-offs",
+    "group": "Senior engineering and interviews",
+    "days": [
+      17,
+      33,
+      43
+    ],
+    "priority": "P0",
+    "evidence": "Estimate throughput and storage using units, headroom and a sensitivity check."
+  },
+  {
+    "id": "threats",
+    "name": "Threat and failure modelling",
+    "group": "Senior engineering and interviews",
+    "days": [
+      32,
+      39
+    ],
+    "priority": "P1",
+    "evidence": "Describe trust boundaries, failure modes, defensive checks and residual risk."
+  },
+  {
+    "id": "review-debug",
+    "name": "Code review and production debugging",
+    "group": "Senior engineering and interviews",
+    "days": [
+      16,
+      33,
+      43
+    ],
+    "priority": "P0",
+    "evidence": "Find a material defect from an observed trace and verify the fix independently."
+  },
+  {
+    "id": "ownership",
+    "name": "Technical communication and project ownership",
+    "group": "Senior engineering and interviews",
+    "days": [
+      40,
+      44,
+      45
+    ],
+    "priority": "P0",
+    "evidence": "Give a concise decision and handoff with owners, evidence and the next gate."
+  }
+]

@@ -27,6 +27,8 @@ Reserve bid cash at the worst acceptable price and ask inventory at offered unit
 
 Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-05). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Order book, price-time priority and reservations](../../docs/learning/MARKETS.md#exchange-and-order-book). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day05ExerciseTest](../../curriculum/src/test/java/org/tradinglab/exchange/Day05ExerciseTest.java) before editing [ReservationLedger.java](../../exchange/risk-engine/src/main/java/org/tradinglab/exchange/ReservationLedger.java) (`org.tradinglab.exchange.ReservationLedger`).
@@ -71,6 +73,12 @@ Review Exercise 83's rejection and ownership rules in the existing H4 checkpoint
 - [83 · Pre-trade risk reference](../../../TechStudyNotes/Codes/DSA10days/src/main/java/org/chijai/concurrency/Exercise83PreTradeRisk.java)
 
 </details>
+
+## AI engineering practice
+
+**H1 · Learning mode.** Write the pre-trade balance invariant and one breach example unaided. Ask QE to challenge the negative case and show no partial reservation.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

@@ -27,6 +27,8 @@ Start with [the lab notes](../../docs/runbooks/SETUP.md). Spend five minutes on 
 
 Before the H2 model exercise, review the [price-scale and notional example](../../docs/glossary/FX_MATH.md).
 
+**Concept companion.** [Order book, price-time priority and reservations](../../docs/learning/MARKETS.md#exchange-and-order-book). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day01ExerciseTest](../../curriculum/src/test/java/org/tradinglab/common/Day01ExerciseTest.java) before editing [Market.java](../../common/src/main/java/org/tradinglab/common/Market.java) (`org.tradinglab.common.Market`).
@@ -70,6 +72,12 @@ Use the existing H2 DSA block. Keep TradingLab's empty-result and full integer-r
 - [Two Sum for an unsorted array](../../../TechStudyNotes/Codes/DSA10days/src/main/java/org/chijai/day1/Arrays/session2/Three3Sum2Sum.java#L366)
 
 </details>
+
+## AI engineering practice
+
+**H1 · Learning mode.** Write the Order/Trade invariants yourself. Give the architect only the learner path and acceptance command, then compare its risk list before coding unaided.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

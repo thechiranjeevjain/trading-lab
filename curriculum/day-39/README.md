@@ -33,6 +33,8 @@ Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 Start with [the lab notes](../../docs/runbooks/AGENT.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-39). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Scoped tool access and incident evidence](../../docs/learning/AI.md#operations-agent-and-evidence). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day39ExerciseTest](../../curriculum/src/test/java/org/tradinglab/operations/Day39ExerciseTest.java) before editing [EvidenceTools.java](../../operations-agent/src/main/java/org/tradinglab/operations/EvidenceTools.java) (`org.tradinglab.operations.EvidenceTools`).
@@ -65,6 +67,12 @@ The ordinary DSA drill remains in H2. H4 uses the defensive authorization round.
 3. What goes into the runbook? Follow-up: safe escalation.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H3 · Delivery mode.** Use the live MCP lab to show allowed and denied calls. Treat fixture text as data and preserve exact tool evidence.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

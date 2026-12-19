@@ -25,6 +25,8 @@ Allocation rate and blocked-thread count suggest different hypotheses. Gather JF
 
 Start with [the lab notes](../../docs/benchmarks/MEASURE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-16). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Queueing, measurement boundaries and tail latency](../../docs/learning/JVM.md#queueing-and-latency). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day16ExerciseTest](../../curriculum/src/test/java/org/tradinglab/benchmarks/Day16ExerciseTest.java) before editing [JvmSample.java](../../benchmarks/src/main/java/org/tradinglab/benchmarks/JvmSample.java) (`org.tradinglab.benchmarks.JvmSample`).
@@ -70,6 +72,12 @@ Use 48 for the H2 LRU drill and 64 as the thread-safety question in the same blo
 - [64 · Concurrent LRU reference](../../../TechStudyNotes/Codes/DSA10days/src/main/java/org/chijai/concurrency/Exercise64ConcurrentLruCache.java)
 
 </details>
+
+## AI engineering practice
+
+**H1 · Learning mode.** Debug a recorded thread or JFR sample yourself first. Compare the agent's hypothesis and record response time and token usage if available.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

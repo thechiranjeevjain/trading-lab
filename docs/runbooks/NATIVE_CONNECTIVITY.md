@@ -152,4 +152,4 @@ After your attempt, the separate [reference project](../../reference/pom.xml) ca
 .\mvnw.cmd -q -f reference/pom.xml '-Paeron-ipc,exercises' '-Dtest=ItchDecodeExerciseTest,OuchOrderEntryExerciseTest,AeronIpcExerciseTest,ItchRecoveryExerciseTest,AeronVenueFlowExerciseTest,AeronDurableOrderFlowExerciseTest' test
 ```
 
-Keep the actual command, a failing observation, the change you made and a passed assertion or matched measurements in your private study evidence. [Local validation results](../../VALIDATION.md#day-41-itch-to-ouch-durable-replay-over-aeron)
+Keep the actual command, a failing observation, the change you made and a passed assertion or matched measurements in your private study evidence. [Engineering journal](../engineering-journal/README.md)

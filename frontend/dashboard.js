@@ -89,12 +89,75 @@ function studyRows(rows) {
   });
 }
 
+function selectLesson(day, focus = false) {
+  ui.selected = day;
+  renderFocus();
+  renderRoadmap();
+  if (focus) {
+    byId("focus-title").tabIndex = -1;
+    byId("focus-title").focus();
+  }
+}
+
+function renderReadiness(choice) {
+  const { state, prerequisites, blockers, evidence } = choice.readiness;
+  byId("prerequisites").hidden = false;
+  byId("readiness-note").textContent = state === "Passed" ? "Your lesson pass is recorded."
+    : blockers.length ? "Pass the open prerequisites to unlock this lesson."
+    : prerequisites.length ? "All prerequisites passed. This lesson is ready." : "This lesson is ready to start.";
+  byId("prerequisite-list").replaceChildren(...prerequisites.map((number) => {
+    const prior = ui.data.days[number - 1];
+    const row = element("li");
+    const button = element("button", `Day ${pad(number)} · ${prior.title}`, "prerequisite-link");
+    button.type = "button";
+    button.addEventListener("click", () => selectLesson(number, true));
+    row.append(button, prior.status === "Passed" ? " · Passed" : " · Pass needed");
+    return row;
+  }));
+  const opened = ui.data.days.filter(({ readiness }) => readiness.state === "Blocked" &&
+    readiness.blockers.length === 1 && readiness.blockers[0] === choice.day);
+  byId("opens-next").textContent = opened.length
+    ? `Passing this lesson opens ${opened.map((day) => `Day ${pad(day.day)}`).join(", ")}.` : "";
+
+  const checks = byId("lesson-checks");
+  checks.hidden = false;
+  if (checks.dataset.day !== String(choice.day)) checks.open = false;
+  checks.dataset.day = choice.day;
+  byId("pass-evidence").textContent = `Syllabus evidence · ${evidence}`;
+  const groups = choice.checks.tests.map(({ label, commands, guide }) => {
+    const group = element("section");
+    const heading = element("h3", label);
+    group.append(heading);
+    if (guide) {
+      const link = element("a", "Track guide ↗", "brief");
+      link.href = guide;
+      link.target = "_blank";
+      link.rel = "noopener";
+      group.append(link);
+    }
+    const pre = element("pre");
+    pre.append(element("code", commands.join("\n")));
+    group.append(pre);
+    return group;
+  });
+  byId("test-commands").replaceChildren(...groups);
+  byId("viva-questions").replaceChildren(...choice.checks.quiz.map((question) => element("li", question)));
+}
+
 function renderFocus() {
   const choice = selectedDay();
-  const next = ui.data.days.find((day) => day.status !== "Passed");
+  byId("focus-ai").textContent = choice.aiPractice;
+  const next = ui.data.days.find((day) => day.readiness.state === "Ready");
   byId("focus-label").textContent = next?.day === choice.day ? "Next lesson" : "Selected lesson";
-  byId("focus-day").textContent = `Day ${pad(choice.day)} · ${choice.status}`;
+  const nextButton = byId("next-ready");
+  nextButton.hidden = !next || next.day === choice.day;
+  if (next) {
+    nextButton.textContent = `Next ready · Day ${pad(next.day)}`;
+    nextButton.dataset.day = next.day;
+  }
+  byId("focus-day").textContent = `Day ${pad(choice.day)} · ${choice.readiness.state}${choice.status === "Retry needed" || choice.status === "In progress" ? ` · ${choice.status}` : ""}`;
   byId("focus-title").textContent = choice.title;
+  renderReadiness(choice);
   const studied = new Set(ui.data.sessions.filter((session) => session.block.startsWith(`Day ${pad(choice.day)} · `))
     .map((session) => session.block.split(" · ")[1]));
   const upcoming = choice.hours.find((hour) => !studied.has(hour.block));
@@ -135,36 +198,41 @@ function renderFocus() {
 }
 
 function renderRoadmap() {
+  if (!ui.data) return;
   const phases = byId("phases");
   const retained = phases.contains(document.activeElement) ? document.activeElement.dataset.day : null;
-  phases.replaceChildren(...ui.data.phases.map(([start, end, name]) => {
-    const phase = element("section", undefined, "phase");
+  const filter = byId("roadmap-filter").value;
+  const count = { Ready: 0, Blocked: 0, Passed: 0 };
+  for (const day of ui.data.days) count[day.readiness.state] += 1;
+  byId("readiness-count").textContent = `${count.Ready} ready · ${count.Blocked} blocked · ${count.Passed} passed`;
+  byId("roadmap-empty").hidden = !filter || count[filter] > 0;
+  const groups = [];
+  for (const [start, end, name] of ui.data.phases) {
     const members = ui.data.days.slice(start - 1, end);
+    const shown = members.filter(({ readiness }) => !filter || readiness.state === filter);
+    if (!shown.length) continue;
+    const phase = element("section", undefined, "phase");
     const passed = members.filter((day) => day.status === "Passed").length;
     const title = element("h3", name);
     title.append(element("span", `${passed} / ${members.length} passed`));
     const tiles = element("div", undefined, "tiles");
-    for (const { day, status, title } of members) {
-      const button = element("button", pad(day), `tile ${statuses[status] || "pending"}`);
+    for (const { day, status, title, readiness } of shown) {
+      const color = readiness.state === "Passed" ? "done" : readiness.state.toLowerCase();
+      const button = element("button", pad(day), `tile ${color}`);
+      const attempt = status === "Retry needed" || status === "In progress" ? ` · ${status}` : "";
+      const label = `Day ${pad(day)} · ${title} · ${readiness.state}${attempt}`;
       button.type = "button";
-      button.title = title;
+      button.title = label;
       button.dataset.day = day;
-      button.setAttribute("aria-label", `Day ${day}, ${title}, ${status}`);
+      button.setAttribute("aria-label", label);
       button.setAttribute("aria-pressed", String(day === ui.selected));
-      button.addEventListener("click", () => {
-        ui.selected = day;
-        renderFocus();
-        renderRoadmap();
-        if (window.matchMedia("(max-width: 690px)").matches) {
-          byId("focus-title").tabIndex = -1;
-          byId("focus-title").focus();
-        }
-      });
+      button.addEventListener("click", () => selectLesson(day, window.matchMedia("(max-width: 690px)").matches));
       tiles.append(button);
     }
     phase.append(title, tiles);
-    return phase;
-  }));
+    groups.push(phase);
+  }
+  phases.replaceChildren(...groups);
   if (retained) phases.querySelector(`[data-day="${retained}"]`)?.focus({ preventScroll: true });
 }
 
@@ -229,13 +297,128 @@ function renderSenior() {
   }));
 }
 
+function renderCompetency() {
+  const skill = ui.data.harness.skills.find((item) => item.id === byId("competency-skill").value);
+  byId("competency-criteria").textContent = skill
+    ? skill.evidence + (skill.demonstrated ? " · Demonstrated (reported)" : "") : "";
+  const links = byId("competency-lessons");
+  links.replaceChildren(...(skill?.days ?? []).map((day) => {
+    const link = element("a", "Day " + pad(day), "brief");
+    link.href = "/lesson/" + pad(day);
+    return link;
+  }));
+}
+
+function renderTrial(attempt) {
+  if (!attempt) return element("p", "Awaiting the second trial.", "small");
+  const wrapper = element("div");
+  const metrics = [
+    attempt.minutes + " min", attempt.units + " accepted units", attempt.passed + "/" + attempt.total + " checks",
+    attempt.interventions + " interventions", attempt.missed + " missed defects", attempt.rework + " min rework",
+    attempt.explain + "/2 explanation",
+  ];
+  if (attempt.tokens !== "—") metrics.push(attempt.tokens + " tokens");
+  if (attempt.cost !== "—") metrics.push("USD " + attempt.cost);
+  wrapper.append(element("strong", attempt.mode + " · " + datestr(attempt.date)),
+    element("p", metrics.join(" · "), "small"), element("p", attempt.evidence, "small"));
+  return wrapper;
+}
+
+function renderHarness() {
+  const { skills, attempts, pairs } = ui.data.harness;
+  byId("skill-count").textContent = skills.filter((item) => item.demonstrated).length
+    + " / " + skills.length + " competencies demonstrated (reported)";
+  const picker = byId("competency-skill");
+  const previous = picker.value;
+  const groups = new Map();
+  for (const skill of skills) {
+    if (!groups.has(skill.group)) {
+      const group = document.createElement("optgroup");
+      group.label = skill.group;
+      groups.set(skill.group, group);
+    }
+    groups.get(skill.group).append(option(skill.id, skill.priority + " · " + skill.name
+      + (skill.demonstrated ? " · Demonstrated" : "")));
+  }
+  picker.replaceChildren(...groups.values());
+  if (previous) picker.value = previous;
+  renderCompetency();
+
+  const names = new Map(skills.map((skill) => [skill.id, skill.name]));
+  byId("competency-log").hidden = !attempts.length;
+  byId("competency-history").replaceChildren(...Array.from(attempts).reverse().map((attempt) => {
+    const entry = element("li");
+    entry.append(element("strong", names.get(attempt.skill) + " · " + datestr(attempt.date)));
+    for (const [key, label] of [["implement", "Implementation"], ["debug", "Debugging"], ["explain", "Explanation"]]) {
+      if (attempt[key] !== "—") entry.append(element("p", label + " · " + attempt[key], "small"));
+    }
+    return entry;
+  }));
+
+  const results = byId("trial-results");
+  results.replaceChildren(...pairs.map((pair) => {
+    const card = element("details", undefined, "round-card");
+    const title = pair.leverage === null ? "No comparable ratio yet" : pair.leverage.toFixed(2) + "× AI leverage";
+    const summary = element("summary");
+    summary.append(element("strong", pair.id + " · " + title));
+    const details = element("div", undefined, "round-body");
+    details.append(element("p", (pair.baseline ?? pair.assisted).rubric, "small"),
+      renderTrial(pair.baseline), renderTrial(pair.assisted));
+    card.append(summary, details);
+    return card;
+  }));
+
+  for (const id of ["competency-form", "trial-form"]) {
+    const date = byId(id).elements.date;
+    date.max = ui.data.today;
+    if (!date.value) date.value = ui.data.today;
+  }
+}
+
+async function saveHarness(event, action) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!ui.data) return;
+  const submitButton = form.querySelector("button[type=submit]");
+  const banner = byId("harness-notice");
+  submitButton.disabled = true;
+  const payload = Object.fromEntries(new FormData(form));
+  if (action === "trial") {
+    for (const name of ["minutes", "units", "passed", "total", "interventions", "missed", "rework", "tokens", "explain"]) {
+      payload[name] = payload[name] === "" ? null : Number(payload[name]);
+    }
+  }
+  payload.revision = ui.data.revision;
+  try {
+    const reply = await fetch("/api/" + action, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-TradingLab-Client": "dashboard" },
+      body: JSON.stringify(payload),
+    });
+    const result = await reply.json();
+    if (reply.status === 409) await readProgress();
+    if (!reply.ok) throw new Error(result.error || "Could not save evidence.");
+    form.reset();
+    update(result);
+    banner.textContent = action === "competency" ? "Competency evidence saved." : "Productivity trial saved.";
+    banner.dataset.error = "false";
+  } catch (error) {
+    banner.textContent = error.message;
+    banner.dataset.error = "true";
+  } finally {
+    banner.hidden = false;
+    submitButton.disabled = false;
+  }
+}
+
 function update(snapshot) {
   ui.data = snapshot;
-  ui.selected ??= snapshot.days.find((day) => day.status !== "Passed")?.day ?? snapshot.days.at(-1).day;
+  ui.selected ??= snapshot.days.find((day) => day.readiness.state === "Ready")?.day ?? snapshot.days.at(-1).day;
   renderSummary();
   renderFocus();
   renderRoadmap();
   renderSenior();
+  renderHarness();
   renderHistory();
 }
 
@@ -255,6 +438,12 @@ function option(value, label) {
 function updateFormLesson() {
   const day = ui.data.days[Number(byId("entry-day").value) - 1];
   byId("editor-lesson").textContent = `Day ${pad(day.day)} · ${day.title}`;
+  if (ui.mode === "assessment") {
+    const blockers = day.readiness.blockers.map((number) => `Day ${pad(number)}`).join(", ");
+    byId("critical-description").textContent = blockers
+      ? `You can record a retry. A lesson pass requires prior passes for ${blockers}.`
+      : "A pass requires at least 9/12 and all critical checks.";
+  }
   const blocks = byId("entry-block");
   const seen = new Set(ui.data.sessions.filter((session) => session.block.startsWith(`Day ${pad(day.day)} · `))
     .map((session) => session.block.split(" · ")[1]));
@@ -361,14 +550,19 @@ async function submit(event) {
 
 for (const id of ["log-top", "log-focus", "log-bottom"]) byId(id).addEventListener("click", () => openEditor("session"));
 byId("mark-focus").addEventListener("click", () => openEditor("assessment"));
+byId("next-ready").addEventListener("click", (event) => selectLesson(Number(event.currentTarget.dataset.day), true));
 for (const id of ["close-editor", "cancel-editor"]) byId(id).addEventListener("click", () => dialog.close());
 dialog.addEventListener("cancel", (event) => {
   if (ui.loading) event.preventDefault();
 });
 byId("entry-day").addEventListener("change", updateFormLesson);
 byId("round-filter").addEventListener("change", renderSenior);
+byId("roadmap-filter").addEventListener("change", renderRoadmap);
 byId("refresh").addEventListener("click", () => readProgress()
   .then(() => notice("Progress refreshed."))
   .catch((error) => notice(error.message, true)));
 form.addEventListener("submit", submit);
+byId("competency-skill").addEventListener("change", renderCompetency);
+byId("competency-form").addEventListener("submit", (event) => saveHarness(event, "competency"));
+byId("trial-form").addEventListener("submit", (event) => saveHarness(event, "trial"));
 readProgress().catch((error) => notice(error.message, true));

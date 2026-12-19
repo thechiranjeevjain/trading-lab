@@ -1,5 +1,7 @@
 # Storage, corruption and recovery labs
 
+[Durability and restore diagrams](../learning/DURABILITY.md) · [Election and fencing diagrams](../learning/FAILOVER.md).
+
 Use a directory owned by this lab. The core reference runner refuses nonempty capstone workspaces. Keep service logs in another directory. Record primary acknowledgements, contiguous replay watermark, checksum, elapsed time and the error case you forced.
 
 ## Reference demo after an attempt

@@ -84,6 +84,17 @@ progress::-moz-progress-bar { background: var(--amber); }
 .legend { color: var(--muted); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 12px; font-size: .78rem; }
 .legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .legend i { width: 10px; height: 10px; display: inline-block; border: 1px solid #9eada0; border-radius: 3px; }
+.roadmap-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 15px; }
+#roadmap .legend { margin-bottom: 10px; justify-content: flex-start; }
+.ready { background: #eff5de; border-color: #80945c; }
+.blocked { background: #e9eaed; color: #4a525e; }
+.prerequisite-link { padding: 2px 0; border: 0; background: none; text-decoration: underline; text-align: left; }
+#prerequisite-list:empty, #opens-next:empty { display: none; }
+#lesson-checks h3 { font-size: .85rem; margin: 10px 0 3px; }
+#lesson-checks .small { margin: 6px 0; }
+#lesson-checks ol { padding-left: 1.3rem; font-size: .84rem; }
+#lesson-checks li + li { margin-top: 4px; }
+#test-commands pre { background: #f4f6ef; border: 1px solid #c9dac8; padding: 8px; border-radius: 5px; font-size: .78rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .phase-list { display: grid; gap: 14px 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .phase { border-top: 1px solid var(--edge); padding-top: 12px; }
 .phase h3 { font-size: .9rem; display: flex; justify-content: space-between; gap: 5px; }
@@ -160,3 +171,12 @@ legend { font-weight: 650; font-size: .86rem; }
   .tile { min-width: 33px; }
   .intro { padding-top: 24px; }
 }
+
+.harness-panel { margin-top: 16px; }
+.harness-columns, .harness-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.harness-results:not(:empty) { margin-top: 12px; }
+#focus-ai:not(:empty) { margin: 10px 0; }
+#competency-lessons { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+#competency-history { margin: 4px 0; padding-left: 18px; overflow-wrap: anywhere; }
+#competency-history li { margin-bottom: 8px; }
+@media (max-width: 690px) { .harness-columns, .harness-results { grid-template-columns: minmax(0, 1fr); } }

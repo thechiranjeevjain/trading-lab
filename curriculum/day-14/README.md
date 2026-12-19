@@ -25,6 +25,8 @@ Publish written after storing the item. Publish read after clearing the slot. A 
 
 Start with [the lab notes](../../docs/architecture/ENGINE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-14). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Ownership, safe publication and the Java Memory Model](../../docs/learning/JVM.md#ownership-and-visibility). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day14ExerciseTest](../../curriculum/src/test/java/org/tradinglab/concurrency/Day14ExerciseTest.java) before editing [SpscRing.java](../../common/src/main/java/org/tradinglab/concurrency/SpscRing.java) (`org.tradinglab.concurrency.SpscRing`).
@@ -68,6 +70,12 @@ Use Exercise 41's wrap-around or publication checks in the existing ring-buffer 
 - [41 · SPSC Ring Buffer reference](../../../TechStudyNotes/Codes/DSA10days/src/main/java/org/chijai/concurrency/Exercise41SpscRingBuffer.java)
 
 </details>
+
+## AI engineering practice
+
+**H1 · Learning mode.** Implement the SPSC hot loop unaided. Ask for one wraparound counterexample after you can explain the publication order.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

@@ -25,6 +25,8 @@ A SHA-256 digest addresses bytes; a manifest stores sequence, length and origina
 
 Start with [the lab notes](../../docs/runbooks/STORAGE.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-21). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Snapshot watermarks, backups and restore evidence](../../docs/learning/DURABILITY.md#snapshots-and-independent-backups). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day21ExerciseTest](../../curriculum/src/test/java/org/tradinglab/storage/Day21ExerciseTest.java) before editing [ChunkStore.java](../../resilience/backup/src/main/java/org/tradinglab/storage/ChunkStore.java) (`org.tradinglab.storage.ChunkStore`).
@@ -55,6 +57,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. Why independent backups? Follow-up: shared failure domain.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Delivery mode.** Have QE propose one checksum or restore fault against lab-owned copies. Reproduce the failure before proposing any retry.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

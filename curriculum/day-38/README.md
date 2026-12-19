@@ -25,6 +25,8 @@ The mock proves API behavior. Real AWS identity, policy, network and billing eac
 
 Start with [the lab notes](../../infrastructure/aws/README.md). Spend five minutes on the prerequisite and five on the relevant upstream manual in the [reading map](../../docs/READINGS.md#day-38). Write down the failure or invariant the reading helped clarify.
 
+**Concept companion.** [Packaging, process readiness and release evidence](../../docs/learning/PLATFORM.md#from-laptop-to-ready-service). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 1. Read [Day38ExerciseTest](../../curriculum/src/test/java/org/tradinglab/platform/Day38ExerciseTest.java) before editing [CloudGuard.java](../../infrastructure/aws/src/main/java/org/tradinglab/platform/CloudGuard.java) (`org.tradinglab.platform.CloudGuard`).
@@ -55,6 +57,12 @@ The exercise starts red. Read the assertion or exception, capture a failing case
 3. How do you validate cleanup? Follow-up: recent charges and retained data.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Learning mode.** Explain one IAM, network or IaC plan boundary unaided. Let the reviewer suggest a check using synthetic inputs or the mock service.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 

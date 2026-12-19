@@ -31,6 +31,8 @@ Record evidence in the dashboard or [progress tracker](../PROGRESS.md).
 
 Start with the [Maven lab module map](../../connectivity/messaging/maven-lab/README.md). Use the official [Maven dependency mechanism](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html) to distinguish version management from dependency inclusion. For the Spring option, use the [adapter notes](../../docs/runbooks/INTEGRATIONS.md) and [Day 24 reading](../../docs/READINGS.md#day-24).
 
+**Concept companion.** [Inline risk and cross-process delivery](../../docs/learning/MESSAGING.md#synchronous-admission-and-asynchronous-delivery). Use it inside the existing reading or viva block.
+
 ## Assignment and acceptance
 
 **H1 Maven track.** Follow the [Maven wiring exercise](../../connectivity/messaging/maven-lab/README.md#practice-within-h1). Complete the BOM entry, declare the runtime dependency, and wire the sync risk gate to the async publisher. Keep the Failsafe trace proving the two process IDs and the rejected order's lack of a publish. The H2 API compatibility round uses its own fixture with either H1 track.
@@ -67,6 +69,12 @@ H2 is reserved for the API change round. Use the DSA drill below only as a subst
 3. Which thread and process handle each order step? Follow-up: the synchronous gate rejects the order.
 
 Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic trade-off, 2 for the invariant, a concrete failure trace, and a justified trade-off. Ask the mentor to withhold the reference until after an attempt.
+
+## AI engineering practice
+
+**H1 · Delivery mode.** Ask QE for an API boundary contract after naming sync and async paths yourself. Validate schema, timeout and one request edge case.
+
+Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
 ## Exit ticket
 
