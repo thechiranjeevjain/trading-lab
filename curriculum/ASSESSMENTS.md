@@ -27,6 +27,20 @@ Score 0 for no actionable answer, 1 for the mechanism, 2 for a correct mechanism
 
 Prompts for alternate systems practice include fair group access, custom worker pool cancellation, parking resource allocation, read/write fairness, LRU and distributed word count. For a custom pool, trace rejection while full and close while producers are blocked. For parking, resolve one concurrent last-slot race. For distributed word count, sketch idempotency of mapper attempts and reducer deduplication.
 
+### Design your own test
+
+Use these prompts inside the listed checkpoint or handoff. First write the smallest input, the wrong behaviour your test should catch, and an observable assertion. Run the test or rehearse the trace, then explain which other plausible failure your test would miss. Record what happened in the existing evidence slot. Use **Independent transfer** only when you completed the changed case unaided and have a passing result or a checked trace.
+
+| Day | Existing block | Test-design prompt |
+|---|---|---|
+| 05 | H4 · risk checkpoint | Challenge an implementation that rejects an over-limit order but leaves behind a reservation. Choose the smallest sequence that would reveal the leak, and decide which ledger fields to inspect. |
+| 11 | H4 · queue and pool checkpoint | Challenge a queue that works when a consumer is active but leaves that consumer waiting after close. Arrange the timing with a bounded test and identify the output or state you will assert. |
+| 19 | H4 · crash-recovery checkpoint | Challenge a replay that mistakes a corrupt complete frame for an incomplete final write. Build the smallest pair of fixtures that distinguishes them, and choose what to check for published state. |
+| 25 | H4 · transport checkpoint | Challenge a receiver that deduplicates only by session sequence. Pick a resend or reconnect that preserves business identity, and decide what independent transport and order observations you need. |
+| 33 | H4 · incident and recovery round | Challenge the claim that growing lag proves the database is slow. Pick one rival cause and one observation that could disprove each diagnosis. Define the user-facing recovery check. |
+| 39 | H4 · authorization and cloud/agent checkpoint | Challenge a read-only diagnostic that accepts a valid tool call for another synthetic tenant. Design paired allowed and denied cases and decide how to detect any unintended state change. |
+| 41 | H2 · capstone handoff | Move the primary crash from after commit to before commit. Predict what a lookup, a retry, and the consumer can observe at each boundary. Choose an assertion that catches a premature receipt even if the final fill count is one. |
+
 ## Alternate DSA drills
 
 Substitute one of these into a catch-up slot when its underlying pattern was a miss, keeping the time cap and smallest failing input. They bring the problem pool to 50 without adding study hours.

@@ -20,6 +20,11 @@ EMPTY = "—"
 RUBRIC = ("Explain the invariant", "Implement independently", "Verify tests",
           "Reproduce and debug a failure", "Reason about performance", "Defend the design in a viva")
 MARKER = ("### Session log", "## Daily status")
+SESSION_FIELDS = ("date", "time", "minutes", "block", "activity", "evidence", "next",
+                  "blockState", "practice", "constraint")
+SESSION_HEADINGS = ("Block state", "Practice outcome", "Changed constraint")
+BLOCK_STATES = ("In progress", "Finished")
+PRACTICE_OUTCOMES = ("Guided attempt", "Independent attempt", "Independent pass", "Independent transfer")
 ROUND_HEADING = "### Senior round attempts"
 SKILL_HEADING = "### Competency evidence"
 SKILL_COLUMNS = ("date", "skill", "implement", "debug", "explain")
@@ -166,6 +171,8 @@ def table(lines, heading, column_count):
         raise ValueError(f"Could not find the table below {heading}")
     if start + 1 == len(lines) or not lines[start + 1].startswith("|---"):
         raise ValueError(f"Missing table separator below {heading}")
+    if column_count is None:
+        column_count = len(cells(lines[start]))
     end = start + 2
     entries = []
     while end < len(lines) and lines[end].startswith("|"):
@@ -175,6 +182,61 @@ def table(lines, heading, column_count):
         entries.append(entry)
         end += 1
     return start + 2, end, entries
+
+
+
+def session_log(lines):
+    start, end, entries = table(lines, MARKER[0], None)
+    headers = cells(lines[start - 2])
+    if len(headers) == 7:
+        # Legacy rows record activity. They supply no completion or practice outcome.
+        entries = [entry + [EMPTY, EMPTY, EMPTY] for entry in entries]
+        lines[start - 2:end] = [row(headers + list(SESSION_HEADINGS)), "|" + "---|" * len(SESSION_FIELDS),
+                               *(row(entry) for entry in entries)]
+    elif len(headers) != len(SESSION_FIELDS):
+        raise ValueError("Unexpected columns in the session log.")
+    return start, end, entries
+
+
+def read_test_prompts(path):
+    _, _, entries = table(path.read_text(encoding="utf-8").splitlines(), "### Design your own test", 3)
+    prompts = {}
+    for day, slot, prompt in entries:
+        if (not re.fullmatch(r"(?:0[1-9]|[1-3]\d|4[0-5])", day) or int(day) in prompts
+                or not re.fullmatch(r"H[1-4] · .+", slot) or not prompt):
+            raise ValueError(f"Invalid test-design checkpoint for Day {day}.")
+        prompts[int(day)] = {"slot": slot, "prompt": prompt}
+    return prompts
+
+
+def study_progress(days, sessions):
+    latest, explicit, next_actions = {}, {}, {}
+    for index, session in enumerate(sessions):
+        key = session["block"]
+        latest[key] = index
+        if session["blockState"] in BLOCK_STATES:
+            explicit[key] = session["blockState"]
+        if explicit.get(key) == "Finished":
+            next_actions.pop(key, None)
+        elif session["next"] != EMPTY:
+            next_actions[key] = session["next"]
+    recent_day, recent_index = None, -1
+    for day in days:
+        hours = []
+        resume, resume_index = None, -1
+        for hour in day["hours"]:
+            key = f"Day {day['day']:02d} · {hour['block']}"
+            index = latest.get(key, -1)
+            state = explicit.get(key, "In progress" if index >= 0 else "Not started")
+            entry = {**hour, "state": state, "next": next_actions.get(key, EMPTY)}
+            hours.append(entry)
+            if state == "In progress" and index > resume_index:
+                resume, resume_index = entry, index
+        day["hours"] = hours
+        day["resume"] = resume or next((hour for hour in hours if hour["state"] == "Not started"), None)
+        if day["readiness"]["state"] == "Ready" and resume_index > recent_index:
+            recent_day, recent_index = day["day"], resume_index
+    return recent_day or next((day["day"] for day in days if day["readiness"]["state"] == "Ready"), None)
 
 
 def field(data, key, limit=400, required=False):
@@ -312,6 +374,10 @@ class Tracker:
         self.lock = Lock()
         self.syllabus = read_syllabus(path.parent / "SYLLABUS.md")
         self.lessons = [self.read_lesson(path.parent, number) for number in range(1, 46)]
+        for day, prompt in read_test_prompts(path.parent / "ASSESSMENTS.md").items():
+            if prompt["slot"].split()[0] not in {hour["block"] for hour in self.lessons[day - 1]["hours"]}:
+                raise ValueError(f"Day {day:02d} test-design prompt must use a scheduled block.")
+            self.lessons[day - 1]["checks"]["testDesign"] = prompt
         round_plan = json.loads((path.parent / "SENIOR_ROUNDS.json").read_text(encoding="utf-8"))
         self.rounds = {round_["id"]: round_ for round_ in round_plan}
         catalog = json.loads((path.parent / "COMPETENCIES.json").read_text(encoding="utf-8"))
@@ -332,7 +398,7 @@ class Tracker:
     def read(self):
         data = self.path.read_bytes()
         lines = data.decode("utf-8").splitlines()
-        logs = table(lines, MARKER[0], 7)
+        logs = session_log(lines)
         days = table(lines, MARKER[1], 8)
         if len(days[2]) != 45 or any(
             match_day[:4] != f"[{num:02d}]" for num, (match_day, *_) in enumerate(days[2], 1)
@@ -374,9 +440,9 @@ class Tracker:
             day["readiness"] = {"state": state, "prerequisites": syllabus["prerequisites"], "blockers": blockers,
                                 "evidence": syllabus["evidence"]}
         sessions = [
-            dict(zip(("date", "time", "minutes", "block", "activity", "evidence", "next"), entry, strict=True))
-            for entry in logs[2]
+            dict(zip(SESSION_FIELDS, entry, strict=True)) for entry in logs[2]
         ]
+        next_day = study_progress(day_data, sessions)
         attempts = self.round_attempts(senior[2] if senior else [])
         rounds = []
         for round_ in self.rounds.values():
@@ -392,7 +458,8 @@ class Tracker:
                            "latest": history[-1] if history else None, "planned": day["planned"],
                            "time": f"{starts:%H:%M}–{ends:%H:%M}"})
         return {"revision": revision, "today": today_ist().isoformat(), "phases": PHASES,
-                "rubric": RUBRIC, "days": day_data, "sessions": sessions,
+                "rubric": RUBRIC, "days": day_data, "sessions": sessions, "nextDay": next_day,
+                "practiceOutcomes": PRACTICE_OUTCOMES, "blockStates": BLOCK_STATES,
                 "rounds": rounds, "roundAttempts": attempts, "harness": self.harness_view(lines)}
 
     def harness_view(self, lines):
@@ -452,10 +519,20 @@ class Tracker:
                     raise ValueError("Select one of this day's study blocks.")
                 minutes = study_minutes(data)
                 activity = field(data, "activity", required=True)
-                evidence = field(data, "evidence")
+                block_state = field(data, "blockState", 12)
+                if block_state and (block == "Catch-up" or block_state not in BLOCK_STATES):
+                    raise ValueError("Choose In progress or Finished for a scheduled block.")
+                practice = field(data, "practice", 30)
+                if practice and practice not in PRACTICE_OUTCOMES:
+                    raise ValueError("Choose a listed practice outcome.")
+                constraint = field(data, "constraint", 200)
+                if bool(constraint) != (practice == "Independent transfer"):
+                    raise ValueError("Describe the changed constraint for an independent transfer.")
+                evidence = field(data, "evidence", required=bool(practice))
                 followup = field(data, "next", 200)
                 entry = [recorded, clock_range(data), minutes, f"{prefix} · {block}", activity,
-                         f"Reported · {evidence}" if evidence else "Reported", followup or EMPTY]
+                         f"Reported · {evidence}" if evidence else "Reported", followup or EMPTY,
+                         block_state or EMPTY, practice or EMPTY, constraint or EMPTY]
                 if day[2] == EMPTY or recorded >= day[2]:
                     if evidence:
                         day[6] = entry[5]
@@ -486,7 +563,7 @@ class Tracker:
                 scores = ", ".join(f"{criterion} {mark}/2" for criterion, mark in zip(RUBRIC, marks, strict=True))
                 checks = "critical checks passed" if critical else "critical checks open"
                 entry = [recorded, EMPTY, EMPTY, f"{prefix} · Assessment", f"{score}/12 · {scores} · {checks}",
-                         day[6], followup or EMPTY]
+                         day[6], followup or EMPTY, EMPTY, EMPTY, EMPTY]
 
             mark_activity(day, recorded)
             lines[days[0] + selected - 1] = row(day)

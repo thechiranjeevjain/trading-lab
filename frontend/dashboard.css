@@ -64,7 +64,9 @@ progress::-moz-progress-bar { background: var(--amber); }
 .focus-day { font-size: .81rem; color: #355642; margin-top: 14px; }
 .focus h3 { font-size: clamp(1.3rem, 2.6vw, 2rem); letter-spacing: -.035em; margin-top: 3px; }
 #focus-task { margin-top: 8px; color: #2b4938; line-height: 1.42; font-size: .9rem; }
-#focus-note { margin-top: 5px; }
+#focus-note, #focus-block, #focus-practice { margin-top: 5px; }
+#resume-note { margin: 0 0 10px; }
+#test-design { border-top: 1px solid #c9dac8; margin-top: 10px; }
 .focus-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 17px; }
 .focus-rounds { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: .82rem; }
 .study-links { border-top: 1px solid #c9dac8; margin-top: 16px; padding-top: 12px; }

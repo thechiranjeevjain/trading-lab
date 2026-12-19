@@ -1,13 +1,17 @@
 # Coverage and limits
 
-| Slice | Delivered | Extensions beyond the initial verified course |
-|---|---|---|
-| Lesson 01–45 | Dated schedule, individual Java starter and test suite per day, reference code, DSA and viva, six checkpoints and final mocks | Learner implements each root exercise and records attempts |
-| Venue and bank | Price-time, cancellation, seed, entry reservations, bounded market data, pricing, RFQ, bank balances and simple hedge routing | Durable order-ID/cash atomic settlement, cost basis/realized P&L, production multicast, general IOC routing, separate logical stream manager and instrument conventions |
-| Java and measurements | Queue/worker lifecycle, DAG, fair lock example, owner/partition handoff, SPSC, JFR/JMH recipe | Custom fair lock implementation, open-loop load profile, structured cancellation policies beyond the exercise |
-| Storage and resilience | Forced delta journal, snapshots, short/positional I/O, hashing/dedup, persisted checksummed manifest, atomic restore, backup DAG, replica catch-up and in-process fencing | Fully versioned command/event/receipt WAL, authenticated manifests and independent retention, concurrent writer coordination, durable epoch authority and independent failure domains |
-| Optional adapters | Loopback Spring and FIX, Kafka committed journal publisher and in-process projection, Postgres transaction recipe, Disruptor and JFR sample app | Durable consumer checkpoint coordination, Kubernetes-hosted full exchange/bank stack and external order integration excluded from lab |
-| Platform and operations | Docker/Compose, one-writer PVC and stateless Helm rollout, monitoring, OpenTofu, loopback Moto, deterministic MCP/AI, optional local Spring AI model | Live AWS requires separate account/cost approval; real Ollama and container runtime availability documented in validation |
-| Capstone | Bank RFQ → booking → hedge → journal → byte-verified restore, plus a loopback venue order with a forced command receipt and process crash-and-retry test | General order types, replicated acknowledgements, and external publication of venue commits |
+TradingLab is a synthetic Java 21 lab. The [learner build](README.md#run-locally) contains the exercises you implement. The [reference build](reference/README.md) supplies separate implementations. The [validation record](VALIDATION.md) identifies which builds and local integrations were actually run. Your own results belong in the [progress tracker](curriculum/PROGRESS.md).
 
-The course is scoped to one original educational project. Keep optional prerequisites off the Day 1 path. Scheduled timeboxes and generated code are scaffolding evidence.
+| Slice | Covered in the local lab | Outside the verified exercise |
+|---|---|---|
+| Venue and bank | Price-time matching, cancellation, risk reservations, synthetic pricing, RFQ, signed positions and hedge routing. The capstone commits and settles a full-fill order at the resting price. | A complete venue implementation across order types, production instrument conventions, live liquidity and accounting reconciliation. |
+| Java and latency | Bounded queues, single-writer ownership, DAG execution, an SPSC ring, JFR diagnosis and matched synthetic decoder benchmarks. | Capacity or tail-latency guarantees for a production workload. Record the specific hardware, JVM and workload for each comparison. |
+| Storage and failover | Checksummed journal, snapshot and restore, replica catch-up, and an etcd-backed epoch check in the same transaction as an order write. A separate test fences a live former primary after takeover. | Device loss, independent availability zones, multi-venue recovery guarantees and production backup retention. |
+| Connectivity and delivery | Loopback FIX/OUCH, synthetic ITCH gap recovery over Aeron IPC, a separate Maven consumer process, Kafka replay and a durable inbox keyed by business identity. | Venue certification, production multicast recovery, and a general exactly-once guarantee across services. |
+| Platform and operations | Docker/Compose, local Kubernetes probes and rollback, monitoring, OpenTofu/Moto and read-only diagnostics. | A live cloud deployment or a complete Kubernetes-hosted trading stack. Runtime claims require observations from the actual environment. |
+
+## What the capstone proves
+
+In the documented [combined reference run](VALIDATION.md#day-41-aeron-to-etcd-failover-and-kafka-replay), the test held new orders during a synthetic ITCH gap, recovered the feed, and stopped the primary after commit and before reply. The higher-epoch standby replayed the committed receipt. The same OUCH identity returned that receipt with one fill and one settlement. Kafka received two records and the durable Day 24 inbox applied one effect. The [separate fencing test](VALIDATION.md#day-41-etcd-election-and-fencing) checks that a former primary with an old epoch cannot commit a new order.
+
+In the [learner capstone](curriculum/day-41/README.md), implement the chosen track, run its test and capture the identities, balances and recovery trace yourself. The [alternative bank track](curriculum/day-41/README.md#assignment-and-acceptance) exercises RFQ, booking, hedge and byte-identical restore in the same blocks. These local results cover the fixture and failure cases exercised by the tests.

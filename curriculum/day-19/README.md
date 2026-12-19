@@ -66,6 +66,8 @@ Score each viva answer 0 for missing or unsafe, 1 for the mechanism or basic tra
 
 Use the existing block for this activity. Open the [harness workflow](../../ai-harness/README.md) and keep the evidence with your study session.
 
+In the existing H4 checkpoint, use the [test-design prompt](../ASSESSMENTS.md#design-your-own-test) to challenge your first implementation or diagnosis. Keep your own prediction and the evidence from the rerun or trace.
+
 ## Exit ticket
 
 - [ ] Explain the central invariant in plain language.

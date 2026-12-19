@@ -50,6 +50,8 @@
         <h3 id="focus-title"></h3>
         <p id="focus-task"></p>
         <p class="small" id="focus-note"></p>
+        <p class="small" id="focus-block" hidden></p>
+        <p class="small" id="focus-practice" hidden></p>
         <section id="prerequisites" class="study-links" aria-labelledby="prerequisites-title" hidden>
           <h2 id="prerequisites-title">Prerequisites</h2>
           <p class="small" id="readiness-note"></p>
@@ -72,6 +74,11 @@
           <div id="test-commands"></div>
           <h3>Viva questions</h3>
           <ol id="viva-questions"></ol>
+          <section id="test-design" aria-labelledby="test-design-title" hidden>
+            <h3 id="test-design-title">Design your own test</h3>
+            <p class="small" id="test-design-slot"></p>
+            <p class="small" id="test-design-prompt"></p>
+          </section>
           <p class="small">Use the existing rubric. A recorded pass needs at least 9/12 and all critical checks.</p>
         </details>
         <section id="study-links" class="study-links" aria-labelledby="study-links-title" hidden>
@@ -229,6 +236,13 @@
           <label>Start time (IST) <span class="optional">Optional</span><input id="entry-start" type="time"></label>
           <label>End time (IST) <span class="optional">Optional</span><input id="entry-end" type="time"></label>
         </div>
+        <p id="resume-note" class="small" hidden></p>
+        <div class="two-columns">
+          <label id="block-state-field">Block after this session<select id="entry-block-state"></select></label>
+          <label>Practice outcome <span class="optional">Optional</span><select id="entry-practice" aria-describedby="practice-help"></select></label>
+        </div>
+        <p id="practice-help" class="small">Use Independent pass for a successful unaided attempt and Independent transfer for a successful unaided attempt with a changed requirement.</p>
+        <label id="constraint-field" hidden>What changed?<input id="entry-constraint" maxlength="200" placeholder="The new input, assumption, or failure you handled"></label>
         <label>What did you work on?<textarea id="entry-activity" maxlength="400" rows="3" required></textarea></label>
       </div>
       <div id="round-fields" hidden>

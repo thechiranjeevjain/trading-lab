@@ -13,7 +13,8 @@ class DashboardTrackerTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
         path = root / "curriculum/PROGRESS.md"
-        sources = ["curriculum/SENIOR_ROUNDS.json", "curriculum/COMPETENCIES.json", "curriculum/SYLLABUS.md"]
+        sources = ["curriculum/SENIOR_ROUNDS.json", "curriculum/COMPETENCIES.json", "curriculum/SYLLABUS.md",
+                   "curriculum/ASSESSMENTS.md"]
         sources.extend({source for tracks in TRACK_SECTIONS.values() for _, source, _ in tracks})
         for source in sources:
             destination = root / source
@@ -48,6 +49,84 @@ class DashboardTrackerTest(unittest.TestCase):
         self.assertEqual(response["sessions"][0]["time"], "07:10–07:45")
         self.assertEqual(response["sessions"][0]["evidence"], "Reported · Baseline smoke")
         self.assertEqual(Tracker(self.tracker.path).snapshot(), response)
+
+    def test_resumes_short_sessions_and_moves_only_after_explicit_finish(self):
+        partial = self.tracker.save(
+            "session", self.entry(minutes=5, blockState="In progress", next="Run the overflow test")
+        )
+        first = partial["days"][0]
+        self.assertEqual(first["resume"]["block"], "H1")
+        self.assertEqual(first["resume"]["next"], "Run the overflow test")
+        self.assertEqual(first["hours"][1]["state"], "Not started")
+        reloaded = Tracker(self.tracker.path).snapshot()
+        self.assertEqual(reloaded["days"][0]["resume"], first["resume"])
+
+        continued = self.tracker.save("session", self.entry(minutes=3, blockState="In progress"))
+        self.assertEqual(continued["days"][0]["resume"]["next"], "Run the overflow test")
+        finished = self.tracker.save("session", self.entry(minutes=12, blockState="Finished"))
+        self.assertEqual(finished["days"][0]["hours"][0]["state"], "Finished")
+        self.assertEqual(finished["days"][0]["resume"]["block"], "H2")
+
+        followup = self.tracker.save("session", self.entry(minutes=2))
+        self.assertEqual(followup["days"][0]["hours"][0]["state"], "Finished")
+        self.assertEqual(followup["days"][0]["resume"]["block"], "H2")
+        self.assertEqual(sum(int(session["minutes"]) for session in followup["sessions"]), 22)
+
+    def test_resumes_recent_open_block_of_an_already_unlocked_lesson(self):
+        self.tracker.save("session", self.entry(blockState="Finished"))
+        self.tracker.save("assessment", self.entry(marks=[2] * 6, critical=True, evidence="Baseline checks"))
+        saved = self.tracker.save("session", self.entry(day=6, block="H2", blockState="In progress"))
+        self.assertEqual(saved["nextDay"], 6)
+        self.assertEqual(saved["days"][5]["resume"]["block"], "H2")
+        finished = self.tracker.save("session", self.entry(day=6, block="H2", blockState="Finished"))
+        self.assertEqual(finished["nextDay"], 2)
+        self.assertEqual(finished["days"][5]["resume"]["block"], "H1")
+
+    def test_preserves_legacy_sessions_on_read_and_migration(self):
+        path = self.tracker.path
+        original_row = [today_ist().isoformat(), "07:10–07:15", 5, "Day 01 · H1",
+                        "Read A | B and ran .\\mvnw.cmd", "Reported", "Keep practising"]
+        lines = path.read_text(encoding="utf-8").splitlines()
+        separator = lines.index("|---|---|---|---|---|---|---|")
+        lines.insert(separator + 1, row(original_row))
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        before = path.read_bytes()
+        legacy = self.tracker.snapshot()
+        self.assertEqual(path.read_bytes(), before)
+        self.assertEqual(legacy["sessions"][0]["blockState"], EMPTY)
+        self.assertEqual(legacy["days"][0]["resume"]["block"], "H1")
+        self.assertEqual(legacy["days"][0]["resume"]["state"], "In progress")
+        migrated = self.tracker.save("session", self.entry(blockState="Finished"))
+        self.assertEqual(migrated["sessions"][0], legacy["sessions"][0])
+        self.assertIn("| Block state | Practice outcome | Changed constraint |", path.read_text(encoding="utf-8"))
+        self.assertEqual(Tracker(path).snapshot(), migrated)
+
+    def test_records_independence_and_changed_constraint_without_marking_lesson_passed(self):
+        self.tracker.save("session", self.entry(practice="Guided attempt", evidence="Needed one hint"))
+        before = self.tracker.path.read_bytes()
+        with self.assertRaisesRegex(ValueError, "changed constraint"):
+            self.tracker.save("session", self.entry(practice="Independent transfer", evidence="Ran the test"))
+        with self.assertRaisesRegex(ValueError, "evidence"):
+            self.tracker.save("session", self.entry(practice="Independent pass"))
+        with self.assertRaisesRegex(ValueError, "scheduled block"):
+            self.tracker.save("session", self.entry(block="Catch-up", blockState="Finished"))
+        self.assertEqual(self.tracker.path.read_bytes(), before)
+        self.tracker.save("session", self.entry(practice="Independent pass", evidence="Unaided green test"))
+        changed = self.tracker.save("session", self.entry(
+            block="Catch-up", practice="Independent transfer", constraint="Positive inputs | product overflows",
+            evidence="Own boundary input rejected before the order was accepted",
+        ))
+        self.assertEqual([session["practice"] for session in changed["sessions"]],
+                         ["Guided attempt", "Independent pass", "Independent transfer"])
+        self.assertEqual(changed["sessions"][-1]["constraint"], "Positive inputs | product overflows")
+        self.assertEqual(changed["days"][0]["status"], "In progress")
+        self.assertEqual(changed["days"][1]["readiness"]["state"], "Blocked")
+
+    def test_shows_test_design_only_at_scheduled_checkpoints(self):
+        days = self.tracker.snapshot()["days"]
+        self.assertEqual([day["day"] for day in days if "testDesign" in day["checks"]], [5, 11, 19, 25, 33, 39, 41])
+        self.assertIn("before commit", days[40]["checks"]["testDesign"]["prompt"])
+        self.assertTrue(days[40]["checks"]["testDesign"]["slot"].startswith("H2"))
 
     def test_requires_session_and_keeps_retry_history_after_passing(self):
         def mark(checks):

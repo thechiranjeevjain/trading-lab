@@ -142,13 +142,18 @@ function renderReadiness(choice) {
   });
   byId("test-commands").replaceChildren(...groups);
   byId("viva-questions").replaceChildren(...choice.checks.quiz.map((question) => element("li", question)));
+  const checkpoint = choice.checks.testDesign;
+  byId("test-design").hidden = !checkpoint;
+  byId("test-design-slot").textContent = checkpoint?.slot ?? "";
+  byId("test-design-prompt").textContent = checkpoint?.prompt ?? "";
 }
 
 function renderFocus() {
   const choice = selectedDay();
   byId("focus-ai").textContent = choice.aiPractice;
-  const next = ui.data.days.find((day) => day.readiness.state === "Ready");
-  byId("focus-label").textContent = next?.day === choice.day ? "Next lesson" : "Selected lesson";
+  const next = ui.data.days[ui.data.nextDay - 1];
+  const resuming = choice.resume?.state === "In progress";
+  byId("focus-label").textContent = next?.day === choice.day ? (resuming ? "Resume lesson" : "Next lesson") : "Selected lesson";
   const nextButton = byId("next-ready");
   nextButton.hidden = !next || next.day === choice.day;
   if (next) {
@@ -158,15 +163,23 @@ function renderFocus() {
   byId("focus-day").textContent = `Day ${pad(choice.day)} · ${choice.readiness.state}${choice.status === "Retry needed" || choice.status === "In progress" ? ` · ${choice.status}` : ""}`;
   byId("focus-title").textContent = choice.title;
   renderReadiness(choice);
-  const studied = new Set(ui.data.sessions.filter((session) => session.block.startsWith(`Day ${pad(choice.day)} · `))
-    .map((session) => session.block.split(" · ")[1]));
-  const upcoming = choice.hours.find((hour) => !studied.has(hour.block));
-  const task = choice.next !== "—" ? choice.next : upcoming?.task ||
-    (choice.status === "Passed" ? "Choose another lesson or log follow-up practice." : "Review your exit ticket and mark this lesson.");
+  const upcoming = choice.status === "Passed" ? null : choice.resume;
+  let task = "Review your exit ticket and mark this lesson.";
+  if (choice.status === "Passed") task = "Choose another lesson or log follow-up practice.";
+  if (upcoming) task = upcoming.next !== "—" ? upcoming.next : upcoming.task;
+  if (choice.status === "Retry needed" && choice.next !== "—") task = choice.next;
   byId("focus-task").textContent = task;
   byId("focus-note").textContent = choice.score !== "—"
     ? `Score ${choice.score}/12 · Planned ${datestr(choice.planned)}`
-    : `Planned ${datestr(choice.planned)}${upcoming ? ` · ${upcoming.time} IST` : ""}`;
+    : `Planned ${datestr(choice.planned)}`;
+  const block = byId("focus-block");
+  block.hidden = !upcoming;
+  if (upcoming) block.textContent = `${upcoming.block} · ${upcoming.state} · ${upcoming.time} IST`;
+  const recentPractice = ui.data.sessions.findLast((session) =>
+    session.block.startsWith(`Day ${pad(choice.day)} · `) && session.practice !== "—");
+  const practiceSummary = byId("focus-practice");
+  practiceSummary.hidden = !recentPractice;
+  if (recentPractice) practiceSummary.textContent = `Latest reported practice · ${recentPractice.practice}`;
   byId("brief").href = `/lesson/${pad(choice.day)}`;
   byId("dsa-brief").href = `/dsa/${pad(choice.day)}`;
   const { usage, practice, review } = choice.studyLinks;
@@ -246,11 +259,15 @@ function renderHistory() {
   const sessions = [...ui.data.sessions, ...rounds].reverse().sort((a, b) => b.date.localeCompare(a.date));
   byId("empty-log").hidden = sessions.length > 0;
   byId("history-wrap").hidden = sessions.length === 0;
-  byId("history").replaceChildren(...sessions.map(({ date, time, minutes, block, activity, evidence, next }) => {
+  byId("history").replaceChildren(...sessions.map(({ date, time, minutes, block, activity, evidence, next,
+                                                   blockState = "—", practice = "—", constraint = "—" }) => {
     const tr = element("tr");
     const when = element("td", datestr(date));
     if (time !== "—") when.append(element("small", time));
     const result = element("td", activity);
+    if (blockState !== "—") result.append(element("small", blockState));
+    if (practice !== "—") result.append(element("small", `Reported practice · ${practice}`));
+    if (constraint !== "—") result.append(element("small", `Changed constraint · ${constraint}`));
     if (evidence !== "—") result.append(element("small", evidence));
     if (next !== "—") result.append(element("small", `Next: ${next}`));
     tr.append(when, element("td", block), result, element("td", minutes === "—" ? minutes : `${minutes} min`));
@@ -413,7 +430,7 @@ async function saveHarness(event, action) {
 
 function update(snapshot) {
   ui.data = snapshot;
-  ui.selected ??= snapshot.days.find((day) => day.readiness.state === "Ready")?.day ?? snapshot.days.at(-1).day;
+  ui.selected ??= snapshot.nextDay ?? snapshot.days.at(-1).day;
   renderSummary();
   renderFocus();
   renderRoadmap();
@@ -435,6 +452,29 @@ function option(value, label) {
   return node;
 }
 
+function updateSessionBlock() {
+  if (ui.mode !== "session") return;
+  const day = ui.data.days[Number(byId("entry-day").value) - 1];
+  const hour = day.hours.find((entry) => entry.block === byId("entry-block").value);
+  const state = byId("entry-block-state");
+  byId("block-state-field").hidden = !hour;
+  state.disabled = !hour;
+  state.value = hour?.state === "Finished" ? "Finished" : "In progress";
+  const note = byId("resume-note");
+  note.hidden = hour?.state !== "In progress" || hour.next === "—";
+  note.textContent = note.hidden ? "" : `Resume from your note · ${hour.next}`;
+}
+
+function updatePracticeFields() {
+  const session = ui.mode === "session";
+  const practice = byId("entry-practice").value;
+  const transfer = session && practice === "Independent transfer";
+  byId("constraint-field").hidden = !transfer;
+  byId("entry-constraint").disabled = !transfer;
+  byId("entry-constraint").required = transfer;
+  byId("entry-evidence").required = !session || Boolean(practice);
+}
+
 function updateFormLesson() {
   const day = ui.data.days[Number(byId("entry-day").value) - 1];
   byId("editor-lesson").textContent = `Day ${pad(day.day)} · ${day.title}`;
@@ -444,12 +484,13 @@ function updateFormLesson() {
       ? `You can record a retry. A lesson pass requires prior passes for ${blockers}.`
       : "A pass requires at least 9/12 and all critical checks.";
   }
-  const blocks = byId("entry-block");
-  const seen = new Set(ui.data.sessions.filter((session) => session.block.startsWith(`Day ${pad(day.day)} · `))
-    .map((session) => session.block.split(" · ")[1]));
-  blocks.replaceChildren(...day.hours.map((hour) => option(hour.block, `${hour.block} · ${hour.time} IST`)),
-    option("Catch-up", "Catch-up or retry"));
-  blocks.value = day.hours.find((hour) => !seen.has(hour.block))?.block || "Catch-up";
+  if (ui.mode === "session") {
+    const blocks = byId("entry-block");
+    blocks.replaceChildren(...day.hours.map((hour) => option(hour.block, `${hour.block} · ${hour.state} · ${hour.time} IST`)),
+      option("Catch-up", "Catch-up or retry"));
+    blocks.value = day.status === "Passed" ? "Catch-up" : (day.resume?.block ?? "Catch-up");
+    updateSessionBlock();
+  }
 }
 
 function openEditor(mode, round = null) {
@@ -483,7 +524,10 @@ function openEditor(mode, round = null) {
     ? round.critical : "A pass requires at least 9/12 and all critical checks.";
   byId("assessment-fields").hidden = !marking;
   for (const field of byId("session-fields").querySelectorAll("input, textarea, select")) field.disabled = marking;
-  byId("entry-evidence").required = marking;
+  byId("entry-block-state").replaceChildren(...ui.data.blockStates.map((state) => option(state, state)));
+  byId("entry-practice").replaceChildren(option("", "No practice outcome"),
+    ...ui.data.practiceOutcomes.map((outcome) => option(outcome, outcome)));
+  updatePracticeFields();
   byId("evidence-label").querySelector("span").textContent = marking ? "Assessment evidence" : "Result or evidence";
   const rubric = round?.rubric ?? ui.data.rubric;
   byId("rubric-rows").replaceChildren(...(marking ? rubric.map((criterion, index) => {
@@ -511,8 +555,12 @@ async function submit(event) {
     evidence: byId("entry-evidence").value, next: byId("entry-next").value };
   if (ui.mode === "session") {
     const minutes = byId("entry-minutes").value;
-    Object.assign(data, { block: byId("entry-block").value, activity: byId("entry-activity").value,
-      minutes: minutes ? Number(minutes) : null, start: byId("entry-start").value, end: byId("entry-end").value });
+    const block = byId("entry-block").value;
+    const practice = byId("entry-practice").value;
+    Object.assign(data, { block, activity: byId("entry-activity").value,
+      minutes: minutes ? Number(minutes) : null, start: byId("entry-start").value, end: byId("entry-end").value,
+      blockState: block === "Catch-up" ? "" : byId("entry-block-state").value, practice,
+      constraint: practice === "Independent transfer" ? byId("entry-constraint").value : "" });
   } else {
     data.marks = Array.from(byId("rubric-rows").querySelectorAll("select"), (field) => Number(field.value));
     data.critical = byId("entry-critical").checked;
@@ -556,6 +604,8 @@ dialog.addEventListener("cancel", (event) => {
   if (ui.loading) event.preventDefault();
 });
 byId("entry-day").addEventListener("change", updateFormLesson);
+byId("entry-block").addEventListener("change", updateSessionBlock);
+byId("entry-practice").addEventListener("change", updatePracticeFields);
 byId("round-filter").addEventListener("change", renderSenior);
 byId("roadmap-filter").addEventListener("change", renderRoadmap);
 byId("refresh").addEventListener("click", () => readProgress()
