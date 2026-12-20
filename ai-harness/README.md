@@ -21,6 +21,8 @@ Give the prompt to Codex in your existing session or a separate session for revi
 
 A failed check or open blocker sends work back for revision and another run. A passing gate is ready for human review. It does not publish, deploy or mark a learner assessed.
 
+Use the [context guide](context/README.md) and [permission guide](permissions/README.md) when setting up a task. Open the [context packet skill](skills/tradinglab-context-packet/SKILL.md) to prepare the handoff and the [evidence review skill](skills/tradinglab-evidence-review/SKILL.md) to review the result.
+
 ## How the platform fits together
 
 ```mermaid

@@ -2,7 +2,7 @@
 
 Open this file when you sit down to study. The course has **45 lessons and 114 planned hours**. Use the dashboard to pick up from your recorded progress and the daily brief to run the session.
 
-[Jump to the 45-day link table](#day-by-day-links).
+[Start or resume](#start-or-resume) | [45-day link table](#day-by-day-links) | [Repository and lab guides](#open-when-needed)
 
 ## What you are training
 
@@ -18,7 +18,7 @@ From `G:\trading-lab` in PowerShell, start the dashboard.
 py -3 scripts/progress_dashboard.py --open
 ```
 
-If it is already running, open the [local dashboard](http://127.0.0.1:8765/). For a new start, open the [setup guide](docs/runbooks/SETUP.md) and [Day 01](curriculum/day-01/README.md). For a returning session, pick your current lesson or filter the roadmap to **Ready**. Select a **Blocked** lesson to see which prerequisite passes it needs. [Dashboard guide](frontend/README.md)
+If it is already running, open the [local dashboard](http://127.0.0.1:8765/). For a new start, open the [setup guide](docs/runbooks/SETUP.md), [Day 01](curriculum/day-01/README.md), and the [baseline diagnostic](curriculum/ASSESSMENTS.md#baseline-diagnostic). For a returning session, pick your current lesson or filter the roadmap to **Ready**. Select a **Blocked** lesson to see which prerequisite passes it needs. [Dashboard guide](frontend/README.md)
 
 ## Follow one study block
 
@@ -38,7 +38,7 @@ Use the [test-design prompts](curriculum/ASSESSMENTS.md#design-your-own-test) in
 
 Pick today's row. The lesson brief contains the IST window and minute marks. Use the reading during its scheduled slot, then open the assignment for the exact learner file and test command. Follow that day's DSA, viva, or assessment timeboxes. On a closed-book round, open the prompt and attempt it before consulting references. Use the exit ticket to score and log what you actually did. [Progress tracker](curriculum/PROGRESS.md)
 
-For the dependency order or a printable view of all 114 hourly blocks, open the [syllabus](curriculum/SYLLABUS.md) or [semester timetable](curriculum/SEMESTER.md).
+For prerequisites, open the [syllabus](curriculum/SYLLABUS.md). For all 114 hourly blocks, open the [semester timetable](curriculum/SEMESTER.md) or import the [calendar file](curriculum/calendar.ics).
 
 | Day and schedule | Reading | Learner exercise and tests | Practice and viva | Finish |
 | --- | --- | --- | --- | --- |
@@ -93,11 +93,14 @@ For the dependency order or a printable view of all 114 hourly blocks, open the 
 | What you need now | Open |
 | --- | --- |
 | Understand a concept from first principles or draw the flow | [Concept companions and diagrams](docs/learning/README.md) · [Technology chronology](docs/learning/HISTORY.md) |
-| Check a pricing formula, currency unit, or hedge sign | [TradingLab FX maths](docs/glossary/FX_MATH.md) |
+| Check a term, pricing formula, currency unit, or hedge sign | [Glossary](docs/glossary/README.md) and [TradingLab FX maths](docs/glossary/FX_MATH.md) |
 | Find a course, video, or official specification | [Course and video shelf](docs/READINGS.md#course-and-video-shelf) |
-| Run the integrated crash and replay exercise | [Day 41 capstone](curriculum/day-41/README.md) · [Local integration runbook](docs/runbooks/INTEGRATIONS.md) |
+| Understand how orders, events, and state fit together | [Engine architecture](docs/architecture/ENGINE.md) and [Local design boundaries](docs/adr/0001-local-boundaries.md) |
+| Run Maven, native connectivity, or messaging labs | [Maven wiring](connectivity/messaging/maven-lab/README.md), [ITCH, OUCH, and Aeron](docs/runbooks/NATIVE_CONNECTIVITY.md), and [Local integrations](docs/runbooks/INTEGRATIONS.md) |
+| Run crash recovery or latency experiments | [Storage and failover](docs/runbooks/STORAGE.md), [Day 41 capstone](curriculum/day-41/README.md), and [JVM measurement](docs/benchmarks/MEASURE.md) |
+| Set up local infrastructure or diagnostics | [Docker and Kubernetes](docs/runbooks/PLATFORM.md), [AWS with Moto](infrastructure/aws/README.md), and [Operations assistant](docs/runbooks/AGENT.md) |
 | Prepare for a scored interview round | [Senior rounds and rubrics](curriculum/SENIOR_ROUNDS.md) · [Competency matrix](curriculum/SKILL_MATRIX.md) |
 | Turn the labs into interview evidence and a first-90-days plan | [Interview and team performance playbook](docs/interviews/INTERVIEW_TO_TEAM.md) |
-| Use AI for hints, review, or a scheduled comparison | [AI engineering harness](ai-harness/README.md) |
-| Review a separate implementation after your attempt | [Reference build guide](reference/README.md) |
-| Navigate source folders or inspect project validation | [Repository README](README.md) · [Validation evidence](VALIDATION.md) |
+| Use AI for hints, review, or a scheduled comparison | [AI engineering harness](ai-harness/README.md) and [Competency catalog](curriculum/COMPETENCIES.json) |
+| Review a separate implementation after your attempt | [Reference build guide](reference/README.md) and [Reference explanations](reference/EXPLANATIONS.md) |
+| Navigate sources, versions, or verified scope | [Source layout](README.md#repository-layout), [Dependency pins](docs/DEPENDENCIES.md), [Scope](SCOPE.md), and [Validation evidence](VALIDATION.md) |

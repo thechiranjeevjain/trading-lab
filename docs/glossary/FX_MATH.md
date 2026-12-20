@@ -4,7 +4,7 @@ Start with **price scale, quantity and quote notional** on Day 1. Add fills, res
 
 ## Day 01 · Price scale and notional
 
-EUR/USD quotes **USD per EUR**. EUR is the base currency and USD is the quote currency. Quantity is whole EUR in this lab. [CME FX quote conventions](https://www.cmegroup.com/education/courses/introduction-to-fx/understanding-fx-quote-conventions)
+EUR/USD quotes **USD per EUR**. EUR is the base currency and USD is the quote currency. Quantity is whole EUR in this lab. [Interactive Brokers FX quote conventions](https://www.interactivebrokers.com/support/faq/content/introduction-forex-fx-1163258815)
 
 | Quantity | Calculation |
 |---|---|
@@ -13,7 +13,7 @@ EUR/USD quotes **USD per EUR**. EUR is the base currency and USD is the quote cu
 | Quote notional in USD | `quoteTickUnits × 0.00001` |
 | Price move in EUR/USD pips | `priceChangeTicks ÷ 10` |
 
-The lab uses a price tick of 0.00001 USD per EUR. One EUR/USD pip is 0.0001 USD per EUR, or 10 lab ticks. Trading increments depend on the instrument and venue. [CME FX product specifications](https://www.cmegroup.com/trading/fx/fx-link.html)
+The lab uses a price tick of 0.00001 USD per EUR. One EUR/USD pip is 0.0001 USD per EUR, or 10 lab ticks. Trading increments depend on the instrument and venue. [IG EUR/USD pip example](https://www.ig.com/en/trading-strategies/what-is-a-pip-in-forex-trading--201116)
 
 Example with synthetic data. A price of **110,037 ticks** means **1.10037 USD per EUR**. An order for **20,000 EUR** has quote notional of **2,200,740,000 USD tick-units**, or **22,007.40 USD**. This exceeds a 32-bit signed integer. Check arithmetic for overflow and apply any display rounding at the boundary. [Day 01 assignment](../../curriculum/day-01/README.md)
 
@@ -79,7 +79,7 @@ For a matched closing lot, realized P&L is `q × (exit − entry)` on a long or 
 
 ## Optional · Forward points
 
-For EUR/USD, a simple covered-interest-parity example uses `forward = spot × (1 + rateUSD × yearFractionUSD) ÷ (1 + rateEUR × yearFractionEUR)`. Both rates accrue over the same maturity using their respective year fractions. `Forward points = forward − spot` in exchange-rate units, and dividing by 0.0001 expresses the EUR/USD difference in pips. This is a theoretical relationship with comparable funding assumptions. Cross-currency basis can affect observed pricing. [Boston Fed working paper, section 3](https://www.bostonfed.org/-/media/Documents/Workingpapers/PDF/2017/cpp1703.pdf#page=7) · [CME forward points and basis](https://www.cmegroup.com/articles/whitepapers/covered-interest-parity-implied-forward-foreign-exchange-swaps-cross-currency-basis-and-cme-estr-futures.html)
+For EUR/USD, a simple covered-interest-parity example uses `forward = spot × (1 + rateUSD × yearFractionUSD) ÷ (1 + rateEUR × yearFractionEUR)`. Both rates accrue over the same maturity using their respective year fractions. `Forward points = forward − spot` in exchange-rate units, and dividing by 0.0001 expresses the EUR/USD difference in pips. This is a theoretical relationship with comparable funding assumptions. Cross-currency basis can affect observed pricing. [Boston Fed working paper, section 3](https://www.bostonfed.org/-/media/Documents/Workingpapers/PDF/2017/cpp1703.pdf#page=7) · [BIS on covered interest parity and cross-currency basis](https://www.bis.org/publ/qtrpdf/r_qt1609e.htm)
 
 ## Quick self-check
 
